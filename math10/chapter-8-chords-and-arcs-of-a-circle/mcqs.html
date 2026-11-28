@@ -271,6 +271,32 @@
     .breadcrumb-bar a:hover { color: #0d9488; }
     .breadcrumb-bar .current { color: #0d9488; font-weight: 500; }
     #mobile-menu { transition: all 0.2s; }
+  
+    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
+    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
+    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
+    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
+    .page-grid{max-width:1500px;margin:0 auto}
+    .page-grid>main{min-width:0}
+    .rail-aside{display:none}
+    .rail-sticky{position:sticky;top:96px} /* clears 80px nav + 4px progress bar */
+    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
+    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
+    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
+    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
+    @media (min-width:1280px){
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
+      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
+      .ad-inline-holder{display:none}
+    }
+    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
+    /* ===== Align breadcrumb + nav buttons with the content column when the ad rail is shown ===== */
+    @media (min-width:1280px){
+      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
+      .align-col>*{min-width:0;width:100%}
+    }
   </style>
 </head>
 <body class="text-gray-800">
@@ -337,7 +363,8 @@
 
 <!-- Breadcrumb -->
 <div class="breadcrumb-bar">
-  <div class="max-w-5xl mx-auto px-6 py-4">
+  <div class="align-col">
+  <div class="max-w-4xl mx-auto px-6 py-4">
     <nav aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center text-sm gap-2">
         <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
@@ -352,17 +379,22 @@
       </ol>
     </nav>
   </div>
+  </div>
 </div>
 
 <!-- Top navigation buttons -->
-<section class="max-w-5xl mx-auto px-6 mt-6">
+<div class="align-col">
+<section class="max-w-4xl mx-auto px-6 mt-6">
   <div class="flex flex-wrap justify-between items-center gap-3">
     <a href="/math10/chapter-8-chords-and-arcs-of-a-circle/" class="btn-secondary px-5 py-2.5">← Chapter 8 Hub</a>
     <a href="review-exercise-8.html" class="btn-secondary px-5 py-2.5">Review Exercise 8</a>
     <a href="/math10/chapter-9-chords-of-a-circle/" class="btn-view px-5 py-2.5">Next Chapter →</a>
   </div>
 </section>
+</div>
 
+<!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
+<div class="page-grid">
 <main class="max-w-4xl mx-auto px-4 py-8 mt-6 mb-16">
 
   <!-- Introduction -->
@@ -432,6 +464,12 @@
       </div>
     </div>
 
+    <!-- Mobile / tablet in-content ad -->
+    <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-box"></div>
+    </div>
+
        <!-- Q4 -->
     <div class="mcq-card" data-mcq="4" data-correct="D">
       <p class="mcq-question">4. Any part of a circumference is called:</p>
@@ -480,6 +518,12 @@
       </div>
     </div>
 
+    <!-- Mobile / tablet in-content ad -->
+    <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-box"></div>
+    </div>
+
     <!-- Q7 -->
     <div class="mcq-card" data-mcq="7" data-correct="C">
       <p class="mcq-question">7. In the given figure, the major arc is:<br><img src="images/mcq8-q7.jpg" alt="Circle showing minor and major arcs" class="mt-2 rounded-lg border border-gray-200" style="max-height: 150px;"></p>
@@ -526,6 +570,12 @@
         <button class="btn-check" onclick="checkMCQ(this)">Check Answer</button>
         <button class="btn-reset" onclick="resetMCQ(this)">Reset</button>
       </div>
+    </div>
+
+    <!-- Mobile / tablet in-content ad -->
+    <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-box"></div>
     </div>
 
     <!-- Q10 -->
@@ -594,6 +644,25 @@
 
 </main>
 
+  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only, never overlapped) ===== -->
+  <aside class="rail-aside no-print" aria-label="Advertisement">
+    <div class="rail-sticky">
+      <p class="ad-label">Advertisement</p>
+      <div class="rail-ad-box">
+        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="4340461338"></ins>
+      </div>
+      <script>
+        (function () {
+          var ins = document.getElementById('railAd');
+          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return; // rail is hidden below 1280px
+          if (window.innerHeight < 740) { ins.style.height = '250px'; }          // short screens: keep the whole ad in view
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })();
+      </script>
+    </div>
+  </aside>
+</div><!-- /page-grid -->
+
 <!-- Footer -->
 <footer class="footer-dark text-gray-100 shadow-xl relative z-10">
   <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
@@ -603,7 +672,7 @@
           <img src="https://hiraacademy.com.pk/images/logo.webp" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20" alt="Hira Science Academy logo">
           <span class="text-xl font-bold bg-gradient-to-r from-cyan-300 to-teal-400 bg-clip-text text-transparent">Hira Science Academy</span>
         </a>
-        <p class="mt-4 text-sm text-gray-300 max-w-sm mx-auto md:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 10 BISE Punjab boards.</p>
+        <p class="mt-4 text-sm text-gray-300 max-w-sm mx-auto md:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 9 BISE Punjab boards.</p>
       </div>
       <div><h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Programs</h3><ul class="space-y-2"><li><a href="https://hiraacademy.com.pk/courses-details.html#class9" class="footer-link">9th Class</a></li><li><a href="https://hiraacademy.com.pk/courses-details.html#class10" class="footer-link">10th Class</a></li><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="footer-link">F.Sc (Pre-Medical/Pre-Engineering)</a></li><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="footer-link">Entry Test Preparation</a></li></ul></div>
       <div><h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Resources</h3><ul class="space-y-2"><li><a href="https://hiraacademy.com.pk/blog.html" class="footer-link">Study Tips &amp; Blog</a></li><li><a href="https://hiraacademy.com.pk/career-services.html" class="footer-link">Career Guidance</a></li><li><a href="https://hiraacademy.com.pk/student-portal.html" class="footer-link">Student Portal</a></li><li><a href="https://hiraacademy.com.pk/alumni-network.html" class="footer-link">Alumni Network</a></li><li><a href="https://hiraacademy.com.pk/events.html" class="footer-link">Events &amp; Workshops</a></li></ul></div>
@@ -730,6 +799,24 @@
       window.MathJax.typesetPromise();
     }
   });
+</script>
+
+<!-- AdSense: in-content units are created only on screens narrower than 1280px (the rail covers wider screens) -->
+<script>
+  (function () {
+    if (window.matchMedia('(min-width:1280px)').matches) return;
+    document.querySelectorAll('[data-ad-role="inline"] .ad-box').forEach(function (box) {
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', 'ca-pub-4029002473204443');
+      ins.setAttribute('data-ad-slot', '4340461338');
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      box.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>

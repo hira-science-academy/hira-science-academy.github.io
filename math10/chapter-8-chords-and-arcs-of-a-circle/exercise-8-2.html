@@ -443,6 +443,32 @@
     details summary::-webkit-details-marker { display: none; }
     details summary { list-style: none; }
     .figure-img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; margin: 1rem 0; display: block; margin-left: auto; margin-right: auto; }
+  
+    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
+    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
+    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
+    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
+    .page-grid{max-width:1500px;margin:0 auto}
+    .page-grid>main{min-width:0}
+    .rail-aside{display:none}
+    .rail-sticky{position:sticky;top:96px} /* clears 80px nav + 4px progress bar */
+    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
+    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
+    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
+    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
+    @media (min-width:1280px){
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
+      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
+      .ad-inline-holder{display:none}
+    }
+    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
+    /* ===== Align breadcrumb + nav buttons with the content column when the ad rail is shown ===== */
+    @media (min-width:1280px){
+      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
+      .align-col>*{min-width:0;width:100%}
+    }
   </style>
 </head>
 <body class="text-gray-800">
@@ -523,6 +549,7 @@
 
 <!-- ============ Breadcrumb (BELOW HEADER) ============ -->
 <div class="breadcrumb-bar">
+  <div class="align-col">
   <div class="max-w-4xl mx-auto px-6 py-4">
     <nav aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center text-sm gap-2">
@@ -538,8 +565,10 @@
       </ol>
     </nav>
   </div>
+  </div>
 </div>
 <!-- Top navigation buttons -->
+<div class="align-col">
 <section class="max-w-4xl mx-auto px-6 mt-6">
   <div class="flex flex-wrap justify-between items-center gap-3">
     <a href="/class-10-maths-notes.html" class="btn-secondary px-5 py-2.5">← Math 10 Hub</a>
@@ -547,7 +576,10 @@
     <a href="exercise-8-1.html" class="btn-view px-5 py-2.5">← Previous Exercise 8.1</a>
   </div>
 </section>
+</div>
 
+<!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
+<div class="page-grid">
 <main class="max-w-4xl mx-auto px-4 py-8 bg-white rounded-2xl shadow-lg mt-6 mb-16 border border-gray-100">
   <div class="text-center mb-6">
     <p class="text-teal-700 font-semibold">Prepared by <strong>Muhammad Tayyab</strong>, Subject Specialist Mathematics, Govt Christian High School Daska</p>
@@ -576,7 +608,7 @@
 
   <!-- Social Sharing Block -->
   <div class="text-center my-6 social-share-block">
-    <p class="font-semibold mb-3 text-teal-700">Useful? Share with your friends.</p>
+    <p class="font-semibold mb-3 text-teal-700">Found this helpful? Share it with others.</p>
     <div class="flex justify-center gap-3 flex-wrap">
       <a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" aria-label="Share this page on Facebook" title="Share on Facebook" style="background-color:#1877F2 !important; color:#FFFFFF !important;" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 transition shadow-md focus:outline-none focus:ring-4 focus:ring-blue-300">Facebook</a>
       <a data-share="whatsapp" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" aria-label="Share this page on WhatsApp" title="Share on WhatsApp" style="background-color:#25D366 !important; color:#FFFFFF !important;" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-semibold hover:opacity-90 transition shadow-md focus:outline-none focus:ring-4 focus:ring-green-300">WhatsApp</a>
@@ -694,7 +726,7 @@
     <p>This exercise bridges the gap between linear measurements (chord lengths) and angular measurements (central angles). Board exams frequently test these theorems through numerical problems and geometric proofs. Mastering these concepts is crucial for solving complex circle geometry problems in later chapters.</p>
 
     <h3>Punjab Board Preparation</h3>
-    <p>For students preparing for board exams under any of the 10 BISE Punjab boards, this exercise provides essential practice in applying circle theorems. Questions involving finding unknown angles (\(x\), \(y\)) and arc lengths are common in both short and long question sections.</p>
+    <p>For students preparing for board exams under any of the 9 BISE Punjab boards, this exercise provides essential practice in applying circle theorems. Questions involving finding unknown angles (\(x\), \(y\)) and arc lengths are common in both short and long question sections.</p>
 
     <h3>PECTAA Syllabus Alignment</h3>
     <p>These solved notes are aligned with the <strong>Punjab Education &amp; Curriculum Textbook Authority (PECTAA)</strong> syllabus, following the National Curriculum 2023 framework for Class 10 Mathematics. The question numbering, formulas, and terminology match the current Punjab textbook exactly.</p>
@@ -729,7 +761,7 @@
           </div>
           <p class="text-gray-600 font-medium">MSc Mathematics · Govt Christian High School Daska, Sialkot, Punjab</p>
           <p class="mt-2 text-xs leading-relaxed text-gray-600">
-            Content reviewed against the <strong class="text-gray-800">PECTAA / National Curriculum 2023</strong> syllabus for Class 10 Mathematics, applicable to all 10 BISE Punjab boards.
+            Content reviewed against the <strong class="text-gray-800">PECTAA / National Curriculum 2023</strong> syllabus for Class 10 Mathematics, applicable to all 9 BISE Punjab boards.
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-x-3 text-xs text-gray-500 pt-2 border-t border-gray-100">
             <span>Last updated: <time datetime="2026-08-06" class="font-medium text-gray-700">August 6, 2026</time></span>
@@ -840,6 +872,12 @@
     <button class="toggle-answer-btn" data-target="answer3">Show Solution</button>
   </div>
 
+  <!-- Mobile / tablet in-content ad -->
+  <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-box"></div>
+  </div>
+
   <!-- ======================== QUESTION 4 ======================== -->
   <div class="problem-box" id="q4">
     <div class="problem-title">
@@ -880,6 +918,12 @@
       <img src="images/ex-8-2-q6.jpg" alt="Diagram showing two equal chords AB and CD in a circle" class="figure-img" loading="lazy">
     </div>
     <button class="toggle-answer-btn" data-target="answer6">Show Solution</button>
+  </div>
+
+  <!-- Mobile / tablet in-content ad -->
+  <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-box"></div>
   </div>
 
   <!-- ======================== QUESTION 7 ======================== -->
@@ -957,7 +1001,7 @@
     </details>
     <details class="faq-item">
       <summary>Is this Exercise 8.2 solution valid for all Punjab Boards?</summary>
-      <p>Yes, the content follows the unified Punjab textbook and is applicable to students of all 10 BISE Punjab boards.</p>
+      <p>Yes, the content follows the unified Punjab textbook and is applicable to students of all 9 BISE Punjab boards.</p>
     </details>
     <details class="faq-item">
       <summary>Are solved PDF notes available for Exercise 8.2?</summary>
@@ -984,7 +1028,27 @@
   </section>
 </main>
 
+  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only, never overlapped) ===== -->
+  <aside class="rail-aside no-print" aria-label="Advertisement">
+    <div class="rail-sticky">
+      <p class="ad-label">Advertisement</p>
+      <div class="rail-ad-box">
+        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="4340461338"></ins>
+      </div>
+      <script>
+        (function () {
+          var ins = document.getElementById('railAd');
+          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return; // rail is hidden below 1280px
+          if (window.innerHeight < 740) { ins.style.height = '250px'; }          // short screens: keep the whole ad in view
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })();
+      </script>
+    </div>
+  </aside>
+</div><!-- /page-grid -->
+
 <!-- Bottom navigation -->
+<div class="align-col">
 <section class="max-w-4xl mx-auto px-6 mb-16">
   <div class="flex flex-wrap justify-between items-center gap-3">
     <a href="/class-10-maths-notes.html" class="btn-secondary px-5 py-2.5">← Math 10 Hub</a>
@@ -992,6 +1056,7 @@
     <a href="review-exercise-8.html" class="btn-view px-5 py-2.5">Next: Review Exercise 8 →</a>
   </div>
 </section>
+</div>
 
 <!-- ============ Footer (Chapter 8 deep cyan) ============ -->
 <footer class="footer-dark text-gray-100 shadow-xl relative z-10">
@@ -1002,7 +1067,7 @@
           <img src="https://hiraacademy.com.pk/images/logo.webp" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20" alt="Hira Science Academy Logo">
           <span class="text-xl font-bold bg-gradient-to-r from-teal-300 to-cyan-400 bg-clip-text text-transparent">Hira Science Academy</span>
         </a>
-        <p class="mt-4 text-sm text-gray-300 max-w-sm mx-auto md:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 10 BISE Punjab boards.</p>
+        <p class="mt-4 text-sm text-gray-300 max-w-sm mx-auto md:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 9 BISE Punjab boards.</p>
       </div>
       <div><h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Programs</h3><ul class="space-y-2"><li><a href="https://hiraacademy.com.pk/courses-details.html#class9" class="footer-link">9th Class</a></li><li><a href="https://hiraacademy.com.pk/courses-details.html#class10" class="footer-link">10th Class</a></li><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="footer-link">F.Sc (Pre-Medical/Pre-Engineering)</a></li><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="footer-link">Entry Test Preparation</a></li></ul></div>
       <div><h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Resources</h3><ul class="space-y-2"><li><a href="https://hiraacademy.com.pk/blog.html" class="footer-link">Study Tips &amp; Blog</a></li><li><a href="https://hiraacademy.com.pk/career-services.html" class="footer-link">Career Guidance</a></li><li><a href="https://hiraacademy.com.pk/student-portal.html" class="footer-link">Student Portal</a></li><li><a href="https://hiraacademy.com.pk/alumni-network.html" class="footer-link">Alumni Network</a></li><li><a href="https://hiraacademy.com.pk/events.html" class="footer-link">Events &amp; Workshops</a></li></ul></div>
@@ -1062,6 +1127,24 @@
           ]
         });
       }
+    });
+  })();
+</script>
+
+<!-- AdSense: in-content units are created only on screens narrower than 1280px (the rail covers wider screens) -->
+<script>
+  (function () {
+    if (window.matchMedia('(min-width:1280px)').matches) return;
+    document.querySelectorAll('[data-ad-role="inline"] .ad-box').forEach(function (box) {
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', 'ca-pub-4029002473204443');
+      ins.setAttribute('data-ad-slot', '4340461338');
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      box.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     });
   })();
 </script>
