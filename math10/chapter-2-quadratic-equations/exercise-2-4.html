@@ -308,6 +308,32 @@
     #mobile-menu { transition: all 0.2s; }
     details summary::-webkit-details-marker { display: none; }
     details summary { list-style: none; }
+  
+    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
+    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
+    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
+    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
+    .page-grid{max-width:1500px;margin:0 auto}
+    .page-grid>main{min-width:0}
+    .rail-aside{display:none}
+    .rail-sticky{position:sticky;top:96px} /* clears 80px nav + 4px progress bar */
+    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
+    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
+    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
+    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
+    @media (min-width:1280px){
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
+      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
+      .ad-inline-holder{display:none}
+    }
+    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
+    /* ===== Align breadcrumb + nav buttons with the content column when the ad rail is shown ===== */
+    @media (min-width:1280px){
+      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
+      .align-col>*{min-width:0;width:100%}
+    }
   </style>
 </head>
 <body class="text-gray-800">
@@ -388,6 +414,7 @@
 
 <!-- ============ Breadcrumb (BELOW HEADER) ============ -->
 <div class="breadcrumb-bar">
+  <div class="align-col">
   <div class="max-w-4xl mx-auto px-6 py-4">
     <nav aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center text-sm gap-2">
@@ -403,9 +430,11 @@
       </ol>
     </nav>
   </div>
+  </div>
 </div>
 
 <!-- Top navigation buttons -->
+<div class="align-col">
 <section class="max-w-4xl mx-auto px-6 mt-6">
   <div class="flex flex-wrap justify-between items-center gap-3">
     <a href="exercise-2-3.html" class="btn-secondary px-5 py-2.5">← Previous Exercise 2.3</a>
@@ -413,6 +442,10 @@
     <a href="exercise-2-5.html" class="btn-view px-5 py-2.5">Next Exercise 2.5 →</a>
   </div>
 </section>
+</div>
+
+<!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
+<div class="page-grid">
 
 <main class="max-w-4xl mx-auto px-4 py-8 bg-white rounded-2xl shadow-lg mt-6 mb-16 border border-gray-100">
   <div class="text-center mb-6">
@@ -509,6 +542,24 @@
       <a href="mcqs.html" class="btn-view w-full inline-flex items-center justify-center text-center col-span-1 sm:col-span-3">✅ Chapter 2 MCQs</a>
     </div>
   </div>
+
+<!-- ============================================================ -->
+<!-- Ad Slot — 10th Exercise 2.4                                          -->
+<!-- ============================================================ -->
+<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
+       crossorigin="anonymous"></script>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-4029002473204443"
+       data-ad-slot="8797591411"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</div>
 
   <!-- ======================== LONG-FORM INTRODUCTION ======================== -->
   <section class="content-section" id="intro-summary" aria-labelledby="intro-heading">
@@ -686,6 +737,12 @@
     </div>
 
     <!-- =============================== QUESTION 3 =============================== -->
+  <!-- Mobile / tablet in-content ad -->
+  <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-box"></div>
+  </div>
+
     <div class="problem-box" id="q3">
       <div class="problem-title"><span class="num-badge">3</span> If the quadratic equation \(16x^2 + 7px + 49 = 0\) has equal roots, find the values of \(p\).</div>
       <div class="answer-content" id="answer3">
@@ -721,6 +778,12 @@
     </div>
 
     <!-- =============================== QUESTION 5 =============================== -->
+  <!-- Mobile / tablet in-content ad -->
+  <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+    <div class="ad-box"></div>
+  </div>
+
     <div class="problem-box" id="q5">
       <div class="problem-title"><span class="num-badge">5</span> Find the value for \(m\), if the quadratic equation \(mx^2 - 8x + 1 = 0\) has real and equal roots.</div>
       <div class="answer-content" id="answer5">
@@ -949,7 +1012,27 @@
   </section>
 </main>
 
+  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only, never overlapped) ===== -->
+  <aside class="rail-aside no-print" aria-label="Advertisement">
+    <div class="rail-sticky">
+      <p class="ad-label">Advertisement</p>
+      <div class="rail-ad-box">
+        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="8797591411"></ins>
+      </div>
+      <script>
+        (function () {
+          var ins = document.getElementById('railAd');
+          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return; // rail is hidden below 1280px
+          if (window.innerHeight < 740) { ins.style.height = '250px'; }          // short screens: keep the whole ad in view
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })();
+      </script>
+    </div>
+  </aside>
+</div><!-- /page-grid -->
+
 <!-- Bottom navigation -->
+<div class="align-col">
 <section class="max-w-4xl mx-auto px-6 mb-16">
   <div class="flex flex-wrap justify-between items-center gap-3">
     <a href="exercise-2-3.html" class="btn-secondary px-5 py-2.5">← Previous Exercise 2.3</a>
@@ -957,6 +1040,7 @@
     <a href="exercise-2-5.html" class="btn-view px-5 py-2.5">Next Exercise 2.5 →</a>
   </div>
 </section>
+</div>
 
 <!-- ============ Footer (same emerald family, darker — matches chapter 2 hub) ============ -->
 <footer class="footer-dark text-gray-100 shadow-xl relative z-10">
@@ -1048,6 +1132,24 @@
     
     explanation.classList.remove('show');
   }
+</script>
+
+<!-- AdSense: in-content units are created only on screens narrower than 1280px (the rail covers wider screens) -->
+<script>
+  (function () {
+    if (window.matchMedia('(min-width:1280px)').matches) return;
+    document.querySelectorAll('[data-ad-role="inline"] .ad-box').forEach(function (box) {
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', 'ca-pub-4029002473204443');
+      ins.setAttribute('data-ad-slot', '8797591411');
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      box.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>
