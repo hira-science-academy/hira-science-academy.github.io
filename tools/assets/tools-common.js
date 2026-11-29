@@ -47,6 +47,12 @@ function showResult(panel, html) {
   panel.innerHTML = html;
   panel.classList.add('is-visible');
   panel.setAttribute('aria-live', 'polite');
+  setTimeout(function () {
+    if (window.getComputedStyle(panel).display === 'none') {          // a blocker is hiding the result
+      panel.style.setProperty('display', 'block', 'important');
+      if (typeof gtag === 'function') gtag('event', 'layout_restored', { event_category: 'layout', event_label: 'result-panel' });
+    }
+  }, 60);
   // Wait for MathJax's own readiness signal instead of polling
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
     MathJax.startup.promise.then(() => {
@@ -260,14 +266,28 @@ function showResult(panel, html) {
 })();
 
 /* ============================================================
-   Two-column calculator layout (desktop): inputs on the left,
-   result and the ad on the right. Below 1024px the grid is a
-   single column, so phones keep the stacked order:
-   inputs, result, ad.
-   Elements are moved, not copied, so every id and event listener
-   on the page keeps working. The styling lives in tools.css.
+   Page layout for every tool page (runs once, after the page is parsed)
+
+   1. Calculators: inputs on the left, result on the right (desktop).
+   2. Ad rails, same pattern as the notes pages:
+        - right rail (300px): one ad, then a sticky ad that stays in view
+          for the whole page (calculators from 1280px, other tools from 1100px)
+        - left rail (160px): one sticky ad on screens 1600px and wider
+      Below those widths the ad slots stay inline, as written in the page.
+   3. Ads are requested only when they are visible and near the screen, so
+      hidden rails (or the inline copies hidden on wide screens) never load.
+
+   Elements are moved, not copied, so every id and event listener keeps
+   working. The styling lives in tools.css.
+
+   Page requirement: do NOT call adsbygoogle.push() inline inside the ad
+   slots. This script requests every ad once, at the right moment.
    ============================================================ */
 (function () {
+  var CLIENT_FALLBACK = 'ca-pub-4029002473204443';
+  var saved = null;   // original order of the calculator blocks, used by guard()
+
+  /* ---------- 1. Two-column calculator layout ---------- */
   function buildCalcLayout() {
     var result = document.getElementById('result-panel');
     if (!result || result.closest('.calc-layout')) return;
@@ -286,10 +306,10 @@ function showResult(panel, html) {
     for (var p = inputs.nextElementSibling; p && p !== result; p = p.nextElementSibling) between.push(p);
 
     // Everything after the result panel, up to the first ad or the article.
-    function isAd(el) { return el.classList.contains('ad-slot') || !!el.querySelector('ins.adsbygoogle'); }
-    var follow = [], ad = null;
+    function isAd(el) { return el.classList.contains('ad-slot') || !!el.querySelector('ins.adsbygoogle, ins.lazyslot'); }
+    var follow = [];
     for (var n = result.nextElementSibling; n && n.tagName !== 'ARTICLE'; n = n.nextElementSibling) {
-      if (isAd(n)) { ad = n; break; }
+      if (isAd(n)) break;
       follow.push(n);
     }
 
@@ -302,6 +322,8 @@ function showResult(panel, html) {
     layout.appendChild(mainCol);
     layout.appendChild(side);
     main.insertBefore(layout, inputs);
+
+    saved = { main: main, layout: layout, order: [inputs].concat(between, [result], follow) };   // for guard()
 
     mainCol.appendChild(inputs);
     between.forEach(function (el) { mainCol.appendChild(el); });
@@ -318,15 +340,6 @@ function showResult(panel, html) {
       (el.id === 'answer-live' ? side : mainCol).appendChild(el);
     });
 
-    // The first ad gets its own narrow third column that stays in view while the person scrolls.
-    if (ad) {
-      var adCol = document.createElement('div');
-      adCol.className = 'calc-ad';
-      adCol.appendChild(ad);
-      layout.appendChild(adCol);
-      layout.classList.add('has-ad');
-    }
-
     // Wider page frame; keep the long article at a readable line length.
     main.classList.add('calc-wide');
     var article = main.querySelector(':scope > article');
@@ -336,7 +349,188 @@ function showResult(panel, html) {
     if (crumb && crumb.querySelector('nav[aria-label="Breadcrumb"]')) crumb.classList.add('calc-wide');
   }
 
-  function run() { try { buildCalcLayout(); } catch (e) { /* layout is an enhancement; never break the calculator */ } }
+  /* ---------- 2. Ad rails ---------- */
+  function railAd(client, slotId, format) {
+    var box = document.createElement('div');
+    box.className = 'pg-box';
+    var label = document.createElement('p');
+    label.className = 'ad-label';
+    label.textContent = 'Advertisement';
+    var ins = document.createElement('ins');
+    ins.className = 'lazyslot';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', client);
+    ins.setAttribute('data-ad-slot', slotId);
+    ins.setAttribute('data-ad-format', format);
+    ins.setAttribute('data-full-width-responsive', 'false');
+    box.appendChild(label);
+    box.appendChild(ins);
+    return box;
+  }
+
+  function buildRails() {
+    var main = document.querySelector('main');
+    if (!main || (main.parentElement && main.parentElement.classList.contains('pg-shell'))) return;
+
+    // Ad slots written in the page, and the real ad-unit ids they use.
+    var slots = Array.prototype.filter.call(main.querySelectorAll('.ad-slot'), function (el) {
+      return !!el.querySelector('ins.adsbygoogle, ins.lazyslot');
+    });
+    var ids = [];
+    var client = '';
+    slots.forEach(function (s) {
+      var ins = s.querySelector('ins');
+      var id = ins.getAttribute('data-ad-slot') || '';
+      client = client || ins.getAttribute('data-ad-client') || '';
+      if (/^\d{6,}$/.test(id) && ids.indexOf(id) === -1) ids.push(id);   // skips "auto" and SLOT_ID placeholders
+    });
+    if (!ids.length) return;                                              // no valid ad unit: no rails
+    client = client || CLIENT_FALLBACK;
+
+    var shell = document.createElement('div');
+    shell.className = 'pg-shell' + (main.classList.contains('calc-wide') ? ' is-calc' : '');
+
+    var left = document.createElement('aside');
+    left.className = 'pg-col pg-left';
+    left.setAttribute('aria-label', 'Advertisement');
+    var leftSticky = document.createElement('div');
+    leftSticky.className = 'pg-stick';
+    leftSticky.appendChild(railAd(client, ids[0], 'vertical'));
+    left.appendChild(leftSticky);
+
+    var right = document.createElement('aside');
+    right.className = 'pg-col pg-right';
+    right.setAttribute('aria-label', 'Advertisement');
+    right.appendChild(railAd(client, ids[0], 'auto'));
+    var rightSticky = document.createElement('div');
+    rightSticky.className = 'pg-stick';
+    rightSticky.appendChild(railAd(client, ids[1] || ids[0], 'vertical'));
+    right.appendChild(rightSticky);
+
+    // The inline copies are hidden by CSS whenever the rails are showing.
+    slots.forEach(function (s) { s.classList.add('pg-src'); });
+
+    // Where the rail sticks: below a sticky menu, otherwise near the top of the screen.
+    var nav = document.getElementById('site-nav') || document.querySelector('nav[aria-label="Main navigation"]');
+    var navSticky = nav && window.getComputedStyle(nav).position === 'sticky';
+    shell.style.setProperty('--pg-top', ((navSticky ? nav.offsetHeight : 0) + 16) + 'px');
+
+    main.parentNode.insertBefore(shell, main);
+    shell.appendChild(left);
+    shell.appendChild(main);
+    shell.appendChild(right);
+  }
+
+  /* ---------- 3. Lazy ad requests ---------- */
+  var observer = null;
+
+  function requestAd(el) {
+    if (el.getAttribute('data-done') || !el.offsetWidth) return;        // hidden rails are never requested
+    el.setAttribute('data-done', '1');
+    el.className = 'adsbygoogle';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked or not loaded */ }
+  }
+
+  function scanAds() {
+    var list = document.querySelectorAll('ins.lazyslot:not([data-done])');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (!el.offsetWidth || el.getAttribute('data-watch')) continue;
+      el.setAttribute('data-watch', '1');
+      if (observer) observer.observe(el); else requestAd(el);
+    }
+  }
+
+  function startAds() {
+    // Ads written in the page become lazy ones, unless Google already handled them.
+    var own = document.querySelectorAll('ins.adsbygoogle');
+    for (var i = 0; i < own.length; i++) {
+      if (!own[i].getAttribute('data-adsbygoogle-status')) own[i].className = 'lazyslot';
+    }
+    window.adsbygoogle = window.adsbygoogle || [];
+    // If a page still has inline push() calls waiting for Google's script, drop them: this script
+    // now requests each ad itself, once, in its final position.
+    var queue = window.adsbygoogle;
+    if (Object.prototype.toString.call(queue) === '[object Array]' && !queue.loaded && queue.length) queue.length = 0;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { observer.unobserve(e.target); requestAd(e.target); }
+        });
+      }, { rootMargin: '350px 0px' });
+    }
+    scanAds();
+    // A rail that becomes visible after a resize is picked up here.
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(scanAds, 250); });
+  }
+
+  /* ---------- 4. Safety net ----------
+     Some browsers (for example Opera's built-in ad blocker) or extensions hide elements by class name.
+     If the calculator itself ends up hidden, undo the layout wrappers; if it is still hidden after
+     that, tell the visitor why instead of showing an empty page. */
+  function isHidden(el) {
+    if (!el) return false;
+    var cs = window.getComputedStyle(el);
+    return cs.display === 'none' || cs.visibility === 'hidden' || (el.offsetWidth === 0 && el.offsetHeight === 0);
+  }
+
+  function restorePlainLayout() {
+    if (saved && saved.layout && saved.layout.parentNode) {
+      saved.order.forEach(function (el) { saved.main.insertBefore(el, saved.layout); });
+      saved.layout.parentNode.removeChild(saved.layout);
+      saved.main.classList.remove('calc-wide');
+    }
+    var shell = document.querySelector('.pg-shell');
+    var main = document.querySelector('main');
+    if (shell && main && shell.parentNode) { shell.parentNode.insertBefore(main, shell); shell.parentNode.removeChild(shell); }
+    var src = document.querySelectorAll('.pg-src');
+    for (var i = 0; i < src.length; i++) src[i].classList.remove('pg-src');
+    document.documentElement.classList.add('tools-safe');
+  }
+
+  function showBlockedNotice(main) {
+    if (document.getElementById('tl-note')) return;
+    var d = document.createElement('div');
+    d.id = 'tl-note';
+    d.setAttribute('role', 'alert');
+    d.style.cssText = 'margin:1rem auto;max-width:48rem;padding:1rem;border:2px solid #f59e0b;background:#fffbeb;color:#78350f;border-radius:.75rem;font:600 .95rem/1.5 system-ui,sans-serif;text-align:left';
+    d.textContent = 'Part of this page is being hidden by your browser or an extension (usually an ad blocker). Please turn it off for hiraacademy.com.pk and reload the page.';
+    main.parentNode.insertBefore(d, main);
+  }
+
+  function guard() {
+    var main = document.querySelector('main');
+    if (!main || !(document.querySelector('.calc-layout') || document.querySelector('.pg-shell'))) return;   // layout was not applied
+    var probe = saved ? saved.order[0] : main.querySelector('section');
+    if (!isHidden(probe) && !isHidden(main)) return;
+    restorePlainLayout();
+    forceVisible();
+    if (isHidden(probe)) showBlockedNotice(main);
+  }
+
+  /* Put back the tool's own blocks if a blocker hid them (inline !important beats a stylesheet !important). */
+  function forceVisible() {
+    var wide = window.matchMedia && window.matchMedia('(min-width: 1024px)').matches;
+    var list = [['main', 'block']];
+    Array.prototype.forEach.call(document.querySelectorAll('main > section, main > div'), function (el) { list.push([el, 'block']); });
+    list.forEach(function (pair) {
+      var el = typeof pair[0] === 'string' ? document.querySelector(pair[0]) : pair[0];
+      if (!el || window.getComputedStyle(el).display !== 'none') return;
+      if (el.classList && (el.classList.contains('pg-src') || el.classList.contains('result-panel') || el.hasAttribute('hidden'))) return;   // hidden on purpose
+      el.style.setProperty('display', pair[1], 'important');
+      try { console.warn('[tools] a blocker hid this element; it was restored:', el.className || el.tagName); } catch (e) {}
+      if (typeof gtag === 'function') gtag('event', 'layout_restored', { event_category: 'layout', event_label: String(el.id || el.className || el.tagName).slice(0, 80) });
+    });
+  }
+
+  function run() {
+    try { buildCalcLayout(); } catch (e) { /* the layout is an enhancement; never break the calculator */ }
+    try { buildRails(); } catch (e) { /* same for the rails */ }
+    try { startAds(); } catch (e) { /* and the ads */ }
+    setTimeout(function () { try { guard(); } catch (e) { /* ignore */ } }, 700);
+    window.addEventListener('load', function () { setTimeout(function () { try { guard(); } catch (e) { /* ignore */ } }, 500); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
