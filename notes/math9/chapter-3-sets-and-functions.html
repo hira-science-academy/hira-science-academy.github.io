@@ -261,6 +261,31 @@
       color: #d97706;
     }
     mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  
+    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
+    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
+    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
+    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
+    .page-grid{max-width:1500px;margin:0 auto}
+    .page-grid>main{min-width:0}
+    .rail-aside{display:none}
+    .rail-sticky{position:sticky;top:96px}
+    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
+    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
+    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
+    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
+    @media (min-width:1280px){
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
+      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
+      .ad-inline-holder{display:none}
+    }
+    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
+    @media (min-width:1280px){
+      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
+      .align-col>*{min-width:0;width:100%}
+    }
   </style>
 
   <!-- Structured Data: BreadcrumbList -->
@@ -430,6 +455,7 @@
   </header>
 
   <!-- Breadcrumb Navigation -->
+  <div class="align-col">
   <div class="max-w-7xl mx-auto px-4 pt-6 text-sm text-gray-500">
     <nav class="flex flex-wrap items-center gap-1" aria-label="Breadcrumb">
       <a href="https://hiraacademy.com.pk/" class="hover:text-primary-700 transition">Home</a>
@@ -439,8 +465,11 @@
       <span class="text-gray-700 font-medium">Chapter 3: Sets and Functions</span>
     </nav>
   </div>
+  </div>
 
   <!-- Main Content: Card Grid -->
+  <!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
+  <div class="page-grid">
   <main class="max-w-7xl mx-auto px-4 py-12 md:py-16">
     <!-- Chapter Overview Banner -->
     <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-primary-500/20 p-6 mb-12 border-l-8 border-primary-600">
@@ -457,6 +486,20 @@
     </div>
 
     <!-- Intro paragraph with internal links -->
+    <!-- Ad Slot -->
+    <div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4029002473204443"
+           data-ad-slot="6013393826"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
     <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-primary-500/10 p-6 mb-12">
       <p class="text-gray-700 leading-relaxed card-text-justify">
         Class 9 Mathematics Chapter 3 introduces the fundamental concepts of sets, relations, and functions. You will explore set notations, perform operations like union, intersection, and difference, and represent these relationships using Venn diagrams. This hub gathers every Chapter 3 resource in one place. Start with the <a href="https://hiraacademy.com.pk/notes/math9/Chapter3_Definitions.html" class="text-primary-700 font-semibold hover:underline" title="Class 9 Math Chapter 3 definitions">Chapter 3 definitions</a> for quick revision, then move to the solved exercises below. For targeted practice, try the <a href="https://hiraacademy.com.pk/notes/math9/Chapter3_MCQs.html" class="text-primary-700 font-semibold hover:underline" title="Class 9 Math Chapter 3 MCQs">Chapter 3 MCQs</a>. You can also review the <a href="https://hiraacademy.com.pk/grade9-math-pairing-scheme-2026.html" class="text-primary-700 font-semibold hover:underline" title="Grade 9 Math Pairing Scheme">Grade 9 Math Pairing Scheme</a> to understand paper weightings. When you are done, return to the <a href="https://hiraacademy.com.pk/Mathematics-9th.html" class="text-primary-700 font-semibold hover:underline" title="Class 9 Mathematics Notes">main Class 9 Mathematics page</a> for the next chapter.
@@ -593,6 +636,12 @@
       </div>
     </div>
 
+    <!-- Mobile / tablet in-content ad -->
+    <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-box"></div>
+    </div>
+
     <!-- Key Concepts Section -->
     <div class="mt-16 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-primary-500/20 p-6">
       <h2 class="text-2xl font-bold text-primary-700 mb-4 flex items-center gap-2"><span aria-hidden="true">⚡</span> Key Concepts – Sets and Functions</h2>
@@ -637,6 +686,12 @@
       </div>
     </div>
 
+    <!-- Mobile / tablet in-content ad -->
+    <div class="ad-inline-holder no-print" data-ad-role="inline" aria-label="Advertisement">
+      <p class="ad-label">Advertisement</p>
+      <div class="ad-box"></div>
+    </div>
+
     <!-- FAQ Section (visible) -->
     <div class="mt-16 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-primary-500/20 p-6">
       <h2 class="text-2xl font-bold text-primary-700 mb-4"><span aria-hidden="true">❓</span> Chapter 3 Frequently Asked Questions</h2>
@@ -674,6 +729,25 @@
       </div>
     </div>
   </main>
+
+  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only) ===== -->
+  <aside class="rail-aside no-print" aria-label="Advertisement">
+    <div class="rail-sticky">
+      <p class="ad-label">Advertisement</p>
+      <div class="rail-ad-box">
+        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="6013393826"></ins>
+      </div>
+      <script>
+        (function () {
+          var ins = document.getElementById('railAd');
+          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return;
+          if (window.innerHeight < 740) { ins.style.height = '250px'; }
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })();
+      </script>
+    </div>
+  </aside>
+</div><!-- /page-grid -->
 
   <!-- Internal Linking Section -->
   <section class="max-w-7xl mx-auto px-6 pb-14">
@@ -739,7 +813,7 @@
             <span class="text-xl font-bold text-white">Hira Science Academy</span>
           </a>
           <p class="mt-4 text-sm text-gray-300 max-w-sm mx-auto md:mx-0">
-            Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 10 BISE Punjab boards.
+            Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 9 BISE Punjab boards.
           </p>
         </div>
 
@@ -827,5 +901,22 @@
       updateProgressBar();
     })();
   </script>
+<!-- AdSense: in-content units are created only on screens narrower than 1280px (the rail covers wider screens) -->
+<script>
+  (function () {
+    if (window.matchMedia('(min-width:1280px)').matches) return;
+    document.querySelectorAll('[data-ad-role="inline"] .ad-box').forEach(function (box) {
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', 'ca-pub-4029002473204443');
+      ins.setAttribute('data-ad-slot', '6013393826');
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      box.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  })();
+</script>
 </body>
 </html>
