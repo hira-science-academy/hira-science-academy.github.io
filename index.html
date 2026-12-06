@@ -62,15 +62,16 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
      crossorigin="anonymous"></script>
-
   <!-- Google Ad Manager (GPT): header banner -->
   <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" crossorigin="anonymous"></script>
   <script>
     window.googletag = window.googletag || {cmd: []};
     googletag.cmd.push(function() {
       googletag.defineSlot('/23404680320/hira_header_banner', [[728, 90], [320, 100], [320, 50]], 'div-gpt-ad-1796312057650-0').addService(googletag.pubads());
-      googletag.setConfig({singleRequest: true});
-      googletag.pubads().collapseEmptyDivs();
+      googletag.setConfig({
+        singleRequest: true,
+        collapseDiv: 'ON_NO_FILL'
+      });
       googletag.enableServices();
     });
   </script>
@@ -289,11 +290,9 @@
 
     /* 💰 AdSense: collapse the wrapper (and its reserved space) when no ad is returned */
     .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
-    .ad-slot:has(> div[style*="display: none"]) { display: none; }
 
     /* 💰 Ad units: readable "Advertisement" label on every ad; mid-page unit (slot 5054227490) has no forced size */
     .homepage-mid-ad { max-width: 100%; min-height: 90px; margin: 0 0 4rem; text-align: center; }
-    .ad-slot .ad-label { margin: 0 0 4px; font-size: 11px; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7280; }
 
     /* 🔍 Pagefind search dialog */
     .site-search { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 56px 12px 12px; background: rgba(15, 23, 42, 0.6); }
@@ -315,6 +314,8 @@
       #announcement-bar { transition: none; }
     }
 
+  .ad-slot:has(> div[style*="display: none"]) { display: none; }
+  .ad-slot .ad-label { margin: 0 0 4px; font-size: 11px; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7280; }
   </style>
 
   <script type="application/ld+json">
@@ -612,6 +613,16 @@
   </svg>
 </section>
 
+<!-- 💰 Ad Manager banner: /23404680320/hira_header_banner -->
+<div class="ad-slot container mx-auto px-6 my-8 text-center" aria-label="Advertisement">
+  <p class="ad-label">Advertisement</p>
+  <div id="div-gpt-ad-1796312057650-0" style="min-width: 320px; margin: 0 auto;">
+    <script>
+      googletag.cmd.push(function() { googletag.display('div-gpt-ad-1796312057650-0'); });
+    </script>
+  </div>
+</div>
+
 <!-- 🎯 Smart Syllabus by Class: editorial navigation cards (own section, clearly separated from the ad unit above; no ads inside) -->
 <section id="syllabus-2027" class="py-16 md:py-20 bg-gradient-to-b from-white via-blue-50/40 to-white graph-paper" aria-labelledby="syllabus-2027-title">
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -680,16 +691,6 @@
     </nav>
   </div>
 </section>
-
-<!-- 💰 Ad Manager banner: /23404680320/hira_header_banner -->
-<div class="ad-slot container mx-auto px-6 my-8 text-center" aria-label="Advertisement">
-  <p class="ad-label" style="margin:0 0 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;">Advertisement</p>
-  <div id='div-gpt-ad-1796312057650-0' style='min-width: 320px; min-height: 50px; margin: 0 auto;'>
-    <script>
-      googletag.cmd.push(function() { googletag.display('div-gpt-ad-1796312057650-0'); });
-    </script>
-  </div>
-</div>
 
 <!-- ========== INTRO SECTION ========== -->
 <section class="py-16 bg-white border-y border-gray-100 relative">
