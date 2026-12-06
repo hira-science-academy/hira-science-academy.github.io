@@ -333,6 +333,36 @@
     .resource-card .icon-wrapper svg {
       color: #0d9488;
     }
+
+    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
+    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
+    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
+    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
+    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
+    .page-grid{max-width:1500px;margin:0 auto}
+    .page-grid>main{min-width:0}
+    .rail-aside{display:none}
+    .rail-sticky{position:sticky;top:96px} /* clears 80px nav + 4px progress bar */
+    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
+    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
+    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
+    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
+    @media (min-width:1280px){
+      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
+      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
+      .ad-inline-holder{display:none}
+    }
+    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
+    /* ===== Align breadcrumb with the content column when the ad rail is shown ===== */
+    @media (min-width:1280px){
+      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
+      .align-col>*{min-width:0;width:100%}
+    }
+    /* hubs: keep the 3-column card grids at 2 columns while the ad rail narrows the content column (1280-1535px) */
+    @media (min-width:1280px) and (max-width:1535px){
+      .page-grid>main .lg\:grid-cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
   </style>
 
   <!-- Structured Data: CollectionPage -->
@@ -608,6 +638,7 @@
   </header>
 
   <!-- Breadcrumb Navigation -->
+  <div class="align-col">
   <div class="max-w-7xl mx-auto px-4 pt-6 text-sm text-gray-500">
     <nav class="flex flex-wrap items-center gap-1" aria-label="Breadcrumb">
       <a href="https://hiraacademy.com.pk/" class="hover:text-teal-700 transition">Home</a>
@@ -617,7 +648,10 @@
       <span class="text-gray-700 font-medium">Chapter 6: Mechanical Properties of Matter</span>
     </nav>
   </div>
+  </div>
 
+  <!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
+  <div class="page-grid">
   <!-- Main Content: Card Grid -->
   <main class="max-w-7xl mx-auto px-4 py-12 md:py-16">
     <!-- Chapter Overview Banner -->
@@ -896,6 +930,25 @@
       </div>
     </div>
   </main>
+
+  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only, never overlapped) ===== -->
+  <aside class="rail-aside no-print" aria-label="Advertisement">
+    <div class="rail-sticky">
+      <p class="ad-label">Advertisement</p>
+      <div class="rail-ad-box">
+        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="6500856282"></ins>
+      </div>
+      <script>
+        (function () {
+          var ins = document.getElementById('railAd');
+          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return; // rail is hidden below 1280px
+          if (window.innerHeight < 740) { ins.style.height = '250px'; }          // short screens: keep the whole ad in view
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+        })();
+      </script>
+    </div>
+  </aside>
+</div><!-- /page-grid -->
 
   <!-- Internal Linking Section -->
   <section class="max-w-7xl mx-auto px-6 pb-14">
