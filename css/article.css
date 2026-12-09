@@ -175,6 +175,53 @@ p.card-title { text-align: left; text-align-last: auto; -webkit-hyphens: manual;
 .page-ad { margin: 24px auto 8px; }
 .ad-slot-tall { min-height: 280px; }
 
+/* Subject pages: "You are here" tile in the subject switcher */
+.card--current { border-color: var(--royal); background: var(--sky); cursor: default; }
+.card--current:hover { transform: none; }
+.card--current .pill { flex: none; align-self: center; }
+/* Subject pages: "Next step" card with equal-size buttons */
+.art .next-step { margin: 24px 0; border-left: 4px solid var(--accent); }
+.next-step .card-head { align-items: flex-start; }
+.next-step .card-title { margin: 2px 0 0; }
+.next-step .card-kicker { line-height: 1.4; }
+.next-step-actions { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin-top: 4px; }
+@media (min-width: 640px) { .next-step-actions { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
+.next-step-actions .btn { width: 100%; white-space: normal; text-align: center; }
+.art .my-block { margin: 24px 0; }
+
+/* ---- Older-template subject pages (build_template_b.py) ---- */
+/* single column when the page has no sidebar */
+@media (min-width: 1024px) { .page-layout--single { grid-template-columns: minmax(0, 1fr); max-width: 900px; } }
+/* this page's rail ad script only fills the ad at >= 1280px, so only show the rail from there */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .page-layout:has(.side-rail--xl) { grid-template-columns: minmax(0, 1fr); }
+  .side-stack:has(.side-rail--xl) { display: none; }
+}
+/* recommended-workflow strip: numbered steps, wraps on phones */
+.workflow-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 24px; padding: 14px 16px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--card-radius); font-size: .9rem; }
+.workflow-strip > strong { flex-basis: 100%; color: var(--heading); }
+.wf-step { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; font-weight: 500; color: var(--heading); }
+.wf-num { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--royal); color: var(--white); font-size: .78rem; font-weight: 700; }
+.wf-arrow { color: var(--muted); }
+@media (max-width: 639.98px) { .wf-arrow { display: none; } .wf-step { flex-basis: 100%; } }
+/* previous / next subject: two equal buttons */
+.subject-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 24px; }
+.subject-nav a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--white); border: 1px solid var(--card-border); border-radius: var(--card-radius); box-shadow: var(--card-shadow); text-decoration: none; }
+.subject-nav a:hover { border-color: var(--line-strong); box-shadow: var(--card-shadow-hover); }
+.subject-nav .sn-next { text-align: right; align-items: flex-end; }
+.sn-dir { font-size: .78rem; color: var(--muted); }
+.sn-name { font-weight: 600; color: var(--heading); }
+/* end-of-article author card: credential list + note */
+@media (max-width: 639.98px) { .author-card--b { flex-direction: column; } }
+.author-card--b .card-kicker { display: block; font-size: var(--fs-kicker); margin: 0 0 4px; }
+.author-card--b .card-title .pill { margin-left: 6px; vertical-align: middle; background: var(--green-bg); color: var(--green); }
+.author-facts { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin: 12px 0; padding: 0; list-style: none; font-size: .9rem; }
+@media (min-width: 640px) { .author-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.author-facts li { display: flex; gap: 8px; align-items: flex-start; }
+.author-facts small { display: block; color: var(--muted); font-size: .8rem; }
+.author-card--b .chip-list { margin-top: 12px; }
+.author-note { margin-top: 12px !important; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+
 @media print {
   .site-header, .site-footer, .side-stack, .ad-slot, .float-wa, .to-top, .no-print { display: none !important; }
   .page-layout { display: block; }
