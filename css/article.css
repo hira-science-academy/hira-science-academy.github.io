@@ -1,0 +1,182 @@
+/* =====================================================================
+   Hira Science Academy — long article pages (smart syllabus, pairing
+   schemes, notes). Loaded AFTER hira.css and uses its tokens.
+   Ads in these pages are static: never animated, never in .reveal.
+   ===================================================================== */
+
+/* Page hero (light, same look as the homepage hero) ------------------- */
+.page-hero { padding: 20px 0 28px; }
+@media (min-width: 960px) { .page-hero { padding: 32px 0 44px; } }
+.page-hero h1 { margin: 10px 0 0; max-width: 22ch; }
+.page-hero .hero-tagline { max-width: 78ch; }
+.page-hero .search-trigger { margin-top: 20px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hero-meta .pill { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: .8rem; }
+.updated { margin: 14px 0 0; font-size: .88rem; color: var(--muted); }
+
+/* Breadcrumb */
+.breadcrumb ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: .88rem; color: var(--muted); }
+.breadcrumb li + li::before { content: '/'; margin: 0 8px; color: var(--line-strong); }
+.breadcrumb a { font-weight: 500; }
+.breadcrumb [aria-current] { color: var(--heading); font-weight: 600; }
+
+/* Article + sidebar layout --------------------------------------------- */
+.page-layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); padding-top: 8px; padding-bottom: 56px; }
+@media (min-width: 1024px) { .page-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; } }
+.page-layout > * { min-width: 0; }
+
+.art {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow); padding: 20px 16px 28px;
+}
+@media (min-width: 560px) { .art { padding: 28px 28px 36px; } }
+@media (min-width: 960px) { .art { padding: 36px 40px 44px; } }
+
+/* hira.css gives .card height:100% so cards fill grid rows; cards placed straight
+   in the article or the sidebar must size to their content instead. */
+.art > .card, .art > section.card, .side-stack > .card { height: auto; }
+
+/* Article typography */
+.art h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin: 2.2em 0 .7em; scroll-margin-top: calc(var(--header-h) + 16px); }
+.art h3 { font-size: 1.15rem; margin: 1.6em 0 .6em; }
+.art h4 { margin: 1.2em 0 .5em; }
+.art [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+.art ul:not([class]), .art ol:not([class]) { margin: 0 0 1.2em; padding-left: 1.4rem; }
+.art ul:not([class]) { list-style: disc; }
+.art ol:not([class]) { list-style: decimal; }
+.art ul:not([class]) li, .art ol:not([class]) li { margin-bottom: .45em; }
+.art li::marker { color: var(--royal); }
+/* Plain text links (cards and buttons always have a class) */
+.art a:not([class]) { text-decoration: underline; text-decoration-color: var(--sky-2); text-underline-offset: 3px; font-weight: 500; }
+.art a:not([class]):hover { text-decoration-color: var(--royal); }
+.small-note { font-size: .88rem; font-style: italic; color: var(--muted); }
+.small-text { font-size: .92rem; }
+.notification-frame { margin: 16px 0 24px; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: var(--card-shadow); }
+.notification-frame img { display: block; width: 100%; height: auto; }
+.art figcaption { margin-top: 8px; font-size: .86rem; color: var(--muted); text-align: center; }
+
+/* Callouts: hira.css .callout + variants */
+.art .callout { margin: 24px 0; border-left: 4px solid var(--royal); color: var(--body); }
+.art .callout > :last-child { margin-bottom: 0; }
+.art .callout h3 { margin-top: 0; }
+.art .callout h2 { margin-top: 0; font-size: 1.3rem; }
+.art .callout .grid { margin: 12px 0 0; }
+.hub-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hub-pills .status-announced, .hub-pills .status-pending { margin-top: 0; }
+.callout-title { margin-bottom: .5em; }
+.callout-title strong { color: var(--navy); }
+.callout--ok { background: var(--green-bg); border-color: #bbf7d0; border-left-color: var(--green); }
+.callout--warn { background: var(--red-bg); border-color: #fecaca; border-left-color: var(--red); }
+.source-list { display: grid; gap: 8px; }
+
+/* Table of contents */
+.toc { margin: 0 0 8px; }
+.toc .card-title { margin-bottom: 4px; }
+.toc-links { display: grid; gap: 2px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .toc-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; } }
+.toc-links a { display: flex; align-items: center; min-height: 40px; padding: 6px 10px; border-radius: var(--radius-sm); color: var(--heading); font-size: .9rem; font-weight: 500; line-height: 1.35; }
+.toc-links a:hover { background: var(--sky); color: var(--royal-dark); }
+
+/* Author */
+.author-card { flex-direction: row; align-items: flex-start; gap: 14px; margin: 0 0 24px; background: var(--surface-alt); }
+.author-card .avatar { width: 52px; height: 52px; font-size: 1rem; }
+.author-card p { margin: 0; }
+.author-card .card-text + .card-text { margin-top: 6px; }
+/* Short meta lines read better left-aligned; long bios stay justified */
+.author-card .card-text.muted, .side-card .card-text { text-align: left; text-align-last: auto; -webkit-hyphens: manual; hyphens: manual; }
+.author-card--end { margin: 40px 0 0; }
+
+/* Status badges */
+.status-announced, .status-pending {
+  display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+  padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; line-height: 1.5; white-space: nowrap;
+}
+.status-announced { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+.status-pending { background: var(--sky); color: var(--royal-dark); border: 1px solid var(--sky-2); }
+
+/* Tables */
+.tblwrap { overflow-x: auto; margin: 16px 0 20px; border: 1px solid var(--line); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+.tblwrap table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .92rem; background: var(--surface); }
+.tblwrap th, .tblwrap td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tblwrap th { background: var(--navy); color: var(--white); font-weight: 600; white-space: nowrap; }
+.tblwrap tr:nth-child(even) td { background: var(--surface-alt); }
+.tblwrap tr:last-child td { border-bottom: 0; }
+.tblwrap td:first-child { font-weight: 600; color: var(--heading); }
+.tblwrap td a { font-weight: 600; white-space: nowrap; }
+
+/* Card grids inside the article */
+.art .grid { margin: 20px 0 24px; }
+/* Titles written as <p class="card-title"> must not pick up justified paragraph text */
+p.card-title { text-align: left; text-align-last: auto; -webkit-hyphens: manual; hyphens: manual; }
+.art .card-title { font-size: 1rem; }
+.art h3.card-title { margin: 0; }
+.card-body .status-announced, .card-body .status-pending { margin-top: 4px; }
+.card--row .card-link { margin-top: 6px; font-size: .9rem; }
+
+/* PDF embed */
+.pdf-embed-wrap { position: relative; width: 100%; height: 560px; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--surface-alt); }
+@media (min-width: 768px) { .pdf-embed-wrap { height: 780px; } }
+.pdf-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.pdf-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 10px; }
+.pdf-actions .btn { width: 100%; padding: 0 10px; }
+
+/* FAQ inside an article */
+.art .faq { margin: 16px 0 8px; }
+
+/* Share */
+.share-card { margin: 32px 0 0; text-align: center; }
+.share-card .card-text { text-align: center; text-align-last: center; }
+/* Buttons share each row equally and every row is full, whatever the number of buttons */
+.share-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.share-grid .btn { flex: 1 1 130px; color: var(--white); padding: 0 10px; }
+.share-native { width: 100%; margin-top: 6px; }
+.share-grid .btn:hover { color: var(--white); filter: brightness(1.08); }
+.share-whatsapp { background: #16a34a; } .share-facebook { background: #1877f2; } .share-twitter { background: #111827; }
+.share-linkedin { background: #0a66c2; } .share-copy { background: var(--navy); }
+.share-copy.is-done { background: var(--green); }
+
+/* Urdu sections */
+@font-face { font-family: 'Jameel Noori Nastaleeq'; src: url('/fonts/JameelNooriNastaleeq.woff') format('woff'); font-display: swap; }
+.urdu-section { margin: 32px 0; padding: 20px 18px; border-radius: var(--radius-lg); background: var(--sky); border: 1px solid var(--sky-2); }
+@media (min-width: 560px) { .urdu-section { padding: 24px 26px; } }
+.urdu-head { display: flex; align-items: center; gap: 12px; direction: rtl; margin-bottom: 8px; }
+.urdu-head .card-icon { background: var(--white); }
+.art .urdu-section h2 { margin: 0; font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif; font-size: 1.45rem; line-height: 2; letter-spacing: 0; text-align: right; }
+.urdu-nastaleeq, .urdu-nastaleeq * { font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif; letter-spacing: 0; }
+.urdu-nastaleeq { direction: rtl; text-align: right; }
+.urdu-nastaleeq p, .urdu-nastaleeq li { direction: rtl; text-align: right; text-align-last: auto; line-height: 2.4; font-size: 1.12rem; -webkit-hyphens: manual; hyphens: manual; }
+.art .urdu-nastaleeq ul { margin: 0 1.4rem 0 0; padding: 0; list-style: disc; }
+.art .urdu-nastaleeq h3 { color: var(--navy); line-height: 2.1; text-align: right; margin: .6em 0 .3em; }
+.urdu-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+.urdu-card p { margin: 0; }
+.urdu-card-green { background: var(--green-bg); border-color: #bbf7d0; }
+.urdu-card-blue { background: var(--white); border-color: var(--sky-2); }
+.urdu-card-amber { background: #fffbeb; border-color: #fde68a; }
+.urdu-separator { border: 0; border-top: 2px dashed var(--line-strong); margin: 18px 0; }
+.urdu-signature, .urdu-signature p { direction: ltr; text-align: left !important; }
+.urdu-nastaleeq .urdu-signature p { font-family: var(--font); font-size: .9rem; line-height: 1.6; color: var(--muted); }
+
+/* Sidebar */
+.side-stack { display: flex; flex-direction: column; gap: 20px; }
+.side-card .card-title { font-size: 1.02rem; }
+.side-card .btn { width: 100%; }
+.side-actions { display: grid; gap: 8px; }
+.side-band { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 70%, #1e4f8a 100%); border-color: transparent; color: var(--on-dark); }
+.side-band .card-title { color: var(--white); }
+.side-band .card-text { color: var(--on-dark); }
+.side-band .card-icon { background: rgba(255, 255, 255, .1); }
+/* Sidebar rail ad: static container, sticky on desktop only, never animated */
+.side-rail { display: none; flex: 1; }
+@media (min-width: 1024px) { .side-rail { display: block; } }
+.side-rail-inner { position: sticky; top: calc(var(--header-h) + 16px); padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--card-radius); text-align: center; }
+
+/* Ad slots between article blocks (hira.css .ad-slot, tighter inside the article) */
+.art .ad-slot { margin: 28px auto; padding: 0; }
+.page-ad { margin: 24px auto 8px; }
+.ad-slot-tall { min-height: 280px; }
+
+@media print {
+  .site-header, .site-footer, .side-stack, .ad-slot, .float-wa, .to-top, .no-print { display: none !important; }
+  .page-layout { display: block; }
+  .art { border: 0; box-shadow: none; padding: 0; }
+}

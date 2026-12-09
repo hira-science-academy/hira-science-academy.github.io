@@ -546,6 +546,11 @@ a.card:hover .card-link::after, .card-link:hover::after, a.card:hover .card-arro
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 .ad-slot:has(> div[style*="display: none"]) { display: none; }
 .ad-slot-spaced { margin-top: 48px; margin-bottom: 48px; }
+/* AdSense Auto ads: Google inserts these itself (div.google-auto-placed) without a label.
+   Add the same "Advertisement" label from CSS only; Google's ad code is not touched.
+   Hidden when Google leaves the box unfilled. */
+.google-auto-placed::before { content: "Advertisement"; display: block; text-align: center; margin: 0 0 6px; font-size: 11px; line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-family: var(--font); }
+.google-auto-placed:has(ins.adsbygoogle[data-ad-status="unfilled"])::before { content: none; }
 
 /* 12. FAQ & disclosures ----------------------------------------------- */
 .faq { display: grid; gap: 12px; }
