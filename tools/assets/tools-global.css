@@ -9,7 +9,7 @@
    Layout
    - Phone / tablet: inputs, result, ad (one column).
    - 1024px+: inputs | result, ad under the result.
-   - 1280px+: inputs | result | ad (300px) on one screen.
+   - 1200px+: inputs | result | ad (300px) on one screen.
    ============================================================ */
 
 body.tu-page {
@@ -61,7 +61,7 @@ body.tu-page {
   .tu-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
   .tu-result { max-height: max(14rem, calc(100vh - 25rem)); }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .tu-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 300px; gap: 1.5rem; }
   .tu-out { display: contents; }          /* result and ad become direct grid columns */
   .tu-result { max-height: calc(100vh - 10rem); }
@@ -162,9 +162,9 @@ body.tu-page {
 .tu-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .tu-out > .tu-ad { margin-top: 8px; }
 .tu-ad--inline { margin: 2rem auto; max-width: 970px; border-bottom: 1px solid var(--tu-line); padding-bottom: 12px; }
-@media (min-width: 1280px) { .tu-out > .tu-ad { margin-top: 0; border-top: 0; min-height: 600px; } }
-@media (min-width: 1280px) { .tu-ad--side-only { display: block; } }
-@media (max-width: 1279px) { .tu-ad--side-only { margin-top: 0; } }
+@media (min-width: 1200px) { .tu-out > .tu-ad { margin-top: 0; border-top: 0; min-height: 600px; } }
+@media (min-width: 1200px) { .tu-ad--side-only { display: block; } }
+@media (max-width: 1199px) { .tu-ad--side-only { margin-top: 0; } }
 
 /* Side-rail ads (image and PDF tools): beside the article only, from 1200px; not sticky. */
 .tu-rails { position: relative; }
@@ -285,7 +285,7 @@ body.tu-page {
 .tu-examples .hint-line { margin-top: .6rem; }
 
 /* Upload tools (images, PDF): settings on the left, result and preview on the right, ad under them */
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .tu-app--2col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tu-app--2col .tu-out { display: grid; }
 }
@@ -456,10 +456,10 @@ body.tu-page {
   .tools-header .dropdown-tools::before { top: -28px; height: 28px; }
 }
 
-/* Sticky right-rail ad on the older tool pages (Dec 2026), same as the new tools: screens >= 1280px only,
-   beside the content (never on top of it). Below 1280px the rail is hidden and its ad is never requested. */
+/* Sticky right-rail ad on the older tool pages (Dec 2026), same as the new tools: screens >= 1200px only,
+   beside the content (never on top of it). Below 1200px the rail is hidden and its ad is never requested. */
 .tu-railwrap > .tu-stickyrail { display: none; }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .tu-railwrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; max-width: calc(80rem + 356px); margin: 0 auto; padding-right: 24px; }
   .tu-railwrap--narrow { max-width: calc(52rem + 380px); }
   .tu-railwrap > .tu-wrap { min-width: 0; width: 100%; }
@@ -467,4 +467,12 @@ body.tu-page {
   .tu-railwrap .tu-stickyrail-in { position: sticky; top: calc(var(--header-h, 68px) + 16px); }
   .tu-railwrap .tu-ad--rail { min-height: 600px; border-top: 0; padding-top: 20px; }
   .tu-railwrap .tu-ad--rail ins.adsbygoogle { width: 300px; min-height: 600px; }
+}
+
+/* No ad returned (data-ad-status="unfilled"): close the empty ad column so the input and result
+   use the full width instead of leaving a blank gap on the right (desktop 1200px+). */
+@media (min-width: 1200px) {
+  .tu-app:has(> .tu-out > .tu-ad ins[data-ad-status="unfilled"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tu-railwrap:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) { grid-template-columns: minmax(0, 1fr); max-width: 80rem; }
+  .tu-railwrap:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) > .tu-stickyrail { display: none; }
 }

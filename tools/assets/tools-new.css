@@ -1,5 +1,5 @@
 /* Hira Tools: layout for the tools added in Dec 2026 (body.tu-page--new).
-   - Screens >= 1280px: content column + a 300px right rail whose single ad stays in view while the page scrolls
+   - Screens >= 1200px: content column + a 300px right rail whose single ad stays in view while the page scrolls
      (sticky, beside the content, never on top of it). One ad unit, labelled.
    - Smaller screens: no rail; the same ad unit sits under the result instead (only one of the two is shown,
      so only one is requested; see initAds in calculator-ui.js). */
@@ -7,7 +7,7 @@
 .tu-stickyrail { display: none; }
 .tu-ad--flow { margin-top: 8px; }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .tu-page--new .tu-wrap.tu-sticky { max-width: 88rem; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
   .tu-sticky .tu-main { min-width: 0; }
   .tu-sticky .tu-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
@@ -67,4 +67,10 @@
   body.tu-page--new.print-doc * { visibility: hidden !important; }
   body.tu-page--new.print-doc .doc-preview, body.tu-page--new.print-doc .doc-preview * { visibility: visible !important; }
   body.tu-page--new.print-doc .doc-preview { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+}
+
+/* No ad returned for the rail: drop the empty 300px column so the tool uses the full width */
+@media (min-width: 1200px) {
+  .tu-page--new .tu-wrap.tu-sticky:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) { grid-template-columns: minmax(0, 1fr); max-width: 80rem; }
+  .tu-page--new .tu-wrap.tu-sticky:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) > .tu-stickyrail { display: none; }
 }
