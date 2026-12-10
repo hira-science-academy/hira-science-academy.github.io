@@ -733,7 +733,9 @@
 <div class="tu-railwrap tu-railwrap--narrow">
 <div class="tu-wrap tu-legacy" id="main-content">
 
-    <section id="tool-card" class="fin-ui bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="ROI Calculator inputs">
+    <div class="tu-app tu-app--legacy">
+<div class="tu-in">
+<section id="tool-card" class="fin-ui bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="ROI Calculator inputs">
       <div class="fin-grid">
         <div><label for="cost" class="calc-label">Initial investment cost</label><input type="text" inputmode="decimal" id="cost" class="calc-input" value="5000" autocomplete="off" aria-describedby="cost-hint" /><p class="hint-line" id="cost-hint">Include purchase price and any fees you paid to buy.</p></div><div><label for="final" class="calc-label">Final value or proceeds</label><input type="text" inputmode="decimal" id="final" class="calc-input" value="6500" autocomplete="off" aria-describedby="final-hint" /><p class="hint-line" id="final-hint">What it is worth now or what you received, after selling costs.</p></div><div class="full"><label for="income" class="calc-label">Additional income received <span class="opt-tag">(optional)</span></label><input type="text" inputmode="decimal" id="income" class="calc-input" value="" autocomplete="off" placeholder="for example 150" aria-describedby="income-hint" /><p class="hint-line" id="income-hint">Optional: dividends, rent or interest received while you held it.</p></div><div class="full"><span class="calc-label" id="period-label">Holding period <span class="opt-tag">(optional, for annualized ROI)</span></span><div class="mode-toggle" role="group" aria-labelledby="period-label"><button type="button" id="mode-length" class="is-active" aria-pressed="true">Use Length</button><button type="button" id="mode-dates" aria-pressed="false">Use Dates</button></div></div><div id="panel-length" class="full"><div><label for="years" class="calc-label">Length of time (years) <span class="opt-tag">(optional)</span></label><input type="text" inputmode="decimal" id="years" class="calc-input" value="" autocomplete="off" placeholder="for example 3" aria-describedby="years-hint" /><p class="hint-line" id="years-hint">For 18 months type 1.5. Leave blank to skip annualizing.</p></div></div><div id="panel-dates" class="full" hidden><div class="fin-grid"><div><label for="startdate" class="calc-label">Start date (bought)</label><input type="date" id="startdate" class="calc-input" /></div><div><label for="enddate" class="calc-label">End date (sold or valued)</label><input type="date" id="enddate" class="calc-input" /></div><p class="hint-line full">Days between the dates are divided by 365 to get years. If your browser shows a plain text box, type the date as YYYY-MM-DD. A future end date works for projections.</p></div></div>
         <div><label for="currency" class="calc-label">Currency symbol</label><select id="currency" class="calc-select"><option value="$" selected>USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option><option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="₹">INR (₹)</option><option value="₨">PKR (₨)</option><option value="AED ">AED (د.إ)</option></select><p class="hint-line">Only changes the symbol. The maths is identical in every currency.</p></div>
@@ -744,8 +746,12 @@
       </div>
       <p class="hint-line mt-3">Type plain numbers (commas are fine). Results are estimates for planning and learning, not financial advice.</p>
     </section>
-
-    <section id="result-panel" class="result-panel fin-ui" role="region" aria-label="ROI Calculator result"></section>
+</div>
+<div class="tu-out">
+<section id="result-panel" class="result-panel fin-ui" role="region" aria-label="ROI Calculator result"></section>
+<div class="tu-result tu-result-empty" aria-hidden="true" data-empty="Your result appears here. Fill in the fields and press the button."></div>
+</div>
+</div>
     <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <section class="fin-ui mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6" aria-label="Quick examples">
@@ -897,6 +903,7 @@
 
 <script src="assets/tools-common.js"></script>
 <script src="assets/calc/roi-calculator.js"></script>
+<script src="assets/legacy-app.js" defer></script>
 <script src="../js/hira.js" defer></script>
 </body>
 </html>

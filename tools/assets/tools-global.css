@@ -497,3 +497,24 @@ body.tu-page { --tu-page: #eef2f7; background-color: #eef2f7; }
 .tu-card, .tu-wrap.tu-legacy > section.bg-white, .tu-examples {
   box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px -12px rgba(15, 23, 42, .18);
 }
+
+/* ---------- Older tools in the unified layout (Dec 2026): same as the UK Hourly Wage page ----------
+   input | result side by side from 1024px; sticky ad rail on the right from 1200px; result placeholder card. */
+.tu-wrap.tu-legacy:has(> .tu-app--legacy) { max-width: 80rem; }
+.tu-app--legacy > .tu-in, .tu-app--legacy > .tu-out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; min-width: 0; }
+.tu-app--legacy .tu-in > section, .tu-app--legacy .tu-out > section { margin: 0 !important; }
+.tu-app--legacy .tu-result-empty[hidden] { display: none; }
+.tu-legacy:has(> .tu-app--legacy) > article { max-width: 52rem; margin-left: auto; margin-right: auto; }
+@media (min-width: 1024px) {
+  .tu-app--legacy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+}
+@media (min-width: 1200px) {
+  .tu-app--legacy { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .tu-app--legacy .tu-out { display: grid; }
+  .tu-railwrap--narrow:has(.tu-app--legacy) { max-width: calc(80rem + 356px); }
+}
+/* PDF tools: right rail only (Dec 2026). Shift the column left by half the rail so column + rail sit centred. */
+@media (min-width: 1200px) { .tu-wrap.tu-legacy.pdf-main { left: -92px; } }
+@media (min-width: 1440px) { .tu-wrap.tu-legacy.pdf-main { left: -162px; } }
+@media (min-width: 1440px) and (max-width: 1719px) { .tu-wrap.tu-legacy.pdf-main--wide { left: -92px; } }
+@media (min-width: 1200px) { .tu-wrap.tu-legacy.pdf-main--wide { max-width: min(64rem, calc(100vw - 260px)); } }
