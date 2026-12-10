@@ -1,0 +1,192 @@
+/* required-exam-score-calculator: page styles moved out of the page (tools redesign, Dec 2026) */
+.glass-card {background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;}
+.latex-frac {display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1em;
+      line-height: 1.15;
+      margin: 0 0.15em;
+      color: #0b1220;}
+.latex-frac .f-num {padding: 0 0.35em 0.05em 0.35em;
+      border-bottom: 1.5px solid currentColor;}
+.latex-frac .f-den {padding: 0.05em 0.35em 0 0.35em;}
+.latex-frac.big {font-size: 1.2em;}
+.latex-frac.big .f-num {border-bottom-width: 2px;}
+.math-block {display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      color: #0b1220;
+      background: #f8fafc;
+      padding: 1rem 1.25rem;
+      border-radius: 0.5rem;
+      border-left: 4px solid #3b82f6;
+      margin: 0.35rem 0 0 0;
+      flex-wrap: wrap;
+      gap: 0.3em;
+      text-align: center;
+      overflow-x: auto;}
+.cgpa-big-value {display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0b1220;
+      line-height: 1.1;
+      flex-wrap: wrap;
+      text-align: center;}
+.cgpa-big-scale {font-size: 1.125rem;
+      font-weight: 500;
+      color: #64748b;}
+.cgpa-summary {display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;}
+@media (min-width: 640px) {
+.cgpa-summary {grid-template-columns: repeat(4, 1fr);}
+}
+.cgpa-summary-unit {background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.6rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;}
+.cgpa-summary-value {font-family: 'Montserrat', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: #0b1220;
+      line-height: 1.2;
+      word-break: break-word;}
+.cgpa-summary-label {font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      font-weight: 600;}
+.cgpa-context {background: linear-gradient(135deg, #eff6ff 0%, #ede9fe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;}
+.cgpa-context p {margin: 0.25rem 0; color: #334155; line-height: 1.6; font-size: 0.9375rem;}
+.cgpa-context strong {color: #0b1220;}
+.status-badge {display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      margin-top: 0.5rem;}
+.status-ok {background: #dcfce7; color: #166534; border: 1px solid #86efac;}
+.status-warn {background: #fef3c7; color: #92400e; border: 1px solid #fde68a;}
+.status-alert {background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;}
+.status-secure {background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;}
+.cgpa-input-grid {display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 0.75rem;}
+@media (max-width: 540px) {
+.cgpa-input-grid {grid-template-columns: 1fr;}
+}
+.cgpa-group-label {display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #1d4ed8;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;}
+.cgpa-group-num {display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;}
+.range-bar-wrap {margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;}
+.range-bar-title {font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+      margin-bottom: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;}
+.range-bar {position: relative;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, #fee2e2 0%, #fef3c7 33%, #dcfce7 66%, #bfdbfe 100%);
+      border: 1px solid #e2e8f0;
+      overflow: visible;}
+.range-bar-marker {position: absolute;
+      top: -0.4rem;
+      bottom: -0.4rem;
+      width: 3px;
+      background: #0b1220;
+      border-radius: 2px;}
+.range-bar-marker::after {content: attr(data-label);
+      position: absolute;
+      top: -1.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0b1220;
+      white-space: nowrap;
+      background: #ffffff;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.25rem;
+      border: 1px solid #cbd5e1;}
+.range-bar-scale {display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: #64748b;
+      margin-top: 0.5rem;}
+.range-bar-legend {display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;}
+@media (min-width: 640px) {
+.range-bar-legend {grid-template-columns: repeat(4, 1fr);}
+}
+.range-bar-legend-item {padding: 0.4rem 0.6rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.4rem;
+      text-align: center;}
+.range-bar-legend-item strong {display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #0b1220;
+      margin-bottom: 0.15rem;}
+.range-bar-legend-item span {font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      font-weight: 600;}

@@ -231,124 +231,468 @@
 }
   </script>
 
-  <script src="https://cdn.tailwindcss.com/"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Montserrat','sans-serif'] },
-      colors: {
-        primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-        secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-      } } } };
-  </script>
+  <!-- Formulas (KaTeX) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="assets/tools.css" />
-  <link rel="stylesheet" href="assets/tools-media.css" />
-  <style>
-    #list-wrap { margin-top:1.25rem; padding:1rem; border:2px solid #bae6fd; border-radius:1rem; background:#f0f9ff; }
-    #list-wrap[hidden] { display:none; }
-    .list-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
-    .list-head .count-line { font-weight:800; font-size:1.0625rem; color:#0c4a6e; margin:0; }
-    .reorder-hint { display:flex; align-items:center; gap:.625rem; margin:.75rem 0 0; padding:.625rem .875rem; background:#fff; border:1px dashed #38bdf8; border-radius:.75rem; font-size:.9rem; color:#0c4a6e; line-height:1.4; }
-    .reorder-hint b { color:#0369a1; }
-    .small-btn { min-height:40px; padding:.4rem .9rem; border-radius:.625rem; border:1.5px solid #bae6fd; background:#fff; color:#0369a1; font-weight:700; font-size:.8125rem; cursor:pointer; }
-    .small-btn:hover:not(:disabled) { background:#e0f2fe; border-color:#38bdf8; } .small-btn:disabled { opacity:.5; cursor:not-allowed; }
-    .file-list { list-style:none; margin:.75rem 0 0; padding:0; display:grid; gap:.75rem; }
-    .file-row { display:grid; grid-template-columns:2.25rem 6.5rem minmax(0,1fr) auto; align-items:center; gap:1rem; min-height:8rem; padding:.75rem .75rem .75rem .5rem; background:#fff; border:1px solid #cbd5e1; border-radius:.875rem; box-shadow:0 1px 3px rgba(15,23,42,.08); transition:box-shadow .15s, border-color .15s, background-color .15s; }
-    .file-row.is-dragging { border-color:#0284c7; background:#e0f2fe; box-shadow:0 12px 28px -8px rgba(2,132,199,.45); position:relative; z-index:5; }
-    .is-sorting { user-select:none; -webkit-user-select:none; }
-    .drag-handle { align-self:stretch; display:flex; align-items:center; justify-content:center; border-radius:.5rem; background:#e0f2fe; color:#0369a1; font-size:1.25rem; font-weight:800; letter-spacing:-.15em; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
-    .drag-handle:hover { background:#bae6fd; } .is-dragging .drag-handle { cursor:grabbing; }
-    .thumb { position:relative; width:6.5rem; height:6.5rem; border-radius:.625rem; overflow:hidden; background:#f8fafc; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:center; }
-    .thumb img { max-width:100%; max-height:100%; object-fit:contain; transition:transform .2s; pointer-events:none; }
-    .pos-badge { position:absolute; top:.25rem; left:.25rem; z-index:1; min-width:1.75rem; height:1.75rem; padding:0 .4rem; border-radius:999px; background:#0284c7; color:#fff; font-weight:800; font-size:.875rem; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(2,132,199,.5); }
-    .file-text { min-width:0; display:flex; flex-direction:column; gap:.25rem; }
-    .file-name { font-weight:700; color:#0b1220; font-size:1rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .file-meta { font-size:.875rem; color:#334155; }
-    .row-tools { display:flex; gap:.375rem; }
-    .row-btn { width:2.5rem; height:2.5rem; border-radius:.5rem; border:1.5px solid #bae6fd; background:#fff; color:#0369a1; font-size:1.0625rem; font-weight:800; line-height:1; cursor:pointer; }
-    .row-btn:hover:not(:disabled) { background:#e0f2fe; border-color:#38bdf8; } .row-btn:disabled { opacity:.3; cursor:not-allowed; }
-    @media (max-width:640px) {
-      .file-row { grid-template-columns:2rem 5rem minmax(0,1fr); gap:.75rem; min-height:0; }
-      .thumb { width:5rem; height:5rem; }
-      .row-tools { grid-column:1 / -1; justify-content:flex-end; }
-      .reorder-hint { font-size:.8125rem; }
-    }
-</style>
+  <!-- Calculator design system -->
+
+  <!-- Site design (tools redesign, Dec 2026) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hira.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="assets/tools-global.css">
+  <link rel="stylesheet" href="assets/tools-parts.css">
+  <link rel="stylesheet" href="assets/tools-media-ui.css">
+  <link rel="stylesheet" href="assets/calc/image-to-pdf.css">
+  <link rel="stylesheet" href="assets/tools-utilities.css">
+
 </head>
 
-<body class="tools-page bg-slate-50 text-slate-800 font-sans antialiased">
-  <a class="skip-link" href="#main-content">Skip to the image to PDF converter</a>
+<body class="tu-page">
+<a class="skip-link" href="#main-content">Skip to the calculator</a>
 
-  <nav id="site-nav" class="bg-white/80 backdrop-blur-md border-b border-slate-200 md:sticky md:top-0 z-50 shadow-sm" aria-label="Main navigation">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20 items-center">
-        <div class="flex-shrink-0 flex items-center">
-          <a class="flex items-center gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-            <img alt="Hira Science Academy logo" width="40" height="40" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" src="https://hiraacademy.com.pk/images/logo.webp"/>
-            <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-          </a>
-        </div>
-        <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-          <a class="text-blue-600 px-2 py-2 text-sm font-medium whitespace-nowrap" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-          <a class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform hover:scale-105" href="https://hiraacademy.com.pk/student-portal.html"><span aria-hidden="true">🎓</span> Student Portal</a>
-        </div>
-        <div class="flex items-center md:hidden">
-          <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100" id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <svg class="block h-6 w-6" fill="none" id="menu-icon-open" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            <svg class="hidden h-6 w-6" fill="none" id="menu-icon-close" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl" id="mobile-menu">
-      <div class="px-4 pt-2 pb-6 space-y-1">
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-blue-600 bg-blue-50" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-        <div class="pt-4"><a class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400" href="https://hiraacademy.com.pk/student-portal.html">🎓 Student Portal</a></div>
-      </div>
-    </div>
-  </nav>
+<!-- TOOLS HEADER: navigation of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<header class="site-header tools-header">
+  <div class="container header-inner">
+    <a href="/tools/" class="brand tools-brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span class="tools-brand-text">Hira Tools<small>by Hira Science Academy</small></span>
+    </a>
 
-  <header class="header-gradient hero-centered text-white relative py-6 md:py-16 overflow-hidden shadow-lg">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="hero-inner max-w-4xl mx-auto px-4 relative z-10">
-      <p class="hero-badge hidden sm:inline-block bg-yellow-400/20 text-yellow-100 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-yellow-300/30">No signup · No watermark · Files stay on your device</p>
-      <h1 class="hero-title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-2 md:mb-4 tracking-tight drop-shadow-lg">Image to PDF Converter: JPG, PNG &amp; WebP to PDF</h1>
-      <p class="hero-sub text-base md:text-xl text-blue-100 max-w-2xl leading-relaxed">Combine one or many pictures into a single PDF. Reorder, rotate, pick a page size and download. Everything happens in your browser, so your images are never uploaded.</p>
-    </div>
-  </header>
+    <nav class="nav" aria-label="Tools navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-math">Math</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-math">
+            <div>
+              <p class="dropdown-title">Numbers</p>
+              <ul>
+                <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+                <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+                <li><a href="/tools/fraction-calculator.html">Fraction Calculator</a></li>
+                <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
+                <li><a href="/tools/ratio-calculator.html">Ratio Calculator</a></li>
+                <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+                <li><a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a></li>
+                <li><a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a></li>
+                <li><a href="/tools/square-root-calculator.html">Square Root Calculator</a></li>
+                <li><a href="/tools/truth-table-calculator.html">Truth Table Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Algebra</p>
+              <ul>
+                <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+                <li><a href="/tools/linear-equation-solver.html">Linear Equation Solver</a></li>
+                <li><a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Geometry</p>
+              <ul>
+                <li><a href="/tools/slope-calculator.html">Slope Calculator</a></li>
+                <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+                <li><a href="/tools/midpoint-calculator.html">Midpoint Calculator</a></li>
+                <li><a href="/tools/triangle-calculator.html">Triangle Calculator</a></li>
+                <li><a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a></li>
+                <li><a href="/tools/circle-calculator.html">Circle Calculator</a></li>
+                <li><a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Statistics</p>
+              <ul>
+                <li><a href="/tools/average-calculator.html">Average Calculator</a></li>
+                <li><a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+                <li><a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-science">Science &amp; Grades</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-science">
+            <div>
+              <p class="dropdown-title">Physics</p>
+              <ul>
+                <li><a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a></li>
+                <li><a href="/tools/force-calculator.html">Force Calculator (F = ma)</a></li>
+                <li><a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a></li>
+                <li><a href="/tools/acceleration-calculator.html">Acceleration Calculator</a></li>
+                <li><a href="/tools/density-calculator.html">Density Calculator</a></li>
+                <li><a href="/tools/pressure-calculator.html">Pressure Calculator</a></li>
+                <li><a href="/tools/work-calculator.html">Work Calculator</a></li>
+                <li><a href="/tools/power-calculator.html">Power Calculator</a></li>
+                <li><a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a></li>
+                <li><a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Grades &amp; GPA</p>
+              <ul>
+                <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+                <li><a href="/tools/cgpa-calculator.html">CGPA Calculator</a></li>
+                <li><a href="/tools/final-grade-calculator.html">Final Grade Calculator</a></li>
+                <li><a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a></li>
+                <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+                <li><a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a></li>
+                <li><a href="/tools/grade-point-converter.html">Grade Point Converter</a></li>
+                <li><a href="/tools/study-time-calculator.html">Study Time Calculator</a></li>
+                <li><a href="/tools/attendance-calculator.html">Attendance Calculator</a></li>
+                <li><a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-money">Money</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-money">
+            <div>
+              <p class="dropdown-title">US money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a></li>
+                <li><a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a></li>
+                <li><a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a></li>
+                <li><a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a></li>
+                <li><a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a></li>
+                <li><a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a></li>
+                <li><a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a></li>
+                <li><a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a></li>
+                <li><a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">UK money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a></li>
+                <li><a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a></li>
+                <li><a href="/tools/vat-calculator.html">UK VAT Calculator</a></li>
+                <li><a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a></li>
+                <li><a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a></li>
+                <li><a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a></li>
+                <li><a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a></li>
+                <li><a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Debt &amp; retirement</p>
+              <ul>
+                <li><a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></li>
+                <li><a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a></li>
+                <li><a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a></li>
+                <li><a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Savings &amp; loans</p>
+              <ul>
+                <li><a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                <li><a href="/tools/savings-calculator.html">Savings Calculator</a></li>
+                <li><a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a></li>
+                <li><a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a></li>
+                <li><a href="/tools/roi-calculator.html">ROI Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-business">Business</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-business">
+            <div>
+              <p class="dropdown-title">Business</p>
+              <ul>
+                <li><a href="/tools/invoice-generator.html">Invoice Generator</a></li>
+                <li><a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a></li>
+                <li><a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a></li>
+                <li><a href="/tools/markup-calculator.html">Markup Calculator</a></li>
+                <li><a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a></li>
+                <li><a href="/tools/commission-calculator.html">Sales Commission Calculator</a></li>
+                <li><a href="/tools/business-profit-calculator.html">Business Profit Calculator</a></li>
+                <li><a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Marketing &amp; writing</p>
+              <ul>
+                <li><a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a></li>
+                <li><a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a></li>
+                <li><a href="/tools/qr-code-generator.html">QR Code Generator</a></li>
+                <li><a href="/tools/word-counter.html">Word &amp; Character Counter</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-utils">Utilities</button>
+          <div class="dropdown dropdown-wide dropdown-tools dropdown-right" id="dd-t-utils">
+            <div>
+              <p class="dropdown-title">Unit converters</p>
+              <ul>
+                <li><a href="/tools/unit-converter.html">Unit Converter</a></li>
+                <li><a href="/tools/length-converter.html">Length Converter</a></li>
+                <li><a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a></li>
+                <li><a href="/tools/temperature-converter.html">Temperature Converter</a></li>
+                <li><a href="/tools/area-unit-converter.html">Area Unit Converter</a></li>
+                <li><a href="/tools/volume-converter.html">Volume Converter</a></li>
+                <li><a href="/tools/speed-unit-converter.html">Speed Unit Converter</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Date &amp; time</p>
+              <ul>
+                <li><a href="/tools/age-calculator.html">Age Calculator</a></li>
+                <li><a href="/tools/time-duration-calculator.html">Time Duration Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Other</p>
+              <ul>
+                <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+                <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">PDF tools</p>
+              <ul>
+                <li><a href="/tools/image-to-pdf.html">Image to PDF Converter</a></li>
+                <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+                <li><a href="/tools/pdf-splitter.html">PDF Splitter</a></li>
+                <li><a href="/tools/pdf-merger.html">PDF Merger</a></li>
+                <li><a href="/tools/pdf-watermark.html">PDF Watermark Tool</a></li>
+              </ul>
+              <p class="dropdown-title">Image tools</p>
+              <ul>
+                <li><a href="/tools/image-compressor.html">Image Compressor</a></li>
+                <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-academy">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-academy">
+            <ul>
+              <li><a href="/"><strong>Hira Science Academy home</strong></a></li>
+              <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+              <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+              <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <div class="max-w-3xl mx-auto px-3 sm:px-6 -mt-4 relative z-20">
-    <div class="glass-card rounded-2xl px-3 py-2 md:p-5 shadow-md border border-white/50">
-      <nav aria-label="Breadcrumb" class="text-xs md:text-sm text-slate-600">
-        <ol class="flex items-center gap-2 flex-wrap justify-center">
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/#media">Media Tools</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-slate-900 font-semibold" aria-current="page">Image to PDF Converter</li>
-        </ol>
-      </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search tools, notes and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/tools/" class="btn btn-accent btn-sm portal-btn">All tools</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open tools menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <main id="main-content" class="max-w-3xl mx-auto px-3 sm:px-6 py-5 md:py-10">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Tools navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/tools/" class="m-link">All tools</a>
+      <details class="m-group">
+        <summary>Math &amp; Statistics</summary>
+        <a href="/tools/#math"><strong>All math &amp; statistics</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/fraction-calculator.html">Fraction Calculator</a>
+        <a href="/tools/decimal-calculator.html">Decimal Calculator</a>
+        <a href="/tools/ratio-calculator.html">Ratio Calculator</a>
+        <a href="/tools/proportion-calculator.html">Proportion Calculator</a>
+        <a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a>
+        <a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a>
+        <a href="/tools/square-root-calculator.html">Square Root Calculator</a>
+        <a href="/tools/truth-table-calculator.html">Truth Table Calculator</a>
+        <a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a>
+        <a href="/tools/linear-equation-solver.html">Linear Equation Solver</a>
+        <a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a>
+        <a href="/tools/slope-calculator.html">Slope Calculator</a>
+        <a href="/tools/distance-calculator.html">Distance Between Two Points</a>
+        <a href="/tools/midpoint-calculator.html">Midpoint Calculator</a>
+        <a href="/tools/triangle-calculator.html">Triangle Calculator</a>
+        <a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a>
+        <a href="/tools/circle-calculator.html">Circle Calculator</a>
+        <a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a>
+        <a href="/tools/average-calculator.html">Average Calculator</a>
+        <a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a>
+        <a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Physics</summary>
+        <a href="/tools/#physics"><strong>All physics</strong></a>
+        <a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a>
+        <a href="/tools/force-calculator.html">Force Calculator (F = ma)</a>
+        <a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a>
+        <a href="/tools/acceleration-calculator.html">Acceleration Calculator</a>
+        <a href="/tools/density-calculator.html">Density Calculator</a>
+        <a href="/tools/pressure-calculator.html">Pressure Calculator</a>
+        <a href="/tools/work-calculator.html">Work Calculator</a>
+        <a href="/tools/power-calculator.html">Power Calculator</a>
+        <a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a>
+        <a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Education &amp; GPA</summary>
+        <a href="/tools/#academic"><strong>All education &amp; gpa</strong></a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/cgpa-calculator.html">CGPA Calculator</a>
+        <a href="/tools/final-grade-calculator.html">Final Grade Calculator</a>
+        <a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a>
+        <a href="/tools/grade-point-converter.html">Grade Point Converter</a>
+        <a href="/tools/study-time-calculator.html">Study Time Calculator</a>
+        <a href="/tools/attendance-calculator.html">Attendance Calculator</a>
+        <a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a>
+      </details>
+      <details class="m-group">
+        <summary>Finance</summary>
+        <a href="/tools/#finance"><strong>All finance</strong></a>
+        <a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a>
+        <a href="/tools/savings-calculator.html">Savings Calculator</a>
+        <a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a>
+        <a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a>
+        <a href="/tools/roi-calculator.html">ROI Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Date &amp; Time</summary>
+        <a href="/tools/#datetime"><strong>All date &amp; time</strong></a>
+        <a href="/tools/age-calculator.html">Age Calculator</a>
+        <a href="/tools/time-duration-calculator.html">Time Duration Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Unit Converters</summary>
+        <a href="/tools/#conversions"><strong>All unit converters</strong></a>
+        <a href="/tools/unit-converter.html">Unit Converter</a>
+        <a href="/tools/length-converter.html">Length Converter</a>
+        <a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a>
+        <a href="/tools/temperature-converter.html">Temperature Converter</a>
+        <a href="/tools/area-unit-converter.html">Area Unit Converter</a>
+        <a href="/tools/volume-converter.html">Volume Converter</a>
+        <a href="/tools/speed-unit-converter.html">Speed Unit Converter</a>
+      </details>
+      <details class="m-group">
+        <summary>PDF Tools</summary>
+        <a href="/tools/#media"><strong>All pdf tools</strong></a>
+        <a href="/tools/image-to-pdf.html">Image to PDF Converter</a>
+        <a href="/tools/pdf-to-image.html">PDF to Image Converter</a>
+        <a href="/tools/pdf-splitter.html">PDF Splitter</a>
+        <a href="/tools/pdf-merger.html">PDF Merger</a>
+        <a href="/tools/pdf-watermark.html">PDF Watermark Tool</a>
+      </details>
+      <details class="m-group">
+        <summary>Image Tools</summary>
+        <a href="/tools/#image"><strong>All image tools</strong></a>
+        <a href="/tools/image-compressor.html">Image Compressor</a>
+        <a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a>
+      </details>
+      <details class="m-group">
+        <summary>Other Utilities</summary>
+        <a href="/tools/#pakistan"><strong>All other utilities</strong></a>
+        <a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <details class="m-group">
+        <summary>US Money &amp; Tax</summary>
+        <a href="/tools/#us-finance"><strong>All us money &amp; tax</strong></a>
+        <a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a>
+        <a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a>
+        <a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a>
+        <a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+        <a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a>
+        <a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a>
+        <a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a>
+        <a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a>
+        <a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a>
+        <a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>UK Money &amp; Tax</summary>
+        <a href="/tools/#uk-finance"><strong>All uk money &amp; tax</strong></a>
+        <a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a>
+        <a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a>
+        <a href="/tools/vat-calculator.html">UK VAT Calculator</a>
+        <a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a>
+        <a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a>
+        <a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a>
+        <a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a>
+        <a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Business</summary>
+        <a href="/tools/#business"><strong>All business</strong></a>
+        <a href="/tools/invoice-generator.html">Invoice Generator</a>
+        <a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a>
+        <a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a>
+        <a href="/tools/markup-calculator.html">Markup Calculator</a>
+        <a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a>
+        <a href="/tools/commission-calculator.html">Sales Commission Calculator</a>
+        <a href="/tools/business-profit-calculator.html">Business Profit Calculator</a>
+        <a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Debt &amp; Retirement</summary>
+        <a href="/tools/#debt"><strong>All debt &amp; retirement</strong></a>
+        <a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+        <a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a>
+        <a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a>
+        <a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Marketing &amp; Writing</summary>
+        <a href="/tools/#marketing"><strong>All marketing &amp; writing</strong></a>
+        <a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a>
+        <a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a>
+        <a href="/tools/qr-code-generator.html">QR Code Generator</a>
+        <a href="/tools/word-counter.html">Word &amp; Character Counter</a>
+      </details>
+      <details class="m-group">
+        <summary>Hira Science Academy</summary>
+        <a href="/"><strong>Academy home</strong></a>
+        <a href="/9th-class-notes.html">Class 9 Notes</a>
+        <a href="/10th-class-notes.html">Class 10 Notes</a>
+        <a href="/blog.html">Study Tips &amp; Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/tools/" class="btn btn-accent">Browse all 100 tools</a>
+    </div>
+  </nav>
+</header>
 
-    <section id="tool-card" class="ic-ui bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="Image to PDF converter">
+<!-- role="main" on a div, as on the other redesigned pages -->
+<div id="main" role="main">
+
+<section class="hero page-hero tool-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <ol>
+        <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/#media">Media Tools</a></li>
+        <li aria-current="page">Image to PDF Converter</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><a href="https://hiraacademy.com.pk/tools/#media"><span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>PDF Tools</a></p>
+    <h1 id="page-title">Image to PDF Converter: JPG, PNG &amp; WebP to PDF</h1>
+    <p class="hero-tagline">Combine one or many pictures into a single PDF. Reorder, rotate, pick a page size and download. Everything happens in your browser, so your images are never uploaded.</p>
+  </div>
+</section>
+
+<div class="tu-wrap" id="main-content">
+
+    <div class="tu-app tu-app--2col">
+      <div class="tu-in">
+      <section class="tu-card ic-ui" id="tool-card" aria-label="Image to PDF converter">
       <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-describedby="dz-help">
         <p class="dz-title">Drag and drop images here, or choose files</p>
         <p class="dz-sub" id="dz-help">JPG, PNG or WebP · up to 100 images · 50 MB each · select several at once</p>
@@ -420,40 +764,35 @@
         <span id="busy" class="busy-text" role="status" hidden>Creating PDF…</span>
       </div>
     </section>
+      
+      </div>
 
-    <section id="result-panel" class="result-panel ic-ui" role="region" aria-label="PDF result" aria-busy="false"></section>
+      <div class="tu-out">
+        <section class="tu-result result-panel ic-ui" id="result-panel" role="region" aria-label="PDF result"
+                 data-empty="Your result appears here. Fill in the fields and press the button."></section>
 
-    <section class="ic-ui mt-6" aria-label="Privacy">
+
+        <aside class="tu-ad" aria-label="Advertisement">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="3394832329" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </aside>
+
+        <section class="tu-examples ic-ui" aria-label="Privacy">
       <p class="plain-lead"><strong>Private by design:</strong> your images are turned into a PDF by your own browser and are never uploaded. There is no watermark, no sign-up and no daily limit. JPG files are placed into the PDF unchanged, so a photo keeps exactly the quality it had.</p>
     </section>
+      </div>
+    </div>
+    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
+    
 
-   <!-- ============================================================ -->
-<!-- Ad Slot — Image to PDF Converter                             -->
-<!-- ============================================================ -->
-<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
-  <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="3394832329"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
-
-    <article class="space-y-8 text-gray-700 mt-8">
+    <article class="tu-article">
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to convert images to PDF online for free</h2>
-        <p class="leading-relaxed mb-3">
+        <h2>How to convert images to PDF online for free</h2>
+        <p>
           This image to PDF converter turns JPG, PNG and WebP pictures into a single PDF document. It works on phones, tablets and computers, needs no app or account, and does all of the work inside your browser. Choose one image to make a one-page PDF, or add many to build a multi-page document such as a scanned form, a set of receipts, a portfolio or homework photographed page by page.
         </p>
-        <ol class="list-decimal pl-6 space-y-2 leading-relaxed">
+        <ol>
           <li>Drag your images onto the drop area, or tap it to choose files. You can select several at once and add more later.</li>
           <li>Check the order in the list. Use the arrows to move an image up or down, <strong>⟳</strong> to rotate it, or <strong>Sort A–Z</strong> to order by file name.</li>
           <li>Pick a page size (A4, US Letter, A3, A5, Legal, or the same size as each image), the orientation and a margin.</li>
@@ -463,21 +802,21 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Convert JPG, PNG or WebP to PDF</h2>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">JPG to PDF</h3>
-        <p class="leading-relaxed mb-3">JPG (JPEG) photos are embedded into the PDF exactly as they are. Nothing is decoded and re-compressed, so there is no extra quality loss and the PDF is only slightly larger than the photos themselves. If a photo from a phone is stored sideways because of its camera rotation setting, the tool detects that and straightens it, so it appears the right way up on the page.</p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">PNG to PDF</h3>
-        <p class="leading-relaxed mb-3">PNG screenshots, diagrams and scans stay sharp because they are stored losslessly. Transparent areas are kept inside the PDF and show against the white page. Large PNGs can make a large PDF, so use one of the smaller-file options if you need to email the result.</p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">WebP to PDF</h3>
-        <p class="leading-relaxed">WebP images from websites and newer phones are accepted too, and are handled in the same way as PNG. Many older programs and some printers cannot open WebP, so converting to PDF is a reliable way to share or print them.</p>
+        <h2>Convert JPG, PNG or WebP to PDF</h2>
+        <h3>JPG to PDF</h3>
+        <p>JPG (JPEG) photos are embedded into the PDF exactly as they are. Nothing is decoded and re-compressed, so there is no extra quality loss and the PDF is only slightly larger than the photos themselves. If a photo from a phone is stored sideways because of its camera rotation setting, the tool detects that and straightens it, so it appears the right way up on the page.</p>
+        <h3>PNG to PDF</h3>
+        <p>PNG screenshots, diagrams and scans stay sharp because they are stored losslessly. Transparent areas are kept inside the PDF and show against the white page. Large PNGs can make a large PDF, so use one of the smaller-file options if you need to email the result.</p>
+        <h3>WebP to PDF</h3>
+        <p>WebP images from websites and newer phones are accepted too, and are handled in the same way as PNG. Many older programs and some printers cannot open WebP, so converting to PDF is a reliable way to share or print them.</p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Page size, orientation and margins</h2>
-        <p class="leading-relaxed mb-3">Images are scaled to fit inside the page without being stretched or cropped, and are centred. With <strong>Automatic</strong> orientation, a wide picture gets a landscape page and a tall picture gets a portrait page, so a mixed batch looks right without any manual work. Choosing <strong>Same size as each image</strong> makes every page exactly as large as its picture, which is best for screenshots and for keeping images at their native proportions.</p>
+        <h2>Page size, orientation and margins</h2>
+        <p>Images are scaled to fit inside the page without being stretched or cropped, and are centred. With <strong>Automatic</strong> orientation, a wide picture gets a landscape page and a tall picture gets a portrait page, so a mixed batch looks right without any manual work. Choosing <strong>Same size as each image</strong> makes every page exactly as large as its picture, which is best for screenshots and for keeping images at their native proportions.</p>
         <div class="size-table-wrap">
           <table class="size-table">
-            <caption class="sr-only">Page sizes available in the image to PDF converter</caption>
+            <caption>Page sizes available in the image to PDF converter</caption>
             <thead><tr><th scope="col">Page size</th><th scope="col">Dimensions</th><th scope="col">Typically used for</th></tr></thead>
             <tbody>
               <tr><th scope="row">A4</th><td>210 × 297 mm</td><td>Documents, forms and printing in most countries outside North America</td></tr>
@@ -492,24 +831,27 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to make the PDF smaller</h2>
-        <p class="leading-relaxed mb-3">Many websites limit uploads to a few megabytes. If your PDF is too big, set <strong>Image quality</strong> to one of the smaller-file options. The tool then re-encodes every image as JPEG at 90%, 75% or 55% quality before placing it in the PDF. Transparent areas become white. To go further, shrink the pictures first with the <a href="image-compressor.html" class="text-blue-600 underline hover:text-blue-800">image compressor</a>, which can aim for a target such as 100 KB or 1 MB per image, then combine them here.</p>
+        <h2>How to make the PDF smaller</h2>
+        <p>Many websites limit uploads to a few megabytes. If your PDF is too big, set <strong>Image quality</strong> to one of the smaller-file options. The tool then re-encodes every image as JPEG at 90%, 75% or 55% quality before placing it in the PDF. Transparent areas become white. To go further, shrink the pictures first with the <a href="image-compressor.html">image compressor</a>, which can aim for a target such as 100 KB or 1 MB per image, then combine them here.</p>
       </section>
 
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="4219014748" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Common uses</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h2>Common uses</h2>
+        <ul>
           <li><strong>Scanned documents.</strong> Photograph each page with your phone, add the photos in order and create one PDF to email or upload.</li>
           <li><strong>Forms and applications.</strong> Combine an ID card, a certificate and a photo into a single file when a portal accepts only one PDF.</li>
-          <li><strong>Homework and notes.</strong> Turn photos of handwritten pages into one document for a teacher. See the <a href="exam-percentage-calculator.html" class="text-blue-600 underline hover:text-blue-800">Exam Percentage Calculator</a> for checking marks afterwards.</li>
+          <li><strong>Homework and notes.</strong> Turn photos of handwritten pages into one document for a teacher. See the <a href="exam-percentage-calculator.html">Exam Percentage Calculator</a> for checking marks afterwards.</li>
           <li><strong>Receipts and invoices.</strong> Merge several receipt photos into one expense report.</li>
           <li><strong>Portfolios and presentations.</strong> Put artwork or design screenshots into a tidy, shareable PDF.</li>
         </ul>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Limitations to know about</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h2>Limitations to know about</h2>
+        <ul>
           <li><strong>One image per page.</strong> The tool does not place several pictures on a single page.</li>
           <li><strong>No text recognition.</strong> The PDF contains pictures, not selectable text. It is not searchable unless you run OCR elsewhere.</li>
           <li><strong>Limits.</strong> Up to 100 images, 50 MB each, and no more than 60 megapixels per image, because browsers run out of memory beyond that.</li>
@@ -519,168 +861,166 @@
       </section>
 
       <section>
-        <p class="plain-lead">Need to go the other way? The <a href="pdf-to-image.html" class="text-blue-700 underline font-semibold">PDF to image converter</a> turns every page of a PDF into JPG, PNG or WebP files, also without uploading anything.</p>
+        <p class="tu-lead">Need to go the other way? The <a href="pdf-to-image.html">PDF to image converter</a> turns every page of a PDF into JPG, PNG or WebP files, also without uploading anything.</p>
       </section>
 <!-- ============================================================ -->
 <!-- Ad Slot — Image to PDF Converter 2                           -->
 <!-- ============================================================ -->
-<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
-  <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="4219014748"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
-
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Frequently asked questions</h2>
-        <div class="space-y-3">
-          <details class="faq-item">
-            <summary>Is this image to PDF converter really free?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Yes. It is free with no sign-up, no watermark and no daily limit. It runs in your web browser on a phone, tablet or computer.</p>
+        <h2>Frequently asked questions</h2>
+        <div>
+          <details class="tu-faq">
+            <summary>Is this image to PDF converter really free?</summary>
+            <p>Yes. It is free with no sign-up, no watermark and no daily limit. It runs in your web browser on a phone, tablet or computer.</p>
           </details>
-          <details class="faq-item">
-            <summary>Are my images uploaded to a server?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">No. The images are read and turned into a PDF by your own browser, and this tool contains no upload code. The only thing passed to analytics is the name of an action such as “download”, never your pictures or file names. Like the rest of the site, the page loads Google Analytics and Google advertising scripts; see the <a href="https://hiraacademy.com.pk/privacy-policy.html" class="text-blue-600 underline hover:text-blue-800">Privacy Policy</a> for details.</p>
+          <details class="tu-faq">
+            <summary>Are my images uploaded to a server?</summary>
+            <p>No. The images are read and turned into a PDF by your own browser, and this tool contains no upload code. The only thing passed to analytics is the name of an action such as “download”, never your pictures or file names. Like the rest of the site, the page loads Google Analytics and Google advertising scripts; see the <a href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a> for details.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can I combine several images into one PDF?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Yes. Select or drag in as many as 100 images. Each becomes one page, in the order shown in the list. You can reorder, rotate, remove and sort them before creating the PDF.</p>
+          <details class="tu-faq">
+            <summary>Can I combine several images into one PDF?</summary>
+            <p>Yes. Select or drag in as many as 100 images. Each becomes one page, in the order shown in the list. You can reorder, rotate, remove and sort them before creating the PDF.</p>
           </details>
-          <details class="faq-item">
-            <summary>Which image formats can I convert to PDF?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">JPG/JPEG, PNG and WebP. The tool checks the real file type, not just the extension. HEIC, GIF, BMP, TIFF and SVG files are not supported, so convert them to JPG or PNG first.</p>
+          <details class="tu-faq">
+            <summary>Which image formats can I convert to PDF?</summary>
+            <p>JPG/JPEG, PNG and WebP. The tool checks the real file type, not just the extension. HEIC, GIF, BMP, TIFF and SVG files are not supported, so convert them to JPG or PNG first.</p>
           </details>
-          <details class="faq-item">
-            <summary>Will converting to PDF reduce my image quality?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Not with the default Original setting. JPG files are placed in the PDF unchanged, and PNG and WebP are stored losslessly. Quality only drops if you choose one of the smaller-file options, which re-encode the images as JPEG.</p>
+          <details class="tu-faq">
+            <summary>Will converting to PDF reduce my image quality?</summary>
+            <p>Not with the default Original setting. JPG files are placed in the PDF unchanged, and PNG and WebP are stored losslessly. Quality only drops if you choose one of the smaller-file options, which re-encode the images as JPEG.</p>
           </details>
-          <details class="faq-item">
-            <summary>How do I change the order of the pages?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Use the up and down arrows beside each image, or press Sort A–Z to order by file name. The numbers in the list show the final page order.</p>
+          <details class="tu-faq">
+            <summary>How do I change the order of the pages?</summary>
+            <p>Use the up and down arrows beside each image, or press Sort A–Z to order by file name. The numbers in the list show the final page order.</p>
           </details>
-          <details class="faq-item">
-            <summary>What page size should I choose?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Use A4 for most countries and US Letter for the United States and Canada. Choose “Same size as each image” to keep every page exactly the size of its picture, which suits screenshots and artwork.</p>
+          <details class="tu-faq">
+            <summary>What page size should I choose?</summary>
+            <p>Use A4 for most countries and US Letter for the United States and Canada. Choose “Same size as each image” to keep every page exactly the size of its picture, which suits screenshots and artwork.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why is my PDF so large, and how do I shrink it?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Lossless PNG files and high-resolution photos make large PDFs. Set Image quality to a smaller-file option, or compress the pictures first with the image compressor. Either way you can compare the file size in the result panel before downloading.</p>
+          <details class="tu-faq">
+            <summary>Why is my PDF so large, and how do I shrink it?</summary>
+            <p>Lossless PNG files and high-resolution photos make large PDFs. Set Image quality to a smaller-file option, or compress the pictures first with the image compressor. Either way you can compare the file size in the result panel before downloading.</p>
           </details>
-          <details class="faq-item">
-            <summary>Does it work on iPhone and Android?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Yes. Tap the drop area to choose photos from your gallery. Very large photos can be limited by your phone’s memory, so create the PDF in smaller batches if it stops.</p>
+          <details class="tu-faq">
+            <summary>Does it work on iPhone and Android?</summary>
+            <p>Yes. Tap the drop area to choose photos from your gallery. Very large photos can be limited by your phone’s memory, so create the PDF in smaller batches if it stops.</p>
           </details>
         </div>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">More tools and calculators</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <li><a href="pdf-to-image.html" class="text-blue-600 underline hover:text-blue-800 font-medium">PDF to Image Converter</a> <span class="text-sm text-slate-600">for PDF to JPG, PNG or WebP</span></li>
-          <li><a href="image-compressor.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Image Compressor</a> <span class="text-sm text-slate-600">shrink pictures before making a PDF</span></li>
-          <li><a href="picture-resizer-bise.html" class="text-blue-600 underline hover:text-blue-800 font-medium">BISE Picture Resizer</a> <span class="text-sm text-slate-600">for 130×130 JPG photos under 20 KB</span></li>
-          <li><a href="unit-converter.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Unit Converter</a> <span class="text-sm text-slate-600">for length, mass, temperature and more</span></li>
+        <h2>More tools and calculators</h2>
+        <ul>
+          <li><a href="pdf-to-image.html">PDF to Image Converter</a> <span>for PDF to JPG, PNG or WebP</span></li>
+          <li><a href="image-compressor.html">Image Compressor</a> <span>shrink pictures before making a PDF</span></li>
+          <li><a href="picture-resizer-bise.html">BISE Picture Resizer</a> <span>for 130×130 JPG photos under 20 KB</span></li>
+          <li><a href="unit-converter.html">Unit Converter</a> <span>for length, mass, temperature and more</span></li>
         </ul>
-        <p class="mt-3 text-sm text-slate-600"><a href="https://hiraacademy.com.pk/tools/" class="text-blue-600 underline hover:text-blue-800 font-medium">Browse all Tools &amp; Calculators</a> on Hira Science Academy.</p>
+        <p><a href="https://hiraacademy.com.pk/tools/">Browse all Tools &amp; Calculators</a> on Hira Science Academy.</p>
       </section>
     </article>
-  </main>
+  </div>
 
-<footer class="bg-blue-900 text-gray-100 shadow-xl relative z-10 mt-12">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <a class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-          <img alt="Hira Science Academy logo" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" src="https://hiraacademy.com.pk/images/logo.webp"/>
-          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent text-center lg:text-left">Hira Science Academy</span>
+</div>
+
+<!-- TOOLS FOOTER: footer of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<footer class="site-footer tools-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/tools/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Tools</span>
         </a>
-        <p class="mt-4 text-sm text-gray-200 leading-relaxed max-w-xs mx-auto lg:mx-0 text-center lg:text-left">Subject specialist education by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry).</p>
+        <p>100 free calculators and tools for maths, physics, grades, US and UK money and tax, business, units, PDFs and images. No signup: everything runs in your browser and your files never leave your device. Made by the teachers of <a href="/">Hira Science Academy</a>.</p>
       </div>
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Programs</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class9">9th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class10">10th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">F.Sc Pre-Medical</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">Entry Test Prep</a></li>
+
+      <div class="footer-links">
+        <div>
+          <h2>Tool categories</h2>
+          <ul>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/tools/#math">Math &amp; Statistics</a></li>
+            <li><a href="/tools/#physics">Physics</a></li>
+            <li><a href="/tools/#academic">Education &amp; GPA</a></li>
+            <li><a href="/tools/#finance">Finance</a></li>
+            <li><a href="/tools/#datetime">Date &amp; Time</a></li>
+            <li><a href="/tools/#conversions">Unit Converters</a></li>
+            <li><a href="/tools/#media">PDF Tools</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#pakistan">Other Utilities</a></li>
+            <li><a href="/tools/#us-finance">US Money &amp; Tax</a></li>
+            <li><a href="/tools/#uk-finance">UK Money &amp; Tax</a></li>
+            <li><a href="/tools/#business">Business</a></li>
+            <li><a href="/tools/#debt">Debt &amp; Retirement</a></li>
+            <li><a href="/tools/#marketing">Marketing &amp; Writing</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Resources</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/blog.html">Study Tips &amp; Blog</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/pairing-scheme.html">Pairing Scheme</a></li>
+        <div>
+          <h2>Popular tools</h2>
+          <ul>
+            <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+            <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+            <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+            <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+            <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+            <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+            <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Legal</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li>
+        <div>
+          <h2>Hira Science Academy</h2>
+          <ul>
+            <li><a href="/">Academy home</a></li>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">About</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/about.html">About Hira Academy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-blue-700/60 pt-6 space-y-2 text-center">
-      <p class="text-base text-gray-200">© 2026 Hira Science Academy. All rights reserved. | Free Online Calculators</p>
-      <p class="text-sm text-gray-300">Tools &amp; Calculators by <a class="text-cyan-400 hover:text-cyan-300 underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab">Muhammad Tayyab</a> (MSc Mathematics, Subject Specialist) · Hira Science Academy, Daska</p>
-    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Results are for learning and planning: check important figures with your school, bank or board.</p>
   </div>
 </footer>
 
-  <a aria-label="Chat with Hira Science Academy on WhatsApp" class="fixed bottom-6 left-6 z-50 group" href="https://wa.me/923007242631" rel="noopener noreferrer" target="_blank">
-    <div class="flex items-center gap-3">
-      <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-all duration-300 group-hover:scale-110">
-        <span class="absolute inset-0 rounded-full border-2 border-green-300/60 animate-ping opacity-30"></span>
-        <svg class="relative w-8 h-8 sm:w-9 sm:h-9" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
-          <path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"></path>
-        </svg>
-      </div>
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/923007242631"
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+</a>
+
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- 🔍 Pagefind site search dialog (files in /pagefind/ are created by the GitHub build step) -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
     </div>
-  </a>
+    <div id="pf-search"></div>
+  </div>
+</div>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-
-  <script src="assets/tools-common.js"></script>
-  <script src="assets/image-to-pdf.js"></script>
-  <script>
-  (function () {
-    'use strict';
-    var btn = document.getElementById('mobile-menu-button'), menu = document.getElementById('mobile-menu');
-    var io = document.getElementById('menu-icon-open'), ic = document.getElementById('menu-icon-close');
-    if (btn && menu) btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('hidden') === false;
-      btn.setAttribute('aria-expanded', String(open)); io.classList.toggle('hidden'); ic.classList.toggle('hidden');
-    });
-    document.querySelectorAll('ins.adsbygoogle').forEach(function () { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked or not loaded */ } });
-    var btt = document.getElementById('backToTop');
-    if (btt) {
-      window.addEventListener('scroll', function () { btt.classList.toggle('show', window.pageYOffset > 400); }, { passive: true });
-      btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    }
-  })();
-  </script>
+<script src="assets/tools-registry.js"></script>
+<script src="assets/calculator-ui.js"></script>
+<script src="assets/calc/image-to-pdf.js"></script>
+<script src="../js/hira.js" defer></script>
 </body>
 </html>

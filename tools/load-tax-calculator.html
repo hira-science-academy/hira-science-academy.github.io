@@ -78,270 +78,466 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com/"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Montserrat','sans-serif'] },
-        colors: {
-          primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-          secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-        }
-      }}
-    };
-  </script>
+  <!-- Formulas (KaTeX) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="assets/tools.css" />
+  <!-- Calculator design system -->
 
-  <style>
-    body { background: #f9fafb; color: #0f172a; }
-    .header-gradient {
-      background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important;
-      position: relative;
-      overflow: hidden;
-    }
-    .header-gradient::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.15), transparent 60%), radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.08), transparent 50%);
-      pointer-events: none;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    nav.bg-white\/80 {
-      background: rgba(255, 255, 255, 0.85) !important;
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .bg-blue-900 {
-      background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important;
-      border-top: 1px solid rgba(37, 99, 235, 0.15);
-    }
-    .student-portal-blink { animation: portalPulse 1.8s infinite ease-in-out; }
-    @keyframes portalPulse {
-      0% { box-shadow: 0 0 0px rgba(250,204,21,0.6); }
-      50% { box-shadow: 0 0 18px rgba(250,204,21,0.9); }
-      100% { box-shadow: 0 0 0px rgba(250,204,21,0.6); }
-    }
-    .back-to-top {
-      position: fixed; bottom: 6rem; right: 1.5rem;
-      background: #0284c7; color: white;
-      width: 3.5rem; height: 3.5rem; border-radius: 9999px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 25px -5px rgba(2,132,199,0.5);
-      opacity: 0; visibility: hidden; transition: all 0.3s;
-      cursor: pointer; z-index: 40; font-size: 1.25rem; font-weight: 700;
-    }
-    .back-to-top.show { opacity: 1; visibility: visible; }
-    .back-to-top:hover { background: #0369a1; transform: translateY(-5px); }
+  <!-- Site design (tools redesign, Dec 2026) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hira.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="assets/tools-global.css">
+  <link rel="stylesheet" href="assets/tools-parts.css">
+  <link rel="stylesheet" href="assets/calc/load-tax-calculator.css">
+  <link rel="stylesheet" href="assets/tools-utilities.css">
 
-    .avg-result-value {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #0b1220;
-      line-height: 1.15;
-      word-break: break-word;
-    }
-    .avg-summary {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-    @media (min-width: 640px) { .avg-summary { grid-template-columns: repeat(2, 1fr); } }
-    .avg-summary-unit {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      padding: 0.875rem 0.75rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.25rem;
-    }
-    .avg-summary-value {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: #0b1220;
-      line-height: 1.2;
-      word-break: break-word;
-    }
-    .avg-summary-label {
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #64748b;
-      font-weight: 600;
-    }
-    .hero-centered { text-align: center; }
-    .hero-centered h1, .hero-centered p { text-align: center; margin-left: auto; margin-right: auto; }
-    .calc-toggle-btns { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .calc-toggle-btns button { flex: 1; padding: 10px 15px; font-weight: 600; border-radius: 8px; cursor: pointer; border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; transition: all 0.2s; }
-    .calc-toggle-btns button.active { background: #0284c7; color: white; border-color: #0284c7; }
-    .note-box {
-      background: #fef3c7;
-      border-left: 4px solid #f59e0b;
-      padding: 1rem 1.25rem;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      line-height: 1.6;
-      color: #78350f;
-    }
-    .example-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
-    .example-table th, .example-table td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    .example-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
-    .example-table tr:last-child td { border-bottom: none; }
-    .example-table td:last-child { font-weight: 700; color: #0284c7; }
-    @media (max-width: 640px) {
-      .example-table { font-size: 0.8rem; }
-      .example-table th, .example-table td { padding: 0.5rem 0.4rem; }
-    }
-
-    /* Answer box (primary answer first) */
-    .answer-box {
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      border-radius: 1rem;
-      padding: 1rem 1.25rem;
-      box-shadow: 0 4px 16px rgba(2,132,199,0.12);
-      margin-bottom: 1rem;
-    }
-    .answer-box .answer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;
-    }
-    .answer-box .answer-heading {
-      font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #0369a1;
-    }
-    .answer-box .answer-value {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.875rem; font-weight: 800; color: #0b1220;
-      line-height: 1.15; word-break: break-word;
-    }
-    .answer-box .answer-value small { font-size: 0.95rem; font-weight: 500; color: #475569; }
-    .copy-btn {
-      border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1;
-      border-radius: 0.5rem; padding: 0.4rem 0.7rem; font-size: 0.75rem;
-      font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .copy-btn:hover { background: #bae6fd; }
-    .answer-box details > summary {
-      cursor: pointer; font-weight: 700; color: #0369a1; font-size: 0.9rem;
-      margin-top: 0.5rem; user-select: none;
-    }
-    .answer-box details > summary:hover { text-decoration: underline; }
-
-    /* Ad containers */
-    .ad-slot { min-height: 100px; display: block; }
-    .ad-label {
-      font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em;
-      color: #94a3b8; text-align: center; margin-bottom: 0.25rem; font-weight: 600;
-    }
-
-    /* Readability */
-    article p { color: #0f172a; }
-    .prose-justify { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-
-    /* Mobile input comfort */
-    @media (max-width:540px){
-      .calc-input{font-size:16px;min-height:48px}
-      .sign-btn{min-width:48px;min-height:48px}
-      .btn-calc{min-height:48px;flex:1 1 auto}
-    }
-  </style>
 </head>
 
-<body class="tools-page bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="tu-page">
+<a class="skip-link" href="#main-content">Skip to the calculator</a>
 
-  <!-- NAV -->
-  <nav id="site-nav" class="bg-white/80 backdrop-blur-md border-b border-slate-200 md:sticky md:top-0 z-50 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20 items-center">
-        <div class="flex-shrink-0 flex items-center">
-          <a class="flex items-center gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-            <img alt="Hira Science Academy Logo" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" src="https://hiraacademy.com.pk/images/logo.webp"/>
-            <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-          </a>
-        </div>
-        <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-          <a class="text-blue-600 px-2 py-2 text-sm font-medium whitespace-nowrap" href="https://hiraacademy.com.pk/tools/index.html">Tools &amp; Calculators</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-          <a class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform hover:scale-105" href="https://hiraacademy.com.pk/student-portal.html"><span>🎓</span> Student Portal</a>
-        </div>
-        <div class="flex items-center md:hidden">
-          <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100" id="mobile-menu-button" type="button">
-            <span class="sr-only">Open main menu</span>
-            <svg class="block h-6 w-6" fill="none" id="menu-icon-open" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            <svg class="hidden h-6 w-6" fill="none" id="menu-icon-close" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl" id="mobile-menu">
-      <div class="px-4 pt-2 pb-6 space-y-1">
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-blue-600 bg-blue-50" href="https://hiraacademy.com.pk/tools/index.html">Tools &amp; Calculators</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-        <div class="pt-4"><a class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400" href="https://hiraacademy.com.pk/student-portal.html">🎓 Student Portal</a></div>
-      </div>
-    </div>
-  </nav>
+<!-- TOOLS HEADER: navigation of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<header class="site-header tools-header">
+  <div class="container header-inner">
+    <a href="/tools/" class="brand tools-brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span class="tools-brand-text">Hira Tools<small>by Hira Science Academy</small></span>
+    </a>
 
-  <!-- HERO -->
-  <header class="header-gradient hero-centered text-white relative py-6 md:py-16 overflow-hidden shadow-lg">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="absolute top-0 left-0 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-    <div class="max-w-4xl mx-auto px-4 relative z-10">
-      <span class="hidden sm:inline-block bg-yellow-400/20 text-yellow-100 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 border border-yellow-300/30">Pakistan · Jazz · Telenor · Zong · Ufone</span>
-      <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold mb-3 tracking-tight drop-shadow-lg text-center">Mobile Balance Calculator and Load Tax Calculator for Pakistan</h1>
-      <p class="text-base md:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed text-center">Enter your recharge amount to see the advance tax deduction and the balance credited to your account. Works for Jazz, Telenor, Zong and Ufone.</p>
-    </div>
-  </header>
+    <nav class="nav" aria-label="Tools navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-math">Math</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-math">
+            <div>
+              <p class="dropdown-title">Numbers</p>
+              <ul>
+                <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+                <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+                <li><a href="/tools/fraction-calculator.html">Fraction Calculator</a></li>
+                <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
+                <li><a href="/tools/ratio-calculator.html">Ratio Calculator</a></li>
+                <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+                <li><a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a></li>
+                <li><a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a></li>
+                <li><a href="/tools/square-root-calculator.html">Square Root Calculator</a></li>
+                <li><a href="/tools/truth-table-calculator.html">Truth Table Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Algebra</p>
+              <ul>
+                <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+                <li><a href="/tools/linear-equation-solver.html">Linear Equation Solver</a></li>
+                <li><a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Geometry</p>
+              <ul>
+                <li><a href="/tools/slope-calculator.html">Slope Calculator</a></li>
+                <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+                <li><a href="/tools/midpoint-calculator.html">Midpoint Calculator</a></li>
+                <li><a href="/tools/triangle-calculator.html">Triangle Calculator</a></li>
+                <li><a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a></li>
+                <li><a href="/tools/circle-calculator.html">Circle Calculator</a></li>
+                <li><a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Statistics</p>
+              <ul>
+                <li><a href="/tools/average-calculator.html">Average Calculator</a></li>
+                <li><a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+                <li><a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-science">Science &amp; Grades</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-science">
+            <div>
+              <p class="dropdown-title">Physics</p>
+              <ul>
+                <li><a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a></li>
+                <li><a href="/tools/force-calculator.html">Force Calculator (F = ma)</a></li>
+                <li><a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a></li>
+                <li><a href="/tools/acceleration-calculator.html">Acceleration Calculator</a></li>
+                <li><a href="/tools/density-calculator.html">Density Calculator</a></li>
+                <li><a href="/tools/pressure-calculator.html">Pressure Calculator</a></li>
+                <li><a href="/tools/work-calculator.html">Work Calculator</a></li>
+                <li><a href="/tools/power-calculator.html">Power Calculator</a></li>
+                <li><a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a></li>
+                <li><a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Grades &amp; GPA</p>
+              <ul>
+                <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+                <li><a href="/tools/cgpa-calculator.html">CGPA Calculator</a></li>
+                <li><a href="/tools/final-grade-calculator.html">Final Grade Calculator</a></li>
+                <li><a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a></li>
+                <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+                <li><a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a></li>
+                <li><a href="/tools/grade-point-converter.html">Grade Point Converter</a></li>
+                <li><a href="/tools/study-time-calculator.html">Study Time Calculator</a></li>
+                <li><a href="/tools/attendance-calculator.html">Attendance Calculator</a></li>
+                <li><a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-money">Money</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-money">
+            <div>
+              <p class="dropdown-title">US money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a></li>
+                <li><a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a></li>
+                <li><a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a></li>
+                <li><a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a></li>
+                <li><a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a></li>
+                <li><a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a></li>
+                <li><a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a></li>
+                <li><a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a></li>
+                <li><a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">UK money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a></li>
+                <li><a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a></li>
+                <li><a href="/tools/vat-calculator.html">UK VAT Calculator</a></li>
+                <li><a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a></li>
+                <li><a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a></li>
+                <li><a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a></li>
+                <li><a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a></li>
+                <li><a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Debt &amp; retirement</p>
+              <ul>
+                <li><a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></li>
+                <li><a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a></li>
+                <li><a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a></li>
+                <li><a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Savings &amp; loans</p>
+              <ul>
+                <li><a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                <li><a href="/tools/savings-calculator.html">Savings Calculator</a></li>
+                <li><a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a></li>
+                <li><a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a></li>
+                <li><a href="/tools/roi-calculator.html">ROI Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-business">Business</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-business">
+            <div>
+              <p class="dropdown-title">Business</p>
+              <ul>
+                <li><a href="/tools/invoice-generator.html">Invoice Generator</a></li>
+                <li><a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a></li>
+                <li><a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a></li>
+                <li><a href="/tools/markup-calculator.html">Markup Calculator</a></li>
+                <li><a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a></li>
+                <li><a href="/tools/commission-calculator.html">Sales Commission Calculator</a></li>
+                <li><a href="/tools/business-profit-calculator.html">Business Profit Calculator</a></li>
+                <li><a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Marketing &amp; writing</p>
+              <ul>
+                <li><a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a></li>
+                <li><a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a></li>
+                <li><a href="/tools/qr-code-generator.html">QR Code Generator</a></li>
+                <li><a href="/tools/word-counter.html">Word &amp; Character Counter</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-utils">Utilities</button>
+          <div class="dropdown dropdown-wide dropdown-tools dropdown-right" id="dd-t-utils">
+            <div>
+              <p class="dropdown-title">Unit converters</p>
+              <ul>
+                <li><a href="/tools/unit-converter.html">Unit Converter</a></li>
+                <li><a href="/tools/length-converter.html">Length Converter</a></li>
+                <li><a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a></li>
+                <li><a href="/tools/temperature-converter.html">Temperature Converter</a></li>
+                <li><a href="/tools/area-unit-converter.html">Area Unit Converter</a></li>
+                <li><a href="/tools/volume-converter.html">Volume Converter</a></li>
+                <li><a href="/tools/speed-unit-converter.html">Speed Unit Converter</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Date &amp; time</p>
+              <ul>
+                <li><a href="/tools/age-calculator.html">Age Calculator</a></li>
+                <li><a href="/tools/time-duration-calculator.html">Time Duration Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Other</p>
+              <ul>
+                <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+                <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">PDF tools</p>
+              <ul>
+                <li><a href="/tools/image-to-pdf.html">Image to PDF Converter</a></li>
+                <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+                <li><a href="/tools/pdf-splitter.html">PDF Splitter</a></li>
+                <li><a href="/tools/pdf-merger.html">PDF Merger</a></li>
+                <li><a href="/tools/pdf-watermark.html">PDF Watermark Tool</a></li>
+              </ul>
+              <p class="dropdown-title">Image tools</p>
+              <ul>
+                <li><a href="/tools/image-compressor.html">Image Compressor</a></li>
+                <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-academy">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-academy">
+            <ul>
+              <li><a href="/"><strong>Hira Science Academy home</strong></a></li>
+              <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+              <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+              <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <!-- BREADCRUMB -->
-  <div class="max-w-3xl mx-auto px-4 mt-3 relative z-20">
-    <div class="glass-card rounded-xl px-3 py-2 shadow-sm border border-white/50">
-      <nav aria-label="Breadcrumb" class="text-xs text-slate-600">
-        <ol class="flex items-center gap-1.5 flex-wrap justify-center">
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/index.html">Tools &amp; Calculators</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-slate-900 font-semibold" aria-current="page">Load Tax Calculator</li>
-        </ol>
-      </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search tools, notes and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/tools/" class="btn btn-accent btn-sm portal-btn">All tools</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open tools menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <!-- MAIN -->
-  <main class="max-w-3xl mx-auto px-4 md:px-6 py-6 md:py-10">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Tools navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/tools/" class="m-link">All tools</a>
+      <details class="m-group">
+        <summary>Math &amp; Statistics</summary>
+        <a href="/tools/#math"><strong>All math &amp; statistics</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/fraction-calculator.html">Fraction Calculator</a>
+        <a href="/tools/decimal-calculator.html">Decimal Calculator</a>
+        <a href="/tools/ratio-calculator.html">Ratio Calculator</a>
+        <a href="/tools/proportion-calculator.html">Proportion Calculator</a>
+        <a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a>
+        <a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a>
+        <a href="/tools/square-root-calculator.html">Square Root Calculator</a>
+        <a href="/tools/truth-table-calculator.html">Truth Table Calculator</a>
+        <a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a>
+        <a href="/tools/linear-equation-solver.html">Linear Equation Solver</a>
+        <a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a>
+        <a href="/tools/slope-calculator.html">Slope Calculator</a>
+        <a href="/tools/distance-calculator.html">Distance Between Two Points</a>
+        <a href="/tools/midpoint-calculator.html">Midpoint Calculator</a>
+        <a href="/tools/triangle-calculator.html">Triangle Calculator</a>
+        <a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a>
+        <a href="/tools/circle-calculator.html">Circle Calculator</a>
+        <a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a>
+        <a href="/tools/average-calculator.html">Average Calculator</a>
+        <a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a>
+        <a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Physics</summary>
+        <a href="/tools/#physics"><strong>All physics</strong></a>
+        <a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a>
+        <a href="/tools/force-calculator.html">Force Calculator (F = ma)</a>
+        <a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a>
+        <a href="/tools/acceleration-calculator.html">Acceleration Calculator</a>
+        <a href="/tools/density-calculator.html">Density Calculator</a>
+        <a href="/tools/pressure-calculator.html">Pressure Calculator</a>
+        <a href="/tools/work-calculator.html">Work Calculator</a>
+        <a href="/tools/power-calculator.html">Power Calculator</a>
+        <a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a>
+        <a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Education &amp; GPA</summary>
+        <a href="/tools/#academic"><strong>All education &amp; gpa</strong></a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/cgpa-calculator.html">CGPA Calculator</a>
+        <a href="/tools/final-grade-calculator.html">Final Grade Calculator</a>
+        <a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a>
+        <a href="/tools/grade-point-converter.html">Grade Point Converter</a>
+        <a href="/tools/study-time-calculator.html">Study Time Calculator</a>
+        <a href="/tools/attendance-calculator.html">Attendance Calculator</a>
+        <a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a>
+      </details>
+      <details class="m-group">
+        <summary>Finance</summary>
+        <a href="/tools/#finance"><strong>All finance</strong></a>
+        <a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a>
+        <a href="/tools/savings-calculator.html">Savings Calculator</a>
+        <a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a>
+        <a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a>
+        <a href="/tools/roi-calculator.html">ROI Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Date &amp; Time</summary>
+        <a href="/tools/#datetime"><strong>All date &amp; time</strong></a>
+        <a href="/tools/age-calculator.html">Age Calculator</a>
+        <a href="/tools/time-duration-calculator.html">Time Duration Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Unit Converters</summary>
+        <a href="/tools/#conversions"><strong>All unit converters</strong></a>
+        <a href="/tools/unit-converter.html">Unit Converter</a>
+        <a href="/tools/length-converter.html">Length Converter</a>
+        <a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a>
+        <a href="/tools/temperature-converter.html">Temperature Converter</a>
+        <a href="/tools/area-unit-converter.html">Area Unit Converter</a>
+        <a href="/tools/volume-converter.html">Volume Converter</a>
+        <a href="/tools/speed-unit-converter.html">Speed Unit Converter</a>
+      </details>
+      <details class="m-group">
+        <summary>PDF Tools</summary>
+        <a href="/tools/#media"><strong>All pdf tools</strong></a>
+        <a href="/tools/image-to-pdf.html">Image to PDF Converter</a>
+        <a href="/tools/pdf-to-image.html">PDF to Image Converter</a>
+        <a href="/tools/pdf-splitter.html">PDF Splitter</a>
+        <a href="/tools/pdf-merger.html">PDF Merger</a>
+        <a href="/tools/pdf-watermark.html">PDF Watermark Tool</a>
+      </details>
+      <details class="m-group">
+        <summary>Image Tools</summary>
+        <a href="/tools/#image"><strong>All image tools</strong></a>
+        <a href="/tools/image-compressor.html">Image Compressor</a>
+        <a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a>
+      </details>
+      <details class="m-group">
+        <summary>Other Utilities</summary>
+        <a href="/tools/#pakistan"><strong>All other utilities</strong></a>
+        <a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <details class="m-group">
+        <summary>US Money &amp; Tax</summary>
+        <a href="/tools/#us-finance"><strong>All us money &amp; tax</strong></a>
+        <a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a>
+        <a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a>
+        <a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a>
+        <a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+        <a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a>
+        <a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a>
+        <a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a>
+        <a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a>
+        <a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a>
+        <a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>UK Money &amp; Tax</summary>
+        <a href="/tools/#uk-finance"><strong>All uk money &amp; tax</strong></a>
+        <a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a>
+        <a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a>
+        <a href="/tools/vat-calculator.html">UK VAT Calculator</a>
+        <a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a>
+        <a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a>
+        <a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a>
+        <a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a>
+        <a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Business</summary>
+        <a href="/tools/#business"><strong>All business</strong></a>
+        <a href="/tools/invoice-generator.html">Invoice Generator</a>
+        <a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a>
+        <a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a>
+        <a href="/tools/markup-calculator.html">Markup Calculator</a>
+        <a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a>
+        <a href="/tools/commission-calculator.html">Sales Commission Calculator</a>
+        <a href="/tools/business-profit-calculator.html">Business Profit Calculator</a>
+        <a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Debt &amp; Retirement</summary>
+        <a href="/tools/#debt"><strong>All debt &amp; retirement</strong></a>
+        <a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+        <a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a>
+        <a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a>
+        <a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Marketing &amp; Writing</summary>
+        <a href="/tools/#marketing"><strong>All marketing &amp; writing</strong></a>
+        <a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a>
+        <a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a>
+        <a href="/tools/qr-code-generator.html">QR Code Generator</a>
+        <a href="/tools/word-counter.html">Word &amp; Character Counter</a>
+      </details>
+      <details class="m-group">
+        <summary>Hira Science Academy</summary>
+        <a href="/"><strong>Academy home</strong></a>
+        <a href="/9th-class-notes.html">Class 9 Notes</a>
+        <a href="/10th-class-notes.html">Class 10 Notes</a>
+        <a href="/blog.html">Study Tips &amp; Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/tools/" class="btn btn-accent">Browse all 100 tools</a>
+    </div>
+  </nav>
+</header>
 
-    <!-- Hidden live region for announcements -->
-    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<!-- role="main" on a div, as on the other redesigned pages -->
+<div id="main" role="main">
 
-    <!-- CALCULATOR SWITCHER & WRAPPER -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="Calculator options">
+<section class="hero page-hero tool-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <ol>
+        <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/index.html">Tools &amp; Calculators</a></li>
+        <li aria-current="page">Load Tax Calculator</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><a href="https://hiraacademy.com.pk/tools/#pakistan"><span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Other Utilities</a></p>
+    <h1 id="page-title">Mobile Balance Calculator and Load Tax Calculator for Pakistan</h1>
+    <p class="hero-tagline">Enter your recharge amount to see the advance tax deduction and the balance credited to your account. Works for Jazz, Telenor, Zong and Ufone.</p>
+  </div>
+</section>
+
+<div class="tu-wrap" id="main-content">
+
+    <div class="tu-app">
+      <div class="tu-in">
+      <section class="tu-card" id="tool-inputs" aria-label="Calculator options">
 
       <div class="calc-toggle-btns" role="tablist" aria-label="Calculator mode">
         <button type="button" id="tab-tax" class="active" role="tab" aria-selected="true" aria-controls="form-tax-wrapper">Calculate Balance After Tax</button>
@@ -388,50 +584,48 @@
       </div>
 
     </section>
+      
+      </div>
 
-    <!-- RESULT (primary answer at top, role=region, no aria-live on panel) -->
-    <section id="result-panel" class="result-panel mt-6" role="region" aria-label="Mobile Balance Calculator result"></section>
+      <div class="tu-out">
+        <section class="tu-result result-panel" id="result-panel" role="region" aria-label="Mobile Balance Calculator result"
+                 data-empty="Your result appears here. Fill in the fields and press the button."></section>
 
-    <!-- EXAMPLE CHIPS (moved below result) -->
-    <div class="mt-4 flex flex-wrap items-center gap-2 no-print">
+
+        <aside class="tu-ad" aria-label="Advertisement">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="2049228549" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </aside>
+
+        
+      </div>
+    </div>
+    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <section class="tu-examples">
+<div class="mt-4 flex flex-wrap items-center gap-2 no-print">
       <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Try an example:</span>
       <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-800 text-sm font-semibold border border-slate-200" data-example="100">Rs 100</button>
       <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-800 text-sm font-semibold border border-slate-200" data-example="250">Rs 250</button>
       <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-800 text-sm font-semibold border border-slate-200" data-example="500">Rs 500</button>
       <button type="button" class="example-chip px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-800 text-sm font-semibold border border-slate-200" data-example="1000">Rs 1000</button>
     </div>
+</section>
 
-    <!-- Ad Slot: load tax 1 -->
-<div class="ad-slot my-6 text-center">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="2049228549"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
-
-    <!-- EDUCATIONAL CONTENT -->
-    <article class="space-y-8 text-gray-700 mt-8">
+    <article class="tu-article">
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Mobile Balance Calculator for Pakistan</h2>
-        <p class="leading-relaxed prose-justify">
+        <h2>Mobile Balance Calculator for Pakistan</h2>
+        <p class="prose-justify">
           If you recharge Rs 100 and receive less than Rs 100 in your account, the difference is tax. This calculator shows you exactly how much advance income tax is deducted from your mobile load and what balance is credited to your account. It works for all major Pakistani prepaid networks: <strong>Jazz, Telenor, Zong and Ufone</strong>.
         </p>
-        <p class="leading-relaxed prose-justify mt-3">
+        <p class="prose-justify">
           Enter your recharge amount, click calculate, and the tool will show the tax deducted and the balance you receive after the first deduction. The result reflects what actually lands in your account immediately after loading.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How Much Balance Do You Get on a Mobile Load in Pakistan?</h2>
-        <p class="leading-relaxed prose-justify mb-2">
+        <h2>How Much Balance Do You Get on a Mobile Load in Pakistan?</h2>
+        <p class="prose-justify">
           Here is a quick reference for common recharge amounts. All values are calculated using the exact deduction formula used by telecom networks.
         </p>
         <table class="example-table">
@@ -451,31 +645,19 @@
             <tr><td>Rs 500</td><td>Rs 65.20</td><td>Rs 434.80</td></tr>
           </tbody>
         </table>
-        <p class="text-sm text-slate-500 mt-1">
+        <p>
           <strong>Note:</strong> These figures show the balance credited immediately after the advance income tax deduction. A further 19.5% sales tax may be applied to the remaining balance when you use services, which reduces the estimated usable amount. See the note below.
         </p>
       </section>
 
       <!-- Ad Slot: load tax 2 -->
-<div class="ad-slot my-6 text-center">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="2686900670"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How Mobile Recharge Tax Is Calculated in Pakistan</h2>
-        <p class="leading-relaxed prose-justify mb-3">
+        <h2>How Mobile Recharge Tax Is Calculated in Pakistan</h2>
+        <p class="prose-justify">
           Mobile recharge in Pakistan involves deductions that happen at different stages:
         </p>
-        <ol class="list-decimal pl-6 space-y-3 leading-relaxed">
+        <ol>
           <li>
             <strong>Advance Income Tax</strong>: This is deducted immediately when you recharge. On Rs 100, Rs 13.04 is deducted, leaving Rs 86.96 credited to your account. This tax is collected under Section 236 of the Income Tax Ordinance and applies equally to all networks and to both filers and non-filers.
           </li>
@@ -483,495 +665,182 @@
             <strong>Sales Tax on Usage</strong>: After the advance income tax is deducted, the remaining balance is subject to a 19.5% sales tax on telecom services. For example, if you have Rs 86.96 credited, a further Rs 14.19 is deducted upon usage, leaving about Rs 72.77 as the estimated final usable balance.
           </li>
         </ol>
-        <div class="note-box mt-4">
+        <div class="note-box">
           <strong>Important:</strong> Your network will show the balance as Rs 86.96 immediately after recharge on a Rs 100 load. The calculator on this page shows the balance credited after the first deduction, which is the amount you see in your account immediately after loading. The sales tax is applied when you actually make calls or use data.
         </div>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to Calculate the Recharge Needed for a Mobile Package</h2>
-        <p class="leading-relaxed prose-justify">
+        <h2>How to Calculate the Recharge Needed for a Mobile Package</h2>
+        <p class="prose-justify">
           If you want to activate a package that costs Rs 450 but your current balance is only Rs 25, you need to load enough so that the balance after tax covers the package cost. Use the <strong>Package Calculator</strong> tab above. Enter the package cost and your current balance. The calculator works out the gross recharge required so that the amount remaining after the initial advance income tax is sufficient to cover the package.
         </p>
       </section>
 
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="2686900670" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Network Compatibility: Jazz, Telenor, Zong and Ufone</h2>
-        <p class="leading-relaxed prose-justify">
+        <h2>Network Compatibility: Jazz, Telenor, Zong and Ufone</h2>
+        <p class="prose-justify">
           The advance income tax applies uniformly across all Pakistani telecom operators. Whether you use <strong>Jazz</strong>, <strong>Telenor</strong>, <strong>Zong</strong>, or <strong>Ufone</strong>, the deduction logic is the same. This calculator therefore produces the same balance-after-tax result regardless of which network you use. The sales tax on usage is also applied consistently by the operators.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
-        <div class="space-y-3">
-          <details class="faq-item">
-            <summary>How much balance do I get on a Rs 100 mobile load?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">You receive Rs 86.96 after the advance income tax (Rs 13.04) is deducted.</p>
+        <h2>Frequently Asked Questions</h2>
+        <div>
+          <details class="tu-faq">
+            <summary>How much balance do I get on a Rs 100 mobile load?</summary>
+            <p>You receive Rs 86.96 after the advance income tax (Rs 13.04) is deducted.</p>
           </details>
-          <details class="faq-item">
-            <summary>What is the current mobile load tax rate in Pakistan?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">The advance income tax deduction on mobile load calculates to Rs 13.04 deducted per Rs 100 recharged, leaving Rs 86.96 credited to your account. A further 19.5% sales tax applies on usage.</p>
+          <details class="tu-faq">
+            <summary>What is the current mobile load tax rate in Pakistan?</summary>
+            <p>The advance income tax deduction on mobile load calculates to Rs 13.04 deducted per Rs 100 recharged, leaving Rs 86.96 credited to your account. A further 19.5% sales tax applies on usage.</p>
           </details>
-          <details class="faq-item">
-            <summary>Does the tax rate differ for Jazz, Telenor, Zong and Ufone?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">No. The standard advance income tax applies equally to all prepaid networks in Pakistan. The deduction is identical regardless of your operator.</p>
+          <details class="tu-faq">
+            <summary>Does the tax rate differ for Jazz, Telenor, Zong and Ufone?</summary>
+            <p>No. The standard advance income tax applies equally to all prepaid networks in Pakistan. The deduction is identical regardless of your operator.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why did I receive Rs 86.96 on a Rs 100 load?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Rs 100 minus the advance income tax deduction of Rs 13.04 equals Rs 86.96. This is the amount credited immediately after the load.</p>
+          <details class="tu-faq">
+            <summary>Why did I receive Rs 86.96 on a Rs 100 load?</summary>
+            <p>Rs 100 minus the advance income tax deduction of Rs 13.04 equals Rs 86.96. This is the amount credited immediately after the load.</p>
           </details>
-          <details class="faq-item">
-            <summary>How do I calculate the recharge needed for a package?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Use the Package Calculator tab. Enter the package cost and current balance. The calculator determines the gross recharge required so that the balance after advance income tax covers the package cost.</p>
+          <details class="tu-faq">
+            <summary>How do I calculate the recharge needed for a package?</summary>
+            <p>Use the Package Calculator tab. Enter the package cost and current balance. The calculator determines the gross recharge required so that the balance after advance income tax covers the package cost.</p>
           </details>
         </div>
       </section>
 
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="6187910414" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Related Tools</h2>
-        <p class="leading-relaxed prose-justify mb-2">More free calculators from Hira Science Academy that students and general users find useful:</p>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <li><a href="average-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Average Calculator</a></li>
-          <li><a href="percentage-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Percentage Calculator</a></li>
-          <li><a href="mean-median-mode-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Mean, Median &amp; Mode Calculator</a></li>
-          <li><a href="decimal-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Decimal Calculator</a></li>
+        <h2>Related Tools</h2>
+        <p class="prose-justify">More free calculators from Hira Science Academy that students and general users find useful:</p>
+        <ul>
+          <li><a href="average-calculator.html">Average Calculator</a></li>
+          <li><a href="percentage-calculator.html">Percentage Calculator</a></li>
+          <li><a href="mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+          <li><a href="decimal-calculator.html">Decimal Calculator</a></li>
         </ul>
       </section>
 
       <!-- Ad Slot: Load Tax 3 -->
-<div class="ad-slot my-6 text-center">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="6187910414"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
-      <section class="bg-blue-50 rounded-xl p-5 border border-blue-100">
-        <h2 class="text-xl font-bold text-gray-900 mb-2">Related Hira Academy Resources</h2>
-        <p class="text-gray-700 leading-relaxed prose-justify">
+
+      <section>
+        <h2>Related Hira Academy Resources</h2>
+        <p class="prose-justify">
           Explore more study notes and math resources with our free
-          <a href="https://hiraacademy.com.pk/9th-class-notes.html" class="text-blue-700 font-semibold underline">Class 9 notes</a> and
-          <a href="https://hiraacademy.com.pk/10th-class-notes.html" class="text-blue-700 font-semibold underline">Class 10 notes</a>.
+          <a href="https://hiraacademy.com.pk/9th-class-notes.html">Class 9 notes</a> and
+          <a href="https://hiraacademy.com.pk/10th-class-notes.html">Class 10 notes</a>.
         </p>
       </section>
 
     </article>
+  </div>
 
-  </main>
+</div>
 
-  <!-- FOOTER -->
-<footer class="bg-blue-900 text-gray-100 shadow-xl relative z-10 mt-12">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <a class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-          <img alt="Hira Science Academy logo" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" src="https://hiraacademy.com.pk/images/logo.webp"/>
-          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent text-center lg:text-left">Hira Science Academy</span>
+<!-- TOOLS FOOTER: footer of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<footer class="site-footer tools-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/tools/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Tools</span>
         </a>
-        <p class="mt-4 text-sm text-gray-200 leading-relaxed max-w-xs mx-auto lg:mx-0 text-center lg:text-left">Subject specialist education by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry).</p>
+        <p>100 free calculators and tools for maths, physics, grades, US and UK money and tax, business, units, PDFs and images. No signup: everything runs in your browser and your files never leave your device. Made by the teachers of <a href="/">Hira Science Academy</a>.</p>
       </div>
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Programs</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class9">9th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class10">10th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">F.Sc Pre-Medical</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">Entry Test Prep</a></li>
+
+      <div class="footer-links">
+        <div>
+          <h2>Tool categories</h2>
+          <ul>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/tools/#math">Math &amp; Statistics</a></li>
+            <li><a href="/tools/#physics">Physics</a></li>
+            <li><a href="/tools/#academic">Education &amp; GPA</a></li>
+            <li><a href="/tools/#finance">Finance</a></li>
+            <li><a href="/tools/#datetime">Date &amp; Time</a></li>
+            <li><a href="/tools/#conversions">Unit Converters</a></li>
+            <li><a href="/tools/#media">PDF Tools</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#pakistan">Other Utilities</a></li>
+            <li><a href="/tools/#us-finance">US Money &amp; Tax</a></li>
+            <li><a href="/tools/#uk-finance">UK Money &amp; Tax</a></li>
+            <li><a href="/tools/#business">Business</a></li>
+            <li><a href="/tools/#debt">Debt &amp; Retirement</a></li>
+            <li><a href="/tools/#marketing">Marketing &amp; Writing</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Resources</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/blog.html">Study Tips &amp; Blog</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/pairing-scheme.html">Pairing Scheme</a></li>
+        <div>
+          <h2>Popular tools</h2>
+          <ul>
+            <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+            <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+            <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+            <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+            <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+            <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+            <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Legal</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li>
+        <div>
+          <h2>Hira Science Academy</h2>
+          <ul>
+            <li><a href="/">Academy home</a></li>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">About</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/about.html">About Hira Academy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-blue-700/60 pt-6 space-y-2 text-center">
-      <p class="text-base text-gray-200">© 2026 Hira Science Academy. All rights reserved. | Free Online Calculators</p>
-      <p class="text-sm text-gray-300">Tools &amp; Calculators by <a class="text-cyan-400 hover:text-cyan-300 underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab">Muhammad Tayyab</a> (MSc Mathematics, Subject Specialist) · Hira Science Academy, Daska</p>
-    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Results are for learning and planning: check important figures with your school, bank or board.</p>
   </div>
 </footer>
 
-  <a aria-label="Chat with Hira Science Academy on WhatsApp" class="fixed bottom-6 left-6 z-50 group" href="https://wa.me/923007242631" rel="noopener noreferrer" target="_blank">
-    <div class="flex items-center gap-3">
-      <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-all duration-300 group-hover:scale-110">
-        <span class="absolute inset-0 rounded-full border-2 border-green-300/60 animate-ping opacity-30"></span>
-        <svg class="relative w-8 h-8 sm:w-9 sm:h-9" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
-          <path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"></path>
-        </svg>
-      </div>
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/923007242631"
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+</a>
+
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- 🔍 Pagefind site search dialog (files in /pagefind/ are created by the GitHub build step) -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
     </div>
-  </a>
+    <div id="pf-search"></div>
+  </div>
+</div>
 
-  <div class="back-to-top" id="backToTop">↑</div>
-
-  <script src="assets/tools-common.js"></script>
-  <script>
-  (function () {
-    'use strict';
-    const { trackEvent, parseNum, showError, clearAllErrors, showResult, hideResult } = ToolsCommon;
-    const CALC_NAME = 'load-tax-calculator';
-    // Reverted to 0.1304 to ensure exactly Rs 13.04 is deducted on Rs 100 (Result: Rs 86.96)
-    const TAX_RATE = 0.1304;
-
-    const tabTax = document.getElementById('tab-tax');
-    const tabPkg = document.getElementById('tab-package');
-    const formTax = document.getElementById('form-tax-wrapper');
-    const formPkg = document.getElementById('form-package-wrapper');
-    const switchToPkgBtn = document.getElementById('switch-to-pkg-action');
-
-    const rechargeInput = document.getElementById('rechargeAmount');
-    const calcTaxBtn = document.getElementById('calc-tax-btn');
-    const resetTaxBtn = document.getElementById('reset-tax-btn');
-
-    const packageCostInput = document.getElementById('packageCost');
-    const currentBalanceInput = document.getElementById('currentBalance');
-    const calcPkgBtn = document.getElementById('calc-package-btn');
-    const resetPkgBtn = document.getElementById('reset-package-btn');
-
-    const resultPanel = document.getElementById('result-panel');
-    const section = document.querySelector('section[aria-label="Calculator options"]');
-    const siteNav = document.getElementById('site-nav');
-    const answerLive = document.getElementById('answer-live');
-
-    /* ---------- Reveal result (mobile-safe scroll, only on success) ---------- */
-    const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function revealResult() {
-      const box = resultPanel.querySelector('.answer-box');
-      if (!box) return;
-      const ae = document.activeElement;
-      if (coarsePointer && ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur(); // close keyboard
-      const run = (behavior) => {
-        const vv = window.visualViewport;
-        const vh = vv ? vv.height : window.innerHeight;
-        const stickyH = (siteNav && getComputedStyle(siteNav).position === 'sticky') ? siteNav.offsetHeight : 0;
-        const topLimit = stickyH + 8;
-        const bottomLimit = vh - 80; // clear of WhatsApp / back-to-top buttons
-        const r = box.getBoundingClientRect();
-        if (r.top >= topLimit && r.bottom <= bottomLimit) return;
-        window.scrollBy({ top: r.top - (stickyH + 12), left: 0, behavior: reduceMotion ? 'auto' : behavior });
-      };
-      requestAnimationFrame(() => {
-        run('smooth');
-        if (coarsePointer) setTimeout(() => run('auto'), 350); // re-check after keyboard closes
-      });
-    }
-
-    function announce(text) {
-      if (!answerLive) return;
-      answerLive.textContent = '';
-      setTimeout(() => { answerLive.textContent = text; }, 60);
-    }
-
-    /* ---------- Copy answer ---------- */
-    function copyText(text, btn) {
-      const done = () => {
-        const old = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.disabled = true;
-        setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1400);
-      };
-      const fail = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* noop */ }
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(fail);
-      } else {
-        fail();
-      }
-    }
-
-    /* ---------- Build answer-box HTML ---------- */
-    function answerBox(heading, answerMainHtml, answerPlainText) {
-      return `
-        <div class="answer-box">
-          <div class="answer-head">
-            <span class="answer-heading">${heading}</span>
-            <button type="button" class="copy-btn" data-copy="${answerPlainText.replace(/"/g, '&quot;')}" aria-label="Copy answer">Copy answer</button>
-          </div>
-          <div class="answer-value">${answerMainHtml}</div>
-        </div>
-      `;
-    }
-
-    /* ---------- Tab switching ---------- */
-    function switchTab(isPkg) {
-      hideResult(resultPanel);
-      clearAllErrors(section);
-      if (answerLive) answerLive.textContent = '';
-      if (isPkg) {
-        tabPkg.classList.add('active');
-        tabTax.classList.remove('active');
-        tabPkg.setAttribute('aria-selected', 'true');
-        tabTax.setAttribute('aria-selected', 'false');
-        formPkg.style.display = 'block';
-        formTax.style.display = 'none';
-        switchToPkgBtn.textContent = 'Calculate Balance After Tax';
-      } else {
-        tabTax.classList.add('active');
-        tabPkg.classList.remove('active');
-        tabTax.setAttribute('aria-selected', 'true');
-        tabPkg.setAttribute('aria-selected', 'false');
-        formTax.style.display = 'block';
-        formPkg.style.display = 'none';
-        switchToPkgBtn.textContent = 'Calculate Balance for Package';
-      }
-    }
-
-    tabTax.addEventListener('click', () => switchTab(false));
-    tabPkg.addEventListener('click', () => switchTab(true));
-    switchToPkgBtn.addEventListener('click', () => switchTab(formPkg.style.display === 'none'));
-
-    /* ---------- TAX calculation ---------- */
-    function calculateTax() {
-      clearAllErrors(section);
-      const rechargeAmount = parseNum(rechargeInput.value);
-
-      if (!Number.isFinite(rechargeAmount) || rechargeAmount <= 0) {
-        showError(rechargeInput, 'Please enter a valid recharge amount.');
-        trackEvent(CALC_NAME, 'invalid_tax_input');
-        return; // no scroll on error
-      }
-
-      const taxAmount = rechargeAmount * TAX_RATE;
-      const balanceAfterTax = rechargeAmount - taxAmount;
-      const salesTax = balanceAfterTax * 0.195;
-      const finalUsableBalance = balanceAfterTax - salesTax;
-
-      const answerHtml = answerBox(
-        'Result',
-        `PKR ${balanceAfterTax.toFixed(2)}`,
-        `PKR ${balanceAfterTax.toFixed(2)} (Balance credited after tax)`
-      );
-
-      const html = answerHtml + `
-        <div class="result-label" style="margin-top:0.25rem;">Balance Credited After Tax</div>
-        <div class="avg-summary">
-          <div class="avg-summary-unit">
-            <div class="avg-summary-value">PKR ${rechargeAmount.toFixed(2)}</div>
-            <div class="avg-summary-label">Recharge Amount</div>
-          </div>
-          <div class="avg-summary-unit">
-            <div class="avg-summary-value">PKR ${taxAmount.toFixed(2)}</div>
-            <div class="avg-summary-label">Tax Deducted</div>
-          </div>
-        </div>
-        <details open class="steps-block" style="margin-top:1.25rem;">
-          <summary>Show / Hide step-by-step working</summary>
-          <div class="formula-label" style="margin:0.5rem 0;">Calculation Breakdown</div>
-          <ol>
-            <li>Recharge Amount: <strong>PKR ${rechargeAmount.toFixed(2)}</strong>.</li>
-            <li>Applied Advance Income Tax Rate: <strong>13.04%</strong>.</li>
-            <li>Tax Deducted = ${rechargeAmount.toFixed(2)} × 0.1304 = <strong>PKR ${taxAmount.toFixed(2)}</strong>.</li>
-            <li>Balance Credited = ${rechargeAmount.toFixed(2)} − ${taxAmount.toFixed(2)} = <strong>PKR ${balanceAfterTax.toFixed(2)}</strong>.</li>
-          </ol>
-        </details>
-        <div class="note-box" style="margin-top:1rem;">
-          <strong>Note on Sales Tax:</strong> A further 19.5% sales tax applies when you use the balance. <br>
-          Estimated usable balance after sales tax: <strong>PKR ${finalUsableBalance.toFixed(2)}</strong>.
-        </div>
-      `;
-
-      resultPanel.innerHTML = html;
-      showResult(resultPanel, html);
-      trackEvent(CALC_NAME, 'calculate_tax');
-      announce(`Result: PKR ${balanceAfterTax.toFixed(2)} balance credited after tax.`);
-      revealResult();
-    }
-
-    /* ---------- PACKAGE calculation ---------- */
-    function calculatePackageRecharge() {
-      clearAllErrors(section);
-      const pkgCost = parseNum(packageCostInput.value);
-      const curBal = parseNum(currentBalanceInput.value) || 0;
-
-      if (!Number.isFinite(pkgCost) || pkgCost <= 0) {
-        showError(packageCostInput, 'Please enter a valid package cost.');
-        trackEvent(CALC_NAME, 'invalid_pkg_input');
-        return; // no scroll on error
-      }
-
-      if (!Number.isFinite(curBal) || curBal < 0) {
-        showError(currentBalanceInput, 'Please enter a valid current balance (0 or more).');
-        return; // no scroll on error
-      }
-
-      if (curBal >= pkgCost) {
-        const answerHtml = answerBox(
-          'Result',
-          `PKR 0`,
-          `PKR 0 (No recharge needed)`
-        );
-        const html = answerHtml + `
-          <div class="result-label" style="margin-top:0.25rem;">No Recharge Needed</div>
-          <details open class="steps-block" style="margin-top:1rem;">
-            <summary>Show / Hide step-by-step working</summary>
-            <ol style="margin-top:0.5rem;">
-              <li>Package Cost: <strong>PKR ${pkgCost.toFixed(2)}</strong>.</li>
-              <li>Current Balance: <strong>PKR ${curBal.toFixed(2)}</strong>.</li>
-              <li>Your current balance already covers the package cost.</li>
-            </ol>
-          </details>
-        `;
-        resultPanel.innerHTML = html;
-        showResult(resultPanel, html);
-        trackEvent(CALC_NAME, 'package_no_recharge_needed');
-        announce('Result: No recharge needed. Your balance already covers the package.');
-        revealResult();
-        return;
-      }
-
-      const netNeeded = pkgCost - curBal;
-      const grossRecharge = netNeeded / (1 - TAX_RATE);
-      const taxDeducted = grossRecharge * TAX_RATE;
-
-      const answerHtml = answerBox(
-        'Result',
-        `PKR ${Math.ceil(grossRecharge)} <small>(Exact: ${grossRecharge.toFixed(2)})</small>`,
-        `PKR ${Math.ceil(grossRecharge)} (Exact: ${grossRecharge.toFixed(2)}) recharge required`
-      );
-
-      const html = answerHtml + `
-        <div class="result-label" style="margin-top:0.25rem;">Recharge Required</div>
-        <div class="avg-summary">
-          <div class="avg-summary-unit">
-            <div class="avg-summary-value">PKR ${pkgCost.toFixed(2)}</div>
-            <div class="avg-summary-label">Package Cost</div>
-          </div>
-          <div class="avg-summary-unit">
-            <div class="avg-summary-value">PKR ${taxDeducted.toFixed(2)}</div>
-            <div class="avg-summary-label">Est. Tax Deduction</div>
-          </div>
-        </div>
-                <details open class="steps-block" style="margin-top:1.25rem;">
-          <summary>Show / Hide step-by-step working</summary>
-          <div class="formula-label" style="margin:0.5rem 0;">Calculation Breakdown</div>
-          <ol>
-            <li>Package Cost: <strong>PKR ${pkgCost.toFixed(2)}</strong>.</li>
-            <li>Current Balance: <strong>PKR ${curBal.toFixed(2)}</strong>.</li>
-            <li>Amount Still Needed: <strong>PKR ${netNeeded.toFixed(2)}</strong>.</li>
-            <li>Gross Recharge Required = ${netNeeded.toFixed(2)} ÷ (1 − 0.1304) = <strong>PKR ${grossRecharge.toFixed(2)}</strong>.</li>
-            <li>Recommended Load: <strong>PKR ${Math.ceil(grossRecharge)}</strong> (rounded up to ensure sufficient balance).</li>
-          </ol>
-        </details>
-        <div class="note-box" style="margin-top:1rem;">
-          <strong>Note:</strong> This calculation accounts for the standard 13.04% advance income tax. If your network also applies sales tax before the package is purchased, you may need to load a slightly higher amount. Check your network's package purchase process for exact requirements.
-        </div>
-      `;
-
-      resultPanel.innerHTML = html;
-      showResult(resultPanel, html);
-      trackEvent(CALC_NAME, 'calculate_package');
-      announce(`Result: Recharge required PKR ${Math.ceil(grossRecharge)}.`);
-      revealResult();
-    }
-
-    calcTaxBtn.addEventListener('click', calculateTax);
-    calcPkgBtn.addEventListener('click', calculatePackageRecharge);
-
-    /* Copy-button delegation (answer box) */
-    resultPanel.addEventListener('click', (e) => {
-      const btn = e.target.closest('.copy-btn');
-      if (!btn) return;
-      copyText(btn.getAttribute('data-copy') || '', btn);
-    });
-
-    /* ---------- Example chips ---------- */
-    document.querySelectorAll('.example-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        if (formTax.style.display === 'none') switchTab(false);
-        rechargeInput.value = chip.getAttribute('data-example');
-        calculateTax();
-      });
-    });
-
-    /* ---------- Resets ---------- */
-    resetTaxBtn.addEventListener('click', () => {
-      rechargeInput.value = '';
-      clearAllErrors(section);
-      hideResult(resultPanel);
-      if (answerLive) answerLive.textContent = '';
-    });
-
-    resetPkgBtn.addEventListener('click', () => {
-      packageCostInput.value = '';
-      currentBalanceInput.value = '0';
-      clearAllErrors(section);
-      hideResult(resultPanel);
-      if (answerLive) answerLive.textContent = '';
-    });
-
-    /* ---------- Enter key (desktop) fallback ---------- */
-    section.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' || e.isComposing || e.shiftKey) return;
-      const t = e.target;
-      if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'SUMMARY') return;
-      e.preventDefault();
-      // Route to the active tab's calculate button
-      if (formPkg.style.display !== 'none') {
-        calcPkgBtn.click();
-      } else {
-        calcTaxBtn.click();
-      }
-    });
-
-    /* ---------- Mobile menu + back-to-top ---------- */
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-    const io = document.getElementById('menu-icon-open');
-    const ic = document.getElementById('menu-icon-close');
-    if (btn) btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
-      if (io) io.classList.toggle('hidden');
-      if (ic) ic.classList.toggle('hidden');
-    });
-    const btt = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 400) btt.classList.add('show');
-      else btt.classList.remove('show');
-    });
-    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  })();
-  </script>
+<script src="assets/tools-registry.js"></script>
+<script src="assets/calculator-ui.js"></script>
+<script src="assets/calc/load-tax-calculator.js"></script>
+<script src="../js/hira.js" defer></script>
 </body>
 </html>

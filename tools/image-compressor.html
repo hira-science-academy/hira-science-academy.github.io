@@ -61,212 +61,468 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com/"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Montserrat','sans-serif'] },
-        colors: {
-          primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-          secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-        }
-      }}
-    };
-  </script>
-  <link rel="stylesheet" href="assets/tools.css" />
-  <link rel="stylesheet" href="assets/tools-media.css" />
-  <link rel="stylesheet" href="assets/pdf-tools.css" />
+  <!-- Formulas (KaTeX) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <style>
-    /* ---- Page chrome (identical to the other calculator pages) ---- */
-    body { background: #f9fafb; color: #0f172a; }
-    .skip-link { position: absolute; left: -999px; top: 0; background: #0369a1; color: #fff; padding: .75rem 1rem; z-index: 100; border-radius: 0 0 .5rem 0; }
-    .skip-link:focus { left: 0; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .dropzone:focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
-    .header-gradient { background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important; position: relative; overflow: hidden; }
-    .header-gradient::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(37,99,235,.15), transparent 60%), radial-gradient(circle at 80% 70%, rgba(99,102,241,.08), transparent 50%); pointer-events: none; }
-    .glass-card { background: rgba(255,255,255,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.4); box-shadow: 0 8px 32px rgba(0,0,0,.05); }
-    nav.bg-white\/80 { background: rgba(255,255,255,.85) !important; backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
-    .bg-blue-900 { background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important; border-top: 1px solid rgba(37,99,235,.15); }
-    .student-portal-blink { animation: portalPulse 1.8s infinite ease-in-out; }
-    @keyframes portalPulse { 0% { box-shadow: 0 0 0 rgba(250,204,21,.6); } 50% { box-shadow: 0 0 18px rgba(250,204,21,.9); } 100% { box-shadow: 0 0 0 rgba(250,204,21,.6); } }
-    @media (prefers-reduced-motion: reduce) { .student-portal-blink { animation: none; } }
-    .back-to-top { position: fixed; bottom: 6rem; right: 1.5rem; background: #0284c7; color: #fff; width: 3.5rem; height: 3.5rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px -5px rgba(2,132,199,.5); opacity: 0; visibility: hidden; transition: all .3s; cursor: pointer; z-index: 40; font-size: 1.25rem; font-weight: 700; border: 0; }
-    .back-to-top.show { opacity: 1; visibility: visible; }
-    .back-to-top:hover { background: #0369a1; }
-    .hero-centered, .hero-centered .hero-inner { text-align: center !important; }
-    .hero-centered .hero-inner { display: flex; flex-direction: column; align-items: center; }
-    .hero-centered h1, .hero-centered p { text-align: center !important; margin-left: auto; margin-right: auto; }
-    .hero-title { text-wrap: balance; line-height: 1.15; }
-    .hero-sub { text-wrap: balance; }
-    .ad-slot { min-height: 100px; }
-    .ad-inline { text-align: center; clear: both; }
-    .ad-label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #475569; margin: 0 0 .25rem; text-align: center; }
-    nav[aria-label="Breadcrumb"], nav[aria-label="Breadcrumb"] a { color: #1e293b; }
-    nav[aria-label="Breadcrumb"] li[aria-current="page"] { color: #020617; }
-    article, article p, article li { color: #0f172a; }
-    article h2, article h3 { color: #020617; }
-    .worked-example, .worked-example li, .faq-answer, .steps-block li { color: #0f172a; }
-    article section > p, article ul:not(.grid) li, article ol li, .faq-answer, .worked-example li {
-      text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word;
-    }
-    .worked-example > p.font-semibold { text-align: left; hyphens: manual; }
-    .plain-lead { background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: .875rem 1rem; border-radius: .5rem; color: #0c4a6e; font-size: .9375rem; line-height: 1.6; }
-    .hint-line { font-size: .8125rem; color: #1e293b; margin-top: .25rem; }
-    .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 0; }
-    .quick-label { font-size: .8125rem; font-weight: 600; color: #1e293b; }
-    .quick-chip { padding: .45rem .85rem; min-height: 44px; border-radius: 999px; border: 1.5px solid #e2e8f0; background: #fff; color: #0369a1; font-weight: 700; font-size: .8125rem; cursor: pointer; transition: all .15s; }
-    .quick-chip:hover { background: #f0f9ff; border-color: #7dd3fc; }
+  <!-- Calculator design system -->
 
-    /* ---- Image Compressor ---- */
-    .tools-page .ic-ui p, .tools-page .ic-ui dd, .tools-page .ic-ui dt { text-align: left; hyphens: none; }
-    .dropzone { border: 2px dashed #38bdf8; background: #f0f9ff; border-radius: 1rem; padding: 1.75rem 1rem; text-align: center; cursor: pointer; transition: background .15s, border-color .15s; }
-    .dropzone:hover, .dropzone.is-drag { background: #e0f2fe; border-color: #0284c7; }
-    .tools-page .dropzone p { text-align: center; }
-    .dz-title { font-weight: 700; color: #0c4a6e; font-size: 1.0625rem; }
-    .dz-sub { font-size: .875rem; color: #1e293b; margin-top: .25rem; }
-    .file-info { margin-top: 1rem; padding: .75rem 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; }
-    .file-info .file-name { font-weight: 700; color: #0b1220; word-break: break-all; }
-    .file-info .file-meta { font-size: .875rem; color: #1e293b; }
-    .ic-ui fieldset { border: 0; padding: 0; margin: 1.25rem 0 0; min-width: 0; }
-    .ic-ui fieldset:disabled { opacity: .55; }
-    .ic-ui legend { padding: 0; margin-bottom: .5rem; font-family: 'Montserrat', sans-serif; font-weight: 800; color: #0c4a6e; }
-    .settings-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 640px) { .settings-grid { grid-template-columns: 1fr 1fr; } }
-    .range { width: 100%; accent-color: #0284c7; min-height: 32px; }
-    .check-row { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; font-weight: 600; color: #1e293b; min-height: 44px; }
-    .check-row input { width: 1.25rem; height: 1.25rem; accent-color: #0284c7; }
-    .color-input { width: 3.5rem; height: 2.75rem; padding: .15rem; border: 1.5px solid #e2e8f0; border-radius: .625rem; background: #fff; cursor: pointer; }
-    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
-    .btn-calc:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-    .busy-text { font-size: .875rem; font-weight: 600; color: #0369a1; }
-    .result-panel .result-value.compact { font-size: 1.25rem; }
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1rem 0 0; }
-    .stat { background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; padding: .75rem .5rem; text-align: center; }
-    .stat dt { font-size: .75rem; font-weight: 600; color: #334155; }
-    .stat dd { margin: .25rem 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #0b1220; font-size: .95rem; word-break: break-word; text-align: center; }
-    .result-meta { margin-top: .75rem; font-size: .875rem; color: #1e293b; }
-    .result-warning { margin-top: .75rem; padding: .75rem 1rem; background: #fef3c7; border: 1px solid #fde68a; color: #78350f; border-radius: .75rem; font-size: .9rem; line-height: 1.5; }
-    .cmp-section { margin-top: 1.5rem; }
-    .cmp-placeholder { min-height: 12rem; display: flex; align-items: center; justify-content: center; text-align: center; color: #334155; border: 1px dashed #cbd5e1; border-radius: .75rem; padding: 1rem; }
-    .tools-page .cmp-placeholder p { text-align: center; }
-    .cmp { position: relative; width: 100%; max-height: 70vh; overflow: hidden; border: 1px solid #e2e8f0; border-radius: .75rem; background-color: #fff; background-image: conic-gradient(#e2e8f0 25%, #fff 0 50%, #e2e8f0 0 75%, #fff 0); background-size: 16px 16px; }
-    .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
-    .cmp-after { clip-path: inset(0 0 0 50%); }
-    .cmp-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #0284c7; pointer-events: none; }
-    .cmp-tag { position: absolute; top: .5rem; padding: .2rem .6rem; border-radius: 999px; background: rgba(15,23,42,.85); color: #fff; font-size: .75rem; font-weight: 700; pointer-events: none; }
-    .cmp-tag.left { left: .5rem; } .cmp-tag.right { right: .5rem; }
-    .quick-chip[aria-pressed="true"] { background: #0284c7; border-color: #0284c7; color: #fff; }
-    .quick-chip[aria-pressed="true"]:hover { background: #0369a1; }
-    #custom-target { margin-top: .75rem; }
-    #custom-target[hidden], .cmp-placeholder[hidden] { display: none; }
-    .demo-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .75rem; background: #0f172a; }
-    .demo-video figcaption { text-align: left; hyphens: none; }
-    .size-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .size-table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .9rem; }
-    .size-table th, .size-table td { border: 1px solid #e2e8f0; padding: .5rem .75rem; text-align: left; vertical-align: top; color: #0f172a; }
-    .size-table thead th { background: #f0f9ff; color: #0c4a6e; }
-    @media (max-width: 540px) {
-      .calc-input, .calc-select { font-size: 16px; min-height: 48px; }
-      .btn-calc { min-height: 48px; flex: 1 1 auto; }
-      .stat-grid { grid-template-columns: 1fr; }
-    }
+  <!-- Site design (tools redesign, Dec 2026) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hira.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="assets/tools-global.css">
+  <link rel="stylesheet" href="assets/tools-parts.css">
+  <link rel="stylesheet" href="assets/tools-media-ui.css">
+  <link rel="stylesheet" href="assets/calc/image-compressor.css">
+  <link rel="stylesheet" href="assets/tools-utilities.css">
 
-    /* ---- Side-rail ad placement (identical to pdf-merger.html) ---- */
-    .pdf-main { position: relative; max-width: 48rem; margin-left: auto; margin-right: auto; }
-    .pdf-side, .ad-desk { display: none; }
-    .pdf-rail-narrow, .pdf-rail-wide { display: none; }
-    @media (min-width: 1024px) { .ad-desk { display: block; } .ad-mob { display: none; } }
-    @media (min-width: 1200px) {
-      .pdf-side { display: block; position: absolute; top: 0; bottom: 0; width: 160px; }
-      .pdf-side-right { left: 100%; margin-left: 1.5rem; }
-      .pdf-side-left { right: 100%; margin-right: 1.5rem; }
-      .pdf-side-inner { position: sticky; top: 1rem; min-height: 250px; }
-      .pdf-rail-narrow { display: block; }
-    }
-    @media (min-width: 1440px) {
-      .pdf-side { width: 300px; }
-      .pdf-rail-narrow { display: none; }
-      .pdf-rail-wide { display: block; }
-    }
-    .pdf-ad ins[data-ad-status="unfilled"], .pdf-side ins[data-ad-status="unfilled"] { display: none !important; }
-    .pdf-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
-  </style>
 </head>
 
-<body class="tools-page bg-slate-50 text-slate-800 font-sans antialiased">
-  <a class="skip-link" href="#main-content">Skip to the image compressor</a>
+<body class="tu-page tu-page--rails">
+<a class="skip-link" href="#main-content">Skip to the calculator</a>
 
-  <nav id="site-nav" class="bg-white/80 backdrop-blur-md border-b border-slate-200 md:sticky md:top-0 z-50 shadow-sm" aria-label="Main navigation">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20 items-center">
-        <div class="flex-shrink-0 flex items-center">
-          <a class="flex items-center gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-            <img alt="Hira Science Academy logo" width="40" height="40" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" src="https://hiraacademy.com.pk/images/logo.webp"/>
-            <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-          </a>
-        </div>
-        <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-          <a class="text-blue-600 px-2 py-2 text-sm font-medium whitespace-nowrap" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-          <a class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform hover:scale-105" href="https://hiraacademy.com.pk/student-portal.html"><span aria-hidden="true">🎓</span> Student Portal</a>
-        </div>
-        <div class="flex items-center md:hidden">
-          <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100" id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <svg class="block h-6 w-6" fill="none" id="menu-icon-open" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            <svg class="hidden h-6 w-6" fill="none" id="menu-icon-close" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl" id="mobile-menu">
-      <div class="px-4 pt-2 pb-6 space-y-1">
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-blue-600 bg-blue-50" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-        <div class="pt-4"><a class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400" href="https://hiraacademy.com.pk/student-portal.html">🎓 Student Portal</a></div>
-      </div>
-    </div>
-  </nav>
+<!-- TOOLS HEADER: navigation of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<header class="site-header tools-header">
+  <div class="container header-inner">
+    <a href="/tools/" class="brand tools-brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span class="tools-brand-text">Hira Tools<small>by Hira Science Academy</small></span>
+    </a>
 
-  <header class="header-gradient hero-centered text-white relative py-6 md:py-16 overflow-hidden shadow-lg">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="hero-inner max-w-4xl mx-auto px-4 relative z-10">
-      <p class="hero-badge hidden sm:inline-block bg-yellow-400/20 text-yellow-100 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-yellow-300/30">No signup · Files stay on your device · Works on mobile</p>
-      <h1 class="hero-title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-2 md:mb-4 tracking-tight drop-shadow-lg">Free Image Compressor for JPG, PNG and WebP</h1>
-      <p class="hero-sub text-base md:text-xl text-blue-100 max-w-2xl leading-relaxed">Reduce an image’s file size by choosing a target such as 100 KB or 1 MB, or by setting quality and dimensions yourself. Compare the result with the original, then download it. Everything runs in your browser.</p>
-    </div>
-  </header>
+    <nav class="nav" aria-label="Tools navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-math">Math</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-math">
+            <div>
+              <p class="dropdown-title">Numbers</p>
+              <ul>
+                <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+                <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+                <li><a href="/tools/fraction-calculator.html">Fraction Calculator</a></li>
+                <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
+                <li><a href="/tools/ratio-calculator.html">Ratio Calculator</a></li>
+                <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+                <li><a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a></li>
+                <li><a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a></li>
+                <li><a href="/tools/square-root-calculator.html">Square Root Calculator</a></li>
+                <li><a href="/tools/truth-table-calculator.html">Truth Table Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Algebra</p>
+              <ul>
+                <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+                <li><a href="/tools/linear-equation-solver.html">Linear Equation Solver</a></li>
+                <li><a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Geometry</p>
+              <ul>
+                <li><a href="/tools/slope-calculator.html">Slope Calculator</a></li>
+                <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+                <li><a href="/tools/midpoint-calculator.html">Midpoint Calculator</a></li>
+                <li><a href="/tools/triangle-calculator.html">Triangle Calculator</a></li>
+                <li><a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a></li>
+                <li><a href="/tools/circle-calculator.html">Circle Calculator</a></li>
+                <li><a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Statistics</p>
+              <ul>
+                <li><a href="/tools/average-calculator.html">Average Calculator</a></li>
+                <li><a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+                <li><a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-science">Science &amp; Grades</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-science">
+            <div>
+              <p class="dropdown-title">Physics</p>
+              <ul>
+                <li><a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a></li>
+                <li><a href="/tools/force-calculator.html">Force Calculator (F = ma)</a></li>
+                <li><a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a></li>
+                <li><a href="/tools/acceleration-calculator.html">Acceleration Calculator</a></li>
+                <li><a href="/tools/density-calculator.html">Density Calculator</a></li>
+                <li><a href="/tools/pressure-calculator.html">Pressure Calculator</a></li>
+                <li><a href="/tools/work-calculator.html">Work Calculator</a></li>
+                <li><a href="/tools/power-calculator.html">Power Calculator</a></li>
+                <li><a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a></li>
+                <li><a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Grades &amp; GPA</p>
+              <ul>
+                <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+                <li><a href="/tools/cgpa-calculator.html">CGPA Calculator</a></li>
+                <li><a href="/tools/final-grade-calculator.html">Final Grade Calculator</a></li>
+                <li><a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a></li>
+                <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+                <li><a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a></li>
+                <li><a href="/tools/grade-point-converter.html">Grade Point Converter</a></li>
+                <li><a href="/tools/study-time-calculator.html">Study Time Calculator</a></li>
+                <li><a href="/tools/attendance-calculator.html">Attendance Calculator</a></li>
+                <li><a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-money">Money</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-money">
+            <div>
+              <p class="dropdown-title">US money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a></li>
+                <li><a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a></li>
+                <li><a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a></li>
+                <li><a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a></li>
+                <li><a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a></li>
+                <li><a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a></li>
+                <li><a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a></li>
+                <li><a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a></li>
+                <li><a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">UK money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a></li>
+                <li><a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a></li>
+                <li><a href="/tools/vat-calculator.html">UK VAT Calculator</a></li>
+                <li><a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a></li>
+                <li><a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a></li>
+                <li><a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a></li>
+                <li><a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a></li>
+                <li><a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Debt &amp; retirement</p>
+              <ul>
+                <li><a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></li>
+                <li><a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a></li>
+                <li><a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a></li>
+                <li><a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Savings &amp; loans</p>
+              <ul>
+                <li><a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                <li><a href="/tools/savings-calculator.html">Savings Calculator</a></li>
+                <li><a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a></li>
+                <li><a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a></li>
+                <li><a href="/tools/roi-calculator.html">ROI Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-business">Business</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-business">
+            <div>
+              <p class="dropdown-title">Business</p>
+              <ul>
+                <li><a href="/tools/invoice-generator.html">Invoice Generator</a></li>
+                <li><a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a></li>
+                <li><a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a></li>
+                <li><a href="/tools/markup-calculator.html">Markup Calculator</a></li>
+                <li><a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a></li>
+                <li><a href="/tools/commission-calculator.html">Sales Commission Calculator</a></li>
+                <li><a href="/tools/business-profit-calculator.html">Business Profit Calculator</a></li>
+                <li><a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Marketing &amp; writing</p>
+              <ul>
+                <li><a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a></li>
+                <li><a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a></li>
+                <li><a href="/tools/qr-code-generator.html">QR Code Generator</a></li>
+                <li><a href="/tools/word-counter.html">Word &amp; Character Counter</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-utils">Utilities</button>
+          <div class="dropdown dropdown-wide dropdown-tools dropdown-right" id="dd-t-utils">
+            <div>
+              <p class="dropdown-title">Unit converters</p>
+              <ul>
+                <li><a href="/tools/unit-converter.html">Unit Converter</a></li>
+                <li><a href="/tools/length-converter.html">Length Converter</a></li>
+                <li><a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a></li>
+                <li><a href="/tools/temperature-converter.html">Temperature Converter</a></li>
+                <li><a href="/tools/area-unit-converter.html">Area Unit Converter</a></li>
+                <li><a href="/tools/volume-converter.html">Volume Converter</a></li>
+                <li><a href="/tools/speed-unit-converter.html">Speed Unit Converter</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Date &amp; time</p>
+              <ul>
+                <li><a href="/tools/age-calculator.html">Age Calculator</a></li>
+                <li><a href="/tools/time-duration-calculator.html">Time Duration Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Other</p>
+              <ul>
+                <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+                <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">PDF tools</p>
+              <ul>
+                <li><a href="/tools/image-to-pdf.html">Image to PDF Converter</a></li>
+                <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+                <li><a href="/tools/pdf-splitter.html">PDF Splitter</a></li>
+                <li><a href="/tools/pdf-merger.html">PDF Merger</a></li>
+                <li><a href="/tools/pdf-watermark.html">PDF Watermark Tool</a></li>
+              </ul>
+              <p class="dropdown-title">Image tools</p>
+              <ul>
+                <li><a href="/tools/image-compressor.html">Image Compressor</a></li>
+                <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-academy">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-academy">
+            <ul>
+              <li><a href="/"><strong>Hira Science Academy home</strong></a></li>
+              <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+              <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+              <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <div class="max-w-3xl mx-auto px-3 sm:px-6 -mt-4 relative z-20">
-    <div class="glass-card rounded-2xl px-3 py-2 md:p-5 shadow-md border border-white/50">
-      <nav aria-label="Breadcrumb" class="text-xs md:text-sm text-slate-600">
-        <ol class="flex items-center gap-2 flex-wrap justify-center">
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/#media">Media Tools</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-slate-900 font-semibold" aria-current="page">Image Compressor</li>
-        </ol>
-      </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search tools, notes and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/tools/" class="btn btn-accent btn-sm portal-btn">All tools</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open tools menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <main id="main-content" class="pdf-main px-3 sm:px-6 py-5 md:py-10">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Tools navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/tools/" class="m-link">All tools</a>
+      <details class="m-group">
+        <summary>Math &amp; Statistics</summary>
+        <a href="/tools/#math"><strong>All math &amp; statistics</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/fraction-calculator.html">Fraction Calculator</a>
+        <a href="/tools/decimal-calculator.html">Decimal Calculator</a>
+        <a href="/tools/ratio-calculator.html">Ratio Calculator</a>
+        <a href="/tools/proportion-calculator.html">Proportion Calculator</a>
+        <a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a>
+        <a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a>
+        <a href="/tools/square-root-calculator.html">Square Root Calculator</a>
+        <a href="/tools/truth-table-calculator.html">Truth Table Calculator</a>
+        <a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a>
+        <a href="/tools/linear-equation-solver.html">Linear Equation Solver</a>
+        <a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a>
+        <a href="/tools/slope-calculator.html">Slope Calculator</a>
+        <a href="/tools/distance-calculator.html">Distance Between Two Points</a>
+        <a href="/tools/midpoint-calculator.html">Midpoint Calculator</a>
+        <a href="/tools/triangle-calculator.html">Triangle Calculator</a>
+        <a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a>
+        <a href="/tools/circle-calculator.html">Circle Calculator</a>
+        <a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a>
+        <a href="/tools/average-calculator.html">Average Calculator</a>
+        <a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a>
+        <a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Physics</summary>
+        <a href="/tools/#physics"><strong>All physics</strong></a>
+        <a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a>
+        <a href="/tools/force-calculator.html">Force Calculator (F = ma)</a>
+        <a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a>
+        <a href="/tools/acceleration-calculator.html">Acceleration Calculator</a>
+        <a href="/tools/density-calculator.html">Density Calculator</a>
+        <a href="/tools/pressure-calculator.html">Pressure Calculator</a>
+        <a href="/tools/work-calculator.html">Work Calculator</a>
+        <a href="/tools/power-calculator.html">Power Calculator</a>
+        <a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a>
+        <a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Education &amp; GPA</summary>
+        <a href="/tools/#academic"><strong>All education &amp; gpa</strong></a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/cgpa-calculator.html">CGPA Calculator</a>
+        <a href="/tools/final-grade-calculator.html">Final Grade Calculator</a>
+        <a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a>
+        <a href="/tools/grade-point-converter.html">Grade Point Converter</a>
+        <a href="/tools/study-time-calculator.html">Study Time Calculator</a>
+        <a href="/tools/attendance-calculator.html">Attendance Calculator</a>
+        <a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a>
+      </details>
+      <details class="m-group">
+        <summary>Finance</summary>
+        <a href="/tools/#finance"><strong>All finance</strong></a>
+        <a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a>
+        <a href="/tools/savings-calculator.html">Savings Calculator</a>
+        <a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a>
+        <a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a>
+        <a href="/tools/roi-calculator.html">ROI Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Date &amp; Time</summary>
+        <a href="/tools/#datetime"><strong>All date &amp; time</strong></a>
+        <a href="/tools/age-calculator.html">Age Calculator</a>
+        <a href="/tools/time-duration-calculator.html">Time Duration Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Unit Converters</summary>
+        <a href="/tools/#conversions"><strong>All unit converters</strong></a>
+        <a href="/tools/unit-converter.html">Unit Converter</a>
+        <a href="/tools/length-converter.html">Length Converter</a>
+        <a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a>
+        <a href="/tools/temperature-converter.html">Temperature Converter</a>
+        <a href="/tools/area-unit-converter.html">Area Unit Converter</a>
+        <a href="/tools/volume-converter.html">Volume Converter</a>
+        <a href="/tools/speed-unit-converter.html">Speed Unit Converter</a>
+      </details>
+      <details class="m-group">
+        <summary>PDF Tools</summary>
+        <a href="/tools/#media"><strong>All pdf tools</strong></a>
+        <a href="/tools/image-to-pdf.html">Image to PDF Converter</a>
+        <a href="/tools/pdf-to-image.html">PDF to Image Converter</a>
+        <a href="/tools/pdf-splitter.html">PDF Splitter</a>
+        <a href="/tools/pdf-merger.html">PDF Merger</a>
+        <a href="/tools/pdf-watermark.html">PDF Watermark Tool</a>
+      </details>
+      <details class="m-group">
+        <summary>Image Tools</summary>
+        <a href="/tools/#image"><strong>All image tools</strong></a>
+        <a href="/tools/image-compressor.html">Image Compressor</a>
+        <a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a>
+      </details>
+      <details class="m-group">
+        <summary>Other Utilities</summary>
+        <a href="/tools/#pakistan"><strong>All other utilities</strong></a>
+        <a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <details class="m-group">
+        <summary>US Money &amp; Tax</summary>
+        <a href="/tools/#us-finance"><strong>All us money &amp; tax</strong></a>
+        <a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a>
+        <a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a>
+        <a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a>
+        <a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+        <a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a>
+        <a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a>
+        <a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a>
+        <a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a>
+        <a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a>
+        <a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>UK Money &amp; Tax</summary>
+        <a href="/tools/#uk-finance"><strong>All uk money &amp; tax</strong></a>
+        <a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a>
+        <a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a>
+        <a href="/tools/vat-calculator.html">UK VAT Calculator</a>
+        <a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a>
+        <a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a>
+        <a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a>
+        <a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a>
+        <a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Business</summary>
+        <a href="/tools/#business"><strong>All business</strong></a>
+        <a href="/tools/invoice-generator.html">Invoice Generator</a>
+        <a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a>
+        <a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a>
+        <a href="/tools/markup-calculator.html">Markup Calculator</a>
+        <a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a>
+        <a href="/tools/commission-calculator.html">Sales Commission Calculator</a>
+        <a href="/tools/business-profit-calculator.html">Business Profit Calculator</a>
+        <a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Debt &amp; Retirement</summary>
+        <a href="/tools/#debt"><strong>All debt &amp; retirement</strong></a>
+        <a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+        <a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a>
+        <a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a>
+        <a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Marketing &amp; Writing</summary>
+        <a href="/tools/#marketing"><strong>All marketing &amp; writing</strong></a>
+        <a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a>
+        <a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a>
+        <a href="/tools/qr-code-generator.html">QR Code Generator</a>
+        <a href="/tools/word-counter.html">Word &amp; Character Counter</a>
+      </details>
+      <details class="m-group">
+        <summary>Hira Science Academy</summary>
+        <a href="/"><strong>Academy home</strong></a>
+        <a href="/9th-class-notes.html">Class 9 Notes</a>
+        <a href="/10th-class-notes.html">Class 10 Notes</a>
+        <a href="/blog.html">Study Tips &amp; Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/tools/" class="btn btn-accent">Browse all 100 tools</a>
+    </div>
+  </nav>
+</header>
 
-    <section id="tool-card" class="ic-ui bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="Image compressor">
+<!-- role="main" on a div, as on the other redesigned pages -->
+<div id="main" role="main">
+
+<section class="hero page-hero tool-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <ol>
+        <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/#media">Media Tools</a></li>
+        <li aria-current="page">Image Compressor</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><a href="https://hiraacademy.com.pk/tools/#image"><span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>Image Tools</a></p>
+    <h1 id="page-title">Free Image Compressor for JPG, PNG and WebP</h1>
+    <p class="hero-tagline">Reduce an image’s file size by choosing a target such as 100 KB or 1 MB, or by setting quality and dimensions yourself. Compare the result with the original, then download it. Everything runs in your browser.</p>
+  </div>
+</section>
+
+<div class="tu-wrap" id="main-content">
+
+    <div class="tu-app tu-app--2col">
+      <div class="tu-in">
+      <section class="tu-card ic-ui" id="tool-card" aria-label="Image compressor">
       <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-describedby="dz-help">
         <p class="dz-title">Drag and drop an image here, or choose a file</p>
         <p class="dz-sub" id="dz-help">JPG, JPEG, PNG or WebP · up to 25 MB · one image at a time</p>
@@ -353,10 +609,19 @@
         <span id="busy" class="busy-text" role="status" hidden>Compressing…</span>
       </div>
     </section>
+      
+      </div>
 
-    <section id="result-panel" class="result-panel ic-ui" role="region" aria-label="Compression result" aria-busy="false"></section>
+      <div class="tu-out">
+        <section class="tu-result result-panel ic-ui" id="result-panel" role="region" aria-label="Compression result"
+                 data-empty="Your result appears here. Fill in the fields and press the button."></section>
 
-    <section class="ic-ui cmp-section bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6" aria-label="Before and after comparison">
+
+        <aside class="tu-ad" aria-label="Advertisement">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="7476941353" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </aside>
+
+        <section class="tu-examples ic-ui cmp-section" aria-label="Before and after comparison">
       <h2 class="text-xl font-bold text-gray-900 mb-3">Before and after</h2>
       <div id="cmp-placeholder" class="cmp-placeholder"><p>Choose an image to see the original and compressed versions side by side.</p></div>
       <div id="cmp-wrap" hidden>
@@ -373,30 +638,23 @@
       </div>
     </section>
 
-    <section class="ic-ui mt-6" aria-label="Privacy and limitations">
+    <section class="tu-examples ic-ui" aria-label="Privacy and limitations">
       <p class="plain-lead"><strong>Private by design:</strong> your image is processed by your own browser and is never uploaded. <strong>Transparency:</strong> PNG and WebP output keep transparent areas. JPEG cannot store transparency, so transparent pixels are filled with the colour you choose. Re-encoding also removes metadata such as camera details and GPS location.</p>
     </section>
-
-    <div class="ad-slot ad-inline no-print my-8" aria-label="Advertisement">
-      <p class="ad-label">Advertisement</p>
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-4029002473204443"
-           data-ad-slot="7476941353"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-           (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+      </div>
     </div>
+    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <article class="space-y-8 text-gray-700 mt-8">
+    
+
+    <div class="tu-rails">
+    <article class="tu-article">
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to compress an image online for free</h2>
-        <p class="leading-relaxed mb-3">
+        <h2>How to compress an image online for free</h2>
+        <p>
           Large images slow down web pages, fill up phone storage and exceed the upload limits of forms and email. This tool re-encodes a JPG, PNG or WebP image at a lower quality and, if you wish, at smaller pixel dimensions. You see the new file size straight away, compare the result with the original, and download the file only when you are happy with it. It works the same way on a phone, tablet or computer: tap or click the drop area to choose a photo, or drag a file onto it on a desktop. The work is done by your browser, so compression does not use the network.
         </p>
-        <ol class="list-decimal pl-6 space-y-2 leading-relaxed">
+        <ol>
           <li>Drag an image onto the drop area, or select it with the keyboard or the file picker.</li>
           <li>To reach a specific file size, choose a <strong>Target file size</strong> such as 100 KB, or pick <strong>Custom</strong> and enter your own. Otherwise leave <strong>No target</strong> selected and use the quality slider.</li>
           <li>Leave the output format on <strong>Same as original</strong>, or pick JPEG, WebP or PNG.</li>
@@ -405,28 +663,28 @@
           <li>Check the before-and-after comparison, then press <strong>Download compressed image</strong>. Use <strong>Copy Result</strong> to copy the size summary.</li>
         </ol>
 
-        <figure class="demo-video mt-5">
+        <figure class="demo-video">
           <video controls preload="metadata" playsinline width="1920" height="1080" aria-describedby="demo-video-caption">
             <source src="https://hiraacademy.com.pk/videos/image-compressor-demo.mp4" type="video/mp4" />
             <track kind="captions" src="https://hiraacademy.com.pk/videos/image-compressor-demo.vtt" srclang="en" label="English" default />
             Your browser cannot play this video. The steps above explain the same process in text.
           </video>
-          <figcaption id="demo-video-caption" class="hint-line">A 10-second demonstration with voiceover: drop an image, adjust the quality, compare before and after, then download. The live tool above has more options, including target file sizes.</figcaption>
-          <details class="faq-item mt-2">
-            <summary>Video transcript<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Compress any image in seconds. Drop it, slide the quality, compare, then download. Free and private, at Hira Academy.</p>
+          <figcaption id="demo-video-caption">A 10-second demonstration with voiceover: drop an image, adjust the quality, compare before and after, then download. The live tool above has more options, including target file sizes.</figcaption>
+          <details class="tu-faq">
+            <summary>Video transcript</summary>
+            <p>Compress any image in seconds. Drop it, slide the quality, compare, then download. Free and private, at Hira Academy.</p>
           </details>
         </figure>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Compress an image to 20 KB, 50 KB, 100 KB, 200 KB or 1 MB</h2>
-        <p class="leading-relaxed mb-3">
+        <h2>Compress an image to 20 KB, 50 KB, 100 KB, 200 KB or 1 MB</h2>
+        <p>
           Forms, email services and content systems often state a maximum file size. When you select a target, the compressor looks for the highest quality that produces a file at or below that size. If lowering the quality alone is not enough, it reduces the dimensions in proportion, keeps the aspect ratio, never enlarges the image, and searches again. It prefers to shrink the dimensions before letting quality fall below 50%. The result panel shows the actual file size and whether the target was reached.
         </p>
         <div class="size-table-wrap">
           <table class="size-table">
-            <caption class="sr-only">Common target file sizes and what to expect</caption>
+            <caption>Common target file sizes and what to expect</caption>
             <thead>
               <tr><th scope="col">Target</th><th scope="col">Often used for</th><th scope="col">What to expect</th></tr>
             </thead>
@@ -439,13 +697,13 @@
             </tbody>
           </table>
         </div>
-        <p class="hint-line mt-2">These are common uses, not requirements. Always check the exact size, file type and pixel dimensions that the form or website asks for.</p>
+        <p>These are common uses, not requirements. Always check the exact size, file type and pixel dimensions that the form or website asks for.</p>
 
-        <h3 class="text-lg font-bold text-gray-900 mt-5 mb-2">When a target size cannot be reached</h3>
-        <p class="leading-relaxed mb-3">
+        <h3>When a target size cannot be reached</h3>
+        <p>
           The tool aims for the highest quality at or below your target, so the result is usually a little under it, not exactly equal. A target cannot always be met, and the tool will not pretend otherwise. In that case it says so and offers the smallest result it produced, which you can still download.
         </p>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <ul>
           <li><strong>PNG output.</strong> PNG is lossless, so only a smaller image can reduce its size. Choose WebP or JPEG to keep more of the original dimensions.</li>
           <li><strong>Very small targets.</strong> The tool never makes the shorter side smaller than 64 px, and it goes below 50% quality only at that smallest size, never below 10%.</li>
           <li><strong>Small maximum dimensions.</strong> Width and height act as maximum sizes in target mode, so a small starting size leaves less room to reduce.</li>
@@ -454,77 +712,69 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How quality, dimensions and format affect file size</h2>
-        <p class="leading-relaxed mb-3">
+        <h2>How quality, dimensions and format affect file size</h2>
+        <p>
           The browser decodes your file into pixels, draws them onto an off-screen canvas at the width and height you set, and encodes the canvas again with its built-in image encoder. Three things determine the final size.
         </p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">Quality (JPEG and WebP)</h3>
-        <p class="leading-relaxed mb-3">
+        <h3>Quality (JPEG and WebP)</h3>
+        <p>
           JPEG and WebP are <em>lossy</em> formats. The quality setting tells the encoder how much fine detail it may discard. Lower values discard more detail and give smaller files. The exact saving depends on the picture: smooth gradients and soft photographs compress more than sharp text or noisy textures.
         </p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">Pixel dimensions and aspect ratio</h3>
-        <p class="leading-relaxed mb-3">
+        <h3>Pixel dimensions and aspect ratio</h3>
+        <p>
           The number of pixels is width × height, so reducing both dimensions shrinks the file quickly. Halving the width and height leaves a quarter of the pixels. With <strong>Keep aspect ratio</strong> on, changing the width recalculates the height (and the other way round), so the picture is not stretched. The scale buttons shrink both together. This tool does not enlarge images, because that adds size without adding detail.
         </p>
-        <h3 class="text-lg font-bold text-gray-900 mb-2">Choosing JPEG, PNG or WebP</h3>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h3>Choosing JPEG, PNG or WebP</h3>
+        <ul>
           <li><strong>JPEG</strong> suits photographs. It cannot store transparency, so transparent pixels are filled with the colour you choose. It is also the safe choice when a form asks specifically for a JPG file.</li>
           <li><strong>PNG</strong> is <em>lossless</em>: it throws no detail away, so the quality slider has no effect. It suits logos, screenshots and graphics with sharp edges or transparency, and shrinks mainly through smaller dimensions or by converting to WebP or JPEG.</li>
           <li><strong>WebP</strong> supports lossy compression and transparency, and is often smaller than JPEG or PNG at similar quality. If your browser cannot create WebP files, that option is turned off. Some older websites and programs do not accept WebP, so check before you upload it.</li>
         </ul>
       </section>
 
-      <div class="ad-slot ad-inline no-print" aria-label="Advertisement">
-        <p class="ad-label">Advertisement</p>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-4029002473204443"
-             data-ad-slot="7493126917"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-      </div>
+      
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Compressing images for websites, email, forms and documents</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h2>Compressing images for websites, email, forms and documents</h2>
+        <ul>
           <li><strong>Websites.</strong> Resize the image to the widest size the page actually displays, then compress. JPEG or WebP works well for photographs, and PNG or WebP for logos and graphics.</li>
           <li><strong>Email attachments.</strong> Choose a target such as 1 MB, or a custom size below your email provider’s attachment limit.</li>
-          <li><strong>Online forms.</strong> Read the stated maximum size, file type and pixel dimensions first. Pick the matching preset or a custom size, and choose JPEG or PNG explicitly if the form names one. For Pakistani BISE registration forms that ask for a 130 × 130 px JPG under 20 KB, the <a href="picture-resizer-bise.html" class="text-blue-600 underline hover:text-blue-800">BISE picture resizer</a> is the purpose-built tool — it uses the same in-browser processing.</li>
+          <li><strong>Online forms.</strong> Read the stated maximum size, file type and pixel dimensions first. Pick the matching preset or a custom size, and choose JPEG or PNG explicitly if the form names one. For Pakistani BISE registration forms that ask for a 130 × 130 px JPG under 20 KB, the <a href="picture-resizer-bise.html">BISE picture resizer</a> is the purpose-built tool — it uses the same in-browser processing.</li>
           <li><strong>Document submissions.</strong> For photos or scans of documents, legible text matters more than the smallest possible file. Prefer a larger target such as 200 KB or 1 MB, and zoom in on the text before you download.</li>
         </ul>
       </section>
 
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="7493126917" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Practical examples</h2>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Example 1: A phone photo for a website</p>
+        <h2>Practical examples</h2>
+        <div class="tu-example">
+          <p>Example 1: A phone photo for a website</p>
           <ol>
             <li>A phone photo is 4000 × 3000 px, which is 12 million pixels. A blog column rarely shows it wider than about 1600 px.</li>
             <li>Set the width to 1600 with the aspect ratio locked. The height becomes 1200, so the picture has 1.92 million pixels, about 84% fewer.</li>
             <li>Keep JPEG or WebP at quality 80 and compare. The file is usually far smaller, and the difference is hard to see at normal viewing size.</li>
           </ol>
         </div>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Example 2: A photo for a form with a size limit</p>
+        <div class="tu-example">
+          <p>Example 2: A photo for a form with a size limit</p>
           <ol>
             <li>The form accepts JPG files up to 100 KB. Choose the <strong>100 KB</strong> target and set the output format to JPEG.</li>
             <li>Read the result panel. If it says <strong>Target reached</strong>, check faces and text in the comparison. It also tells you if the dimensions were reduced.</li>
             <li>If the target was not reached, or the picture looks too soft, check whether the form allows a larger file, then try again.</li>
           </ol>
         </div>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Example 3: A logo with a transparent background</p>
+        <div class="tu-example">
+          <p>Example 3: A logo with a transparent background</p>
           <ol>
             <li>Load the PNG. Keep the format as <strong>Same as original</strong>, or choose WebP.</li>
             <li>Both formats preserve transparency. The comparison area shows a chequered pattern behind transparent parts.</li>
             <li>Avoid JPEG for this file unless you want a solid background colour.</li>
           </ol>
         </div>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Example 4: When compression does not help</p>
+        <div class="tu-example">
+          <p>Example 4: When compression does not help</p>
           <ol>
             <li>Upload an image that has already been compressed heavily, then re-encode it at a higher quality.</li>
             <li>The new file can come out larger than the original. The tool reports this as <strong>larger</strong> and warns you instead of calling it a saving.</li>
@@ -534,8 +784,8 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to check image quality before downloading</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h2>How to check image quality before downloading</h2>
+        <ul>
           <li>Drag the comparison slider across the picture to see the original and the compressed version side by side.</li>
           <li>Zoom in on text, faces, edges and smooth gradients. Blocky patches, fuzzy outlines and visible banding are signs of too much compression.</li>
           <li>Judge the image at the size it will actually be shown, not only zoomed in.</li>
@@ -545,8 +795,8 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Limitations to know about</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+        <h2>Limitations to know about</h2>
+        <ul>
           <li><strong>Re-compression loses detail.</strong> Lossy compression cannot be undone, so keep your original file.</li>
           <li><strong>Target sizes are ceilings, not exact values.</strong> The result is at or below the target when it can be reached, and usually a little under it.</li>
           <li><strong>Metadata is removed.</strong> Canvas re-encoding drops EXIF data such as camera model and GPS position. This helps privacy, but it also removes copyright fields.</li>
@@ -555,206 +805,166 @@
           <li><strong>Very large images.</strong> Files over 25 MB or 40 megapixels are refused, and some phones may not be able to process very large images. A target search encodes the image several times, so it can take a few seconds on large photos.</li>
         </ul>
       </section>
-
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">FAQ</h2>
-        <div class="space-y-3">
-          <details class="faq-item">
-            <summary>Is my image uploaded to a server?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">No. The image is read and re-encoded by your browser using the Canvas API, and this tool has no upload code. The only thing it passes to analytics is the name of an action such as “download”, never your image or its file name. Like the rest of the site, the page loads Google Analytics and Google advertising scripts; see the <a href="https://hiraacademy.com.pk/privacy-policy.html" class="text-blue-600 underline hover:text-blue-800">Privacy Policy</a> for details.</p>
+        <h2>FAQ</h2>
+        <div>
+          <details class="tu-faq">
+            <summary>Is my image uploaded to a server?</summary>
+            <p>No. The image is read and re-encoded by your browser using the Canvas API, and this tool has no upload code. The only thing it passes to analytics is the name of an action such as “download”, never your image or its file name. Like the rest of the site, the page loads Google Analytics and Google advertising scripts; see the <a href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a> for details.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can it compress an image to exactly 100 KB?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Not exactly. Browsers cannot encode to an exact byte count, so the tool searches for the highest quality that stays at or below the target. The result is normally a little under it. If the target cannot be reached, the tool says so and offers the closest result.</p>
+          <details class="tu-faq">
+            <summary>Can it compress an image to exactly 100 KB?</summary>
+            <p>Not exactly. Browsers cannot encode to an exact byte count, so the tool searches for the highest quality that stays at or below the target. The result is normally a little under it. If the target cannot be reached, the tool says so and offers the closest result.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why does my image look blurry at 20 KB or 50 KB?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Such small files leave very little data for detail, so the tool must reduce the dimensions and quality a lot. Choose a larger target if the form allows it, use JPEG or WebP for photographs, and check the comparison slider before you download.</p>
+          <details class="tu-faq">
+            <summary>Why does my image look blurry at 20 KB or 50 KB?</summary>
+            <p>Such small files leave very little data for detail, so the tool must reduce the dimensions and quality a lot. Choose a larger target if the form allows it, use JPEG or WebP for photographs, and check the comparison slider before you download.</p>
           </details>
-          <details class="faq-item">
-            <summary>What image quality should I choose?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">For photographs, 70 to 85 is a common range that keeps most of the visible detail. Use the comparison slider to check your own image, since screenshots, text and detailed textures may need a higher value. If you only need a particular file size, use a target instead and let the tool choose.</p>
+          <details class="tu-faq">
+            <summary>What image quality should I choose?</summary>
+            <p>For photographs, 70 to 85 is a common range that keeps most of the visible detail. Use the comparison slider to check your own image, since screenshots, text and detailed textures may need a higher value. If you only need a particular file size, use a target instead and let the tool choose.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why is my compressed PNG not much smaller?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">PNG is lossless, so quality settings do not apply. Reduce the width and height, or switch the output to WebP or JPEG, to get a larger reduction.</p>
+          <details class="tu-faq">
+            <summary>Why is my compressed PNG not much smaller?</summary>
+            <p>PNG is lossless, so quality settings do not apply. Reduce the width and height, or switch the output to WebP or JPEG, to get a larger reduction.</p>
           </details>
-          <details class="faq-item">
-            <summary>Will transparency be preserved?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Yes for PNG and WebP output. JPEG does not support transparency, so transparent areas are filled with the background colour you pick, white by default.</p>
+          <details class="tu-faq">
+            <summary>Will transparency be preserved?</summary>
+            <p>Yes for PNG and WebP output. JPEG does not support transparency, so transparent areas are filled with the background colour you pick, white by default.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can I compress several images at once?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Not yet. This tool handles one image at a time. If you select several files, only the first is used. A target size you have chosen stays selected when you load the next image.</p>
+          <details class="tu-faq">
+            <summary>Can I compress several images at once?</summary>
+            <p>Not yet. This tool handles one image at a time. If you select several files, only the first is used. A target size you have chosen stays selected when you load the next image.</p>
           </details>
-          <details class="faq-item">
-            <summary>Does it work on a phone?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Yes. Tap the drop area to choose a photo from your gallery. Very large photos may be limited by your phone’s memory, in which case reduce the dimensions first.</p>
+          <details class="tu-faq">
+            <summary>Does it work on a phone?</summary>
+            <p>Yes. Tap the drop area to choose a photo from your gallery. Very large photos may be limited by your phone’s memory, in which case reduce the dimensions first.</p>
           </details>
         </div>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">More tools and calculators</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <li><a href="picture-resizer-bise.html" class="text-blue-600 underline hover:text-blue-800 font-medium">BISE Picture Resizer</a> <span class="text-sm text-slate-600">for 130×130 JPG photos under 20 KB</span></li>
-          <li><a href="load-tax-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Load Tax &amp; Package Calculator</a> <span class="text-sm text-slate-600">for mobile recharge tax in Pakistan</span></li>
-          <li><a href="unit-converter.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Unit Converter</a> <span class="text-sm text-slate-600">for length, mass, temperature and more</span></li>
-          <li><a href="mean-median-mode-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Mean, Median &amp; Mode Calculator</a> <span class="text-sm text-slate-600">for a quick data summary</span></li>
+        <h2>More tools and calculators</h2>
+        <ul>
+          <li><a href="picture-resizer-bise.html">BISE Picture Resizer</a> <span>for 130×130 JPG photos under 20 KB</span></li>
+          <li><a href="load-tax-calculator.html">Load Tax &amp; Package Calculator</a> <span>for mobile recharge tax in Pakistan</span></li>
+          <li><a href="unit-converter.html">Unit Converter</a> <span>for length, mass, temperature and more</span></li>
+          <li><a href="mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a> <span>for a quick data summary</span></li>
         </ul>
-        <p class="mt-3 text-sm text-slate-600"><a href="https://hiraacademy.com.pk/tools/" class="text-blue-600 underline hover:text-blue-800 font-medium">Browse all Tools &amp; Calculators</a> on Hira Science Academy.</p>
+        <p><a href="https://hiraacademy.com.pk/tools/">Browse all Tools &amp; Calculators</a> on Hira Science Academy.</p>
       </section>
     </article>
+      <aside class="tu-rail tu-rail--right no-print" aria-label="Advertisement">
+        <div class="tu-rail-narrow"><div class="tu-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="3919178560" data-ad-format="vertical" data-full-width-responsive="false"></ins></div></div>
+        <div class="tu-rail-wide"><div class="tu-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="3919178560" data-ad-format="vertical" data-full-width-responsive="false"></ins></div></div>
+      </aside>
+      <aside class="tu-rail tu-rail--left no-print" aria-label="Advertisement">
+        <div class="tu-rail-narrow"><div class="tu-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="3847026375" data-ad-format="vertical" data-full-width-responsive="false"></ins></div></div>
+        <div class="tu-rail-wide"><div class="tu-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="3847026375" data-ad-format="vertical" data-full-width-responsive="false"></ins></div></div>
+      </aside>
+    </div>
+  </div>
 
-    <aside class="pdf-side pdf-side-right no-print" aria-label="Advertisement">
-      <div class="pdf-side-inner">
-        <div class="pdf-rail-narrow">
-          <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-4029002473204443"
-               data-ad-slot="3919178560"
-               data-ad-format="vertical"
-               data-full-width-responsive="false"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-        <div class="pdf-rail-wide">
-          <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-4029002473204443"
-               data-ad-slot="3919178560"
-               data-ad-format="vertical"
-               data-full-width-responsive="false"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-      </div>
-    </aside>
+</div>
 
-    <aside class="pdf-side pdf-side-left no-print" aria-label="Advertisement">
-      <div class="pdf-side-inner">
-        <div class="pdf-rail-narrow">
-          <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-4029002473204443"
-               data-ad-slot="3847026375"
-               data-ad-format="vertical"
-               data-full-width-responsive="false"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-        <div class="pdf-rail-wide">
-          <p class="ad-label text-center w-full" style="text-align: center;">Advertisement</p>
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="ca-pub-4029002473204443"
-               data-ad-slot="3847026375"
-               data-ad-format="vertical"
-               data-full-width-responsive="false"></ins>
-          <script>
-               (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-        </div>
-      </div>
-    </aside>
-  </main>
-
-<footer class="bg-blue-900 text-gray-100 shadow-xl relative z-10 mt-12">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <a class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-          <img alt="Hira Science Academy logo" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" src="https://hiraacademy.com.pk/images/logo.webp"/>
-          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent text-center lg:text-left">Hira Science Academy</span>
+<!-- TOOLS FOOTER: footer of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<footer class="site-footer tools-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/tools/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Tools</span>
         </a>
-        <p class="mt-4 text-sm text-gray-200 leading-relaxed max-w-xs mx-auto lg:mx-0 text-center lg:text-left">Subject specialist education by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry).</p>
+        <p>100 free calculators and tools for maths, physics, grades, US and UK money and tax, business, units, PDFs and images. No signup: everything runs in your browser and your files never leave your device. Made by the teachers of <a href="/">Hira Science Academy</a>.</p>
       </div>
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Programs</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class9">9th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class10">10th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">F.Sc Pre-Medical</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">Entry Test Prep</a></li>
+
+      <div class="footer-links">
+        <div>
+          <h2>Tool categories</h2>
+          <ul>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/tools/#math">Math &amp; Statistics</a></li>
+            <li><a href="/tools/#physics">Physics</a></li>
+            <li><a href="/tools/#academic">Education &amp; GPA</a></li>
+            <li><a href="/tools/#finance">Finance</a></li>
+            <li><a href="/tools/#datetime">Date &amp; Time</a></li>
+            <li><a href="/tools/#conversions">Unit Converters</a></li>
+            <li><a href="/tools/#media">PDF Tools</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#pakistan">Other Utilities</a></li>
+            <li><a href="/tools/#us-finance">US Money &amp; Tax</a></li>
+            <li><a href="/tools/#uk-finance">UK Money &amp; Tax</a></li>
+            <li><a href="/tools/#business">Business</a></li>
+            <li><a href="/tools/#debt">Debt &amp; Retirement</a></li>
+            <li><a href="/tools/#marketing">Marketing &amp; Writing</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Resources</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/blog.html">Study Tips &amp; Blog</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/pairing-scheme.html">Pairing Scheme</a></li>
+        <div>
+          <h2>Popular tools</h2>
+          <ul>
+            <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+            <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+            <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+            <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+            <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+            <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+            <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Legal</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li>
+        <div>
+          <h2>Hira Science Academy</h2>
+          <ul>
+            <li><a href="/">Academy home</a></li>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">About</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/about.html">About Hira Academy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-blue-700/60 pt-6 space-y-2 text-center">
-      <p class="text-base text-gray-200">© 2026 Hira Science Academy. All rights reserved. | Free Online Calculators</p>
-      <p class="text-sm text-gray-300">Tools &amp; Calculators by <a class="text-cyan-400 hover:text-cyan-300 underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab">Muhammad Tayyab</a> (MSc Mathematics, Subject Specialist) · Hira Science Academy, Daska</p>
-    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Results are for learning and planning: check important figures with your school, bank or board.</p>
   </div>
 </footer>
 
-  <a aria-label="Chat with Hira Science Academy on WhatsApp" class="fixed bottom-6 left-6 z-50 group" href="https://wa.me/923007242631" rel="noopener noreferrer" target="_blank">
-    <div class="flex items-center gap-3">
-      <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-all duration-300 group-hover:scale-110">
-        <span class="absolute inset-0 rounded-full border-2 border-green-300/60 animate-ping opacity-30"></span>
-        <svg class="relative w-8 h-8 sm:w-9 sm:h-9" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
-          <path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"></path>
-        </svg>
-      </div>
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/923007242631"
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+</a>
+
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- 🔍 Pagefind site search dialog (files in /pagefind/ are created by the GitHub build step) -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
     </div>
-  </a>
+    <div id="pf-search"></div>
+  </div>
+</div>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-
-  <script src="assets/tools-common.js"></script>
-  <script src="assets/image-compressor.js"></script>
-  <script>
-  (function () {
-    'use strict';
-    var btn = document.getElementById('mobile-menu-button');
-    var menu = document.getElementById('mobile-menu');
-    var io = document.getElementById('menu-icon-open');
-    var ic = document.getElementById('menu-icon-close');
-    if (btn && menu) btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('hidden') === false;
-      btn.setAttribute('aria-expanded', String(open));
-      io.classList.toggle('hidden');
-      ic.classList.toggle('hidden');
-    });
-    var btt = document.getElementById('backToTop');
-    if (btt) {
-      window.addEventListener('scroll', function () { btt.classList.toggle('show', window.pageYOffset > 400); }, { passive: true });
-      btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    }
-  })();
-  </script>
+<script src="assets/tools-registry.js"></script>
+<script src="assets/calculator-ui.js"></script>
+<script src="assets/calc/image-compressor.js"></script>
+<script src="../js/hira.js" defer></script>
 </body>
 </html>

@@ -39,22 +39,6 @@
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin/>
 
   <!-- KaTeX for perfect math rendering in the article -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      renderMathInElement(document.body, {
-        delimiters: [
-          {left: '$$', right: '$$', display: true},
-          {left: '$', right: '$', display: false},
-          {left: '\\(', right: '\\)', display: false},
-          {left: '\\[', right: '\\]', display: true}
-        ],
-        throwOnError: false
-      });
-    });
-  </script>
 
   <script type="application/ld+json">
 {
@@ -187,192 +171,466 @@
 }
   </script>
 
-  <script src="https://cdn.tailwindcss.com/"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Montserrat','sans-serif'] },
-        colors: {
-          primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-          secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-        }
-      }}
-    };
-  </script>
+  <!-- Formulas (KaTeX) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="assets/tools.css" />
+  <!-- Calculator design system -->
 
-  <style>
-    body { background: #f9fafb; color: #0f172a; }
-    .skip-link { position: absolute; left: -999px; top: 0; background: #0369a1; color: #fff; padding: .75rem 1rem; z-index: 100; border-radius: 0 0 .5rem 0; }
-    .skip-link:focus { left: 0; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
-    .header-gradient { background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important; position: relative; overflow: hidden; }
-    .header-gradient::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(37,99,235,.15), transparent 60%), radial-gradient(circle at 80% 70%, rgba(99,102,241,.08), transparent 50%); pointer-events: none; }
-    .glass-card { background: rgba(255,255,255,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.4); box-shadow: 0 8px 32px rgba(0,0,0,.05); }
-    nav.bg-white\/80 { background: rgba(255,255,255,.85) !important; backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
-    .bg-blue-900 { background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e1b4b 100%) !important; border-top: 1px solid rgba(37,99,235,.15); }
-    .student-portal-blink { animation: portalPulse 1.8s infinite ease-in-out; }
-    @keyframes portalPulse { 0% { box-shadow: 0 0 0 rgba(250,204,21,.6); } 50% { box-shadow: 0 0 18px rgba(250,204,21,.9); } 100% { box-shadow: 0 0 0 rgba(250,204,21,.6); } }
-    .back-to-top { position: fixed; bottom: 6rem; right: 1.5rem; background: #0284c7; color: #fff; width: 3.5rem; height: 3.5rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px -5px rgba(2,132,199,.5); opacity: 0; visibility: hidden; transition: all .3s; cursor: pointer; z-index: 40; font-size: 1.25rem; font-weight: 700; border: 0; }
-    .back-to-top.show { opacity: 1; visibility: visible; }
-    .back-to-top:hover { background: #0369a1; transform: translateY(-5px); }
+  <!-- Site design (tools redesign, Dec 2026) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hira.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="assets/tools-global.css">
+  <link rel="stylesheet" href="assets/tools-parts.css">
+  <link rel="stylesheet" href="assets/calc/age-calculator.css">
+  <link rel="stylesheet" href="assets/tools-utilities.css">
 
-    /* Answer box (primary answer first) */
-    .answer-box {
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      border-radius: 1rem;
-      padding: 1.25rem;
-      box-shadow: 0 4px 16px rgba(2,132,199,0.12);
-      margin-bottom: 1.5rem;
-    }
-    .answer-box .answer-head { 
-      display: flex; align-items: center; justify-content: space-between; 
-      gap: .5rem; flex-wrap: wrap; margin-bottom: .5rem; 
-    }
-    .answer-box .answer-heading { 
-      font-size: .85rem; font-weight: 800; letter-spacing: .08em; 
-      text-transform: uppercase; color: #0369a1; 
-    }
-    .answer-box .answer-value { 
-      font-family: 'Montserrat', sans-serif; 
-      font-size: 1.875rem; font-weight: 800; color: #0b1220; 
-      line-height: 1.2; word-break: break-word; text-align: center;
-    }
-    .answer-box .answer-value .katex { font-size: 1.875rem; }
-    .copy-btn { 
-      border: 1px solid #0284c7; background: #e0f2fe; color: #0369a1; 
-      border-radius: .5rem; padding: .4rem .7rem; font-size: .75rem; 
-      font-weight: 700; cursor: pointer; white-space: nowrap; 
-    }
-    .copy-btn:hover { background: #bae6fd; }
-    .answer-box details > summary { 
-      cursor: pointer; font-weight: 700; color: #0369a1; font-size: .9rem; 
-      margin-top: .75rem; user-select: none; 
-    }
-    .answer-box details > summary:hover { text-decoration: underline; }
-
-    .hero-centered { text-align: center; }
-    .hero-centered h1, .hero-centered p { text-align: center; margin-left: auto; margin-right: auto; }
-    .age-display { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
-    @media (min-width: 640px) { .age-display { grid-template-columns: repeat(4, 1fr); } }
-    .age-unit { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .75rem; padding: 1rem; text-align: center; }
-    .age-unit-value { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 700; color: #0b1220; line-height: 1.1; }
-    .age-unit-label { font-size: .8125rem; color: #475569; font-weight: 600; margin-top: .25rem; }
-    .age-summary { background: linear-gradient(135deg, #f0f9ff 0%, #ede9fe 100%); border: 1px solid #bae6fd; border-radius: 1rem; padding: 1.25rem 1.5rem; margin-top: 1.25rem; }
-    .age-summary p { margin: .25rem 0; color: #334155; line-height: 1.6; }
-    .age-summary strong { color: #0b1220; }
-    .grade-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; font-size: .9rem; }
-    .grade-table th { background: #f0f9ff; color: #0369a1; text-align: left; padding: .5rem .75rem; border-bottom: 1.5px solid #bae6fd; }
-    .grade-table td { padding: .45rem .75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-
-    /* Ad containers */
-    .ad-slot { min-height: 100px; display: block; }
-    .ad-label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; text-align: center; margin-bottom: 0.25rem; font-weight: 600; }
-
-    /* Trust badge */
-    .trust-badge { display: flex; align-items: center; gap: .6rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: .75rem; padding: .75rem 1rem; margin-top: 1rem; font-size: .875rem; color: #166534; }
-    .trust-badge svg { flex-shrink: 0; }
-
-    /* Callout box for Pearson section */
-    .pearson-callout { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 1rem 1.25rem; border-radius: .5rem; margin: 1rem 0; }
-    .pearson-callout strong { color: #78350f; }
-
-    /* Mobile input comfort */
-    @media (max-width:540px){
-      .calc-input{font-size:16px;min-height:48px}
-      .sign-btn{min-width:48px;min-height:48px}
-      .btn-calc{min-height:48px;flex:1 1 auto}
-    }
-  </style>
 </head>
 
-<body class="tools-page bg-slate-50 text-slate-800 font-sans antialiased">
-  <a class="skip-link" href="#main-content">Skip to calculator</a>
+<body class="tu-page">
+<a class="skip-link" href="#main-content">Skip to the calculator</a>
 
-  <!-- NAV -->
-  <nav id="site-nav" class="bg-white/80 backdrop-blur-md border-b border-slate-200 md:sticky md:top-0 z-50 shadow-sm" aria-label="Main navigation">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20 items-center">
-        <div class="flex-shrink-0 flex items-center">
-          <a class="flex items-center gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-            <img alt="Hira Science Academy logo" width="40" height="40" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" src="https://hiraacademy.com.pk/images/logo.webp"/>
-            <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-          </a>
-        </div>
-        <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-          <a class="text-blue-600 px-2 py-2 text-sm font-medium whitespace-nowrap" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-          <a class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform hover:scale-105" href="https://hiraacademy.com.pk/student-portal.html"><span aria-hidden="true">🎓</span> Student Portal</a>
-        </div>
-        <div class="flex items-center md:hidden">
-          <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100" id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <svg class="block h-6 w-6" fill="none" id="menu-icon-open" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            <svg class="hidden h-6 w-6" fill="none" id="menu-icon-close" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl" id="mobile-menu">
-      <div class="px-4 pt-2 pb-6 space-y-1">
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-blue-600 bg-blue-50" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-        <div class="pt-4"><a class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400" href="https://hiraacademy.com.pk/student-portal.html">🎓 Student Portal</a></div>
-      </div>
-    </div>
-  </nav>
+<!-- TOOLS HEADER: navigation of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<header class="site-header tools-header">
+  <div class="container header-inner">
+    <a href="/tools/" class="brand tools-brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span class="tools-brand-text">Hira Tools<small>by Hira Science Academy</small></span>
+    </a>
 
-  <!-- HERO -->
-  <header class="header-gradient hero-centered text-white relative py-6 md:py-16 overflow-hidden shadow-lg">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="absolute top-0 left-0 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-    <div class="max-w-4xl mx-auto px-4 relative z-10">
-      <p class="hidden sm:inline-block bg-yellow-400/20 text-yellow-100 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-yellow-300/30">Free · Private · No signup · Instant result</p>
-      <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold mb-3 tracking-tight drop-shadow-lg text-center">
-        Chronological Age Calculator for Testing &amp; Assessments
-      </h1>
-      <p class="text-base md:text-xl text-blue-100 max-w-2xl mx-auto leading-relaxed text-center">
-        The reliable, free alternative to the discontinued Pearson chronological age calculator. Calculate exact age in <strong>years;months;days (Y;M;D)</strong> for WISC, KTEA, BASC, CELF, and other assessments — running entirely in your browser.
-      </p>
-    </div>
-  </header>
+    <nav class="nav" aria-label="Tools navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-math">Math</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-math">
+            <div>
+              <p class="dropdown-title">Numbers</p>
+              <ul>
+                <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+                <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+                <li><a href="/tools/fraction-calculator.html">Fraction Calculator</a></li>
+                <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
+                <li><a href="/tools/ratio-calculator.html">Ratio Calculator</a></li>
+                <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+                <li><a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a></li>
+                <li><a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a></li>
+                <li><a href="/tools/square-root-calculator.html">Square Root Calculator</a></li>
+                <li><a href="/tools/truth-table-calculator.html">Truth Table Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Algebra</p>
+              <ul>
+                <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+                <li><a href="/tools/linear-equation-solver.html">Linear Equation Solver</a></li>
+                <li><a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Geometry</p>
+              <ul>
+                <li><a href="/tools/slope-calculator.html">Slope Calculator</a></li>
+                <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+                <li><a href="/tools/midpoint-calculator.html">Midpoint Calculator</a></li>
+                <li><a href="/tools/triangle-calculator.html">Triangle Calculator</a></li>
+                <li><a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a></li>
+                <li><a href="/tools/circle-calculator.html">Circle Calculator</a></li>
+                <li><a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Statistics</p>
+              <ul>
+                <li><a href="/tools/average-calculator.html">Average Calculator</a></li>
+                <li><a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+                <li><a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-science">Science &amp; Grades</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-science">
+            <div>
+              <p class="dropdown-title">Physics</p>
+              <ul>
+                <li><a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a></li>
+                <li><a href="/tools/force-calculator.html">Force Calculator (F = ma)</a></li>
+                <li><a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a></li>
+                <li><a href="/tools/acceleration-calculator.html">Acceleration Calculator</a></li>
+                <li><a href="/tools/density-calculator.html">Density Calculator</a></li>
+                <li><a href="/tools/pressure-calculator.html">Pressure Calculator</a></li>
+                <li><a href="/tools/work-calculator.html">Work Calculator</a></li>
+                <li><a href="/tools/power-calculator.html">Power Calculator</a></li>
+                <li><a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a></li>
+                <li><a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Grades &amp; GPA</p>
+              <ul>
+                <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+                <li><a href="/tools/cgpa-calculator.html">CGPA Calculator</a></li>
+                <li><a href="/tools/final-grade-calculator.html">Final Grade Calculator</a></li>
+                <li><a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a></li>
+                <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+                <li><a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a></li>
+                <li><a href="/tools/grade-point-converter.html">Grade Point Converter</a></li>
+                <li><a href="/tools/study-time-calculator.html">Study Time Calculator</a></li>
+                <li><a href="/tools/attendance-calculator.html">Attendance Calculator</a></li>
+                <li><a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-money">Money</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-money">
+            <div>
+              <p class="dropdown-title">US money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a></li>
+                <li><a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a></li>
+                <li><a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a></li>
+                <li><a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a></li>
+                <li><a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a></li>
+                <li><a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a></li>
+                <li><a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a></li>
+                <li><a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a></li>
+                <li><a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">UK money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a></li>
+                <li><a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a></li>
+                <li><a href="/tools/vat-calculator.html">UK VAT Calculator</a></li>
+                <li><a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a></li>
+                <li><a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a></li>
+                <li><a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a></li>
+                <li><a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a></li>
+                <li><a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Debt &amp; retirement</p>
+              <ul>
+                <li><a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></li>
+                <li><a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a></li>
+                <li><a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a></li>
+                <li><a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Savings &amp; loans</p>
+              <ul>
+                <li><a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                <li><a href="/tools/savings-calculator.html">Savings Calculator</a></li>
+                <li><a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a></li>
+                <li><a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a></li>
+                <li><a href="/tools/roi-calculator.html">ROI Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-business">Business</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-business">
+            <div>
+              <p class="dropdown-title">Business</p>
+              <ul>
+                <li><a href="/tools/invoice-generator.html">Invoice Generator</a></li>
+                <li><a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a></li>
+                <li><a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a></li>
+                <li><a href="/tools/markup-calculator.html">Markup Calculator</a></li>
+                <li><a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a></li>
+                <li><a href="/tools/commission-calculator.html">Sales Commission Calculator</a></li>
+                <li><a href="/tools/business-profit-calculator.html">Business Profit Calculator</a></li>
+                <li><a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Marketing &amp; writing</p>
+              <ul>
+                <li><a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a></li>
+                <li><a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a></li>
+                <li><a href="/tools/qr-code-generator.html">QR Code Generator</a></li>
+                <li><a href="/tools/word-counter.html">Word &amp; Character Counter</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-utils">Utilities</button>
+          <div class="dropdown dropdown-wide dropdown-tools dropdown-right" id="dd-t-utils">
+            <div>
+              <p class="dropdown-title">Unit converters</p>
+              <ul>
+                <li><a href="/tools/unit-converter.html">Unit Converter</a></li>
+                <li><a href="/tools/length-converter.html">Length Converter</a></li>
+                <li><a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a></li>
+                <li><a href="/tools/temperature-converter.html">Temperature Converter</a></li>
+                <li><a href="/tools/area-unit-converter.html">Area Unit Converter</a></li>
+                <li><a href="/tools/volume-converter.html">Volume Converter</a></li>
+                <li><a href="/tools/speed-unit-converter.html">Speed Unit Converter</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Date &amp; time</p>
+              <ul>
+                <li><a href="/tools/age-calculator.html">Age Calculator</a></li>
+                <li><a href="/tools/time-duration-calculator.html">Time Duration Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Other</p>
+              <ul>
+                <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+                <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">PDF tools</p>
+              <ul>
+                <li><a href="/tools/image-to-pdf.html">Image to PDF Converter</a></li>
+                <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+                <li><a href="/tools/pdf-splitter.html">PDF Splitter</a></li>
+                <li><a href="/tools/pdf-merger.html">PDF Merger</a></li>
+                <li><a href="/tools/pdf-watermark.html">PDF Watermark Tool</a></li>
+              </ul>
+              <p class="dropdown-title">Image tools</p>
+              <ul>
+                <li><a href="/tools/image-compressor.html">Image Compressor</a></li>
+                <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-academy">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-academy">
+            <ul>
+              <li><a href="/"><strong>Hira Science Academy home</strong></a></li>
+              <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+              <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+              <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <!-- BREADCRUMB -->
-  <div class="max-w-3xl mx-auto px-4 mt-3 relative z-20">
-    <div class="glass-card rounded-xl px-3 py-2 shadow-sm border border-white/50">
-      <nav aria-label="Breadcrumb" class="text-xs text-slate-600">
-        <ol class="flex items-center gap-1.5 flex-wrap justify-center">
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-slate-900 font-semibold" aria-current="page">Chronological Age Calculator</li>
-        </ol>
-      </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search tools, notes and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/tools/" class="btn btn-accent btn-sm portal-btn">All tools</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open tools menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <!-- MAIN -->
-  <main id="main-content" class="max-w-3xl mx-auto px-4 md:px-6 py-6 md:py-10">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Tools navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/tools/" class="m-link">All tools</a>
+      <details class="m-group">
+        <summary>Math &amp; Statistics</summary>
+        <a href="/tools/#math"><strong>All math &amp; statistics</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/fraction-calculator.html">Fraction Calculator</a>
+        <a href="/tools/decimal-calculator.html">Decimal Calculator</a>
+        <a href="/tools/ratio-calculator.html">Ratio Calculator</a>
+        <a href="/tools/proportion-calculator.html">Proportion Calculator</a>
+        <a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a>
+        <a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a>
+        <a href="/tools/square-root-calculator.html">Square Root Calculator</a>
+        <a href="/tools/truth-table-calculator.html">Truth Table Calculator</a>
+        <a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a>
+        <a href="/tools/linear-equation-solver.html">Linear Equation Solver</a>
+        <a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a>
+        <a href="/tools/slope-calculator.html">Slope Calculator</a>
+        <a href="/tools/distance-calculator.html">Distance Between Two Points</a>
+        <a href="/tools/midpoint-calculator.html">Midpoint Calculator</a>
+        <a href="/tools/triangle-calculator.html">Triangle Calculator</a>
+        <a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a>
+        <a href="/tools/circle-calculator.html">Circle Calculator</a>
+        <a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a>
+        <a href="/tools/average-calculator.html">Average Calculator</a>
+        <a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a>
+        <a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Physics</summary>
+        <a href="/tools/#physics"><strong>All physics</strong></a>
+        <a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a>
+        <a href="/tools/force-calculator.html">Force Calculator (F = ma)</a>
+        <a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a>
+        <a href="/tools/acceleration-calculator.html">Acceleration Calculator</a>
+        <a href="/tools/density-calculator.html">Density Calculator</a>
+        <a href="/tools/pressure-calculator.html">Pressure Calculator</a>
+        <a href="/tools/work-calculator.html">Work Calculator</a>
+        <a href="/tools/power-calculator.html">Power Calculator</a>
+        <a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a>
+        <a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Education &amp; GPA</summary>
+        <a href="/tools/#academic"><strong>All education &amp; gpa</strong></a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/cgpa-calculator.html">CGPA Calculator</a>
+        <a href="/tools/final-grade-calculator.html">Final Grade Calculator</a>
+        <a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a>
+        <a href="/tools/grade-point-converter.html">Grade Point Converter</a>
+        <a href="/tools/study-time-calculator.html">Study Time Calculator</a>
+        <a href="/tools/attendance-calculator.html">Attendance Calculator</a>
+        <a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a>
+      </details>
+      <details class="m-group">
+        <summary>Finance</summary>
+        <a href="/tools/#finance"><strong>All finance</strong></a>
+        <a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a>
+        <a href="/tools/savings-calculator.html">Savings Calculator</a>
+        <a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a>
+        <a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a>
+        <a href="/tools/roi-calculator.html">ROI Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Date &amp; Time</summary>
+        <a href="/tools/#datetime"><strong>All date &amp; time</strong></a>
+        <a href="/tools/age-calculator.html">Age Calculator</a>
+        <a href="/tools/time-duration-calculator.html">Time Duration Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Unit Converters</summary>
+        <a href="/tools/#conversions"><strong>All unit converters</strong></a>
+        <a href="/tools/unit-converter.html">Unit Converter</a>
+        <a href="/tools/length-converter.html">Length Converter</a>
+        <a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a>
+        <a href="/tools/temperature-converter.html">Temperature Converter</a>
+        <a href="/tools/area-unit-converter.html">Area Unit Converter</a>
+        <a href="/tools/volume-converter.html">Volume Converter</a>
+        <a href="/tools/speed-unit-converter.html">Speed Unit Converter</a>
+      </details>
+      <details class="m-group">
+        <summary>PDF Tools</summary>
+        <a href="/tools/#media"><strong>All pdf tools</strong></a>
+        <a href="/tools/image-to-pdf.html">Image to PDF Converter</a>
+        <a href="/tools/pdf-to-image.html">PDF to Image Converter</a>
+        <a href="/tools/pdf-splitter.html">PDF Splitter</a>
+        <a href="/tools/pdf-merger.html">PDF Merger</a>
+        <a href="/tools/pdf-watermark.html">PDF Watermark Tool</a>
+      </details>
+      <details class="m-group">
+        <summary>Image Tools</summary>
+        <a href="/tools/#image"><strong>All image tools</strong></a>
+        <a href="/tools/image-compressor.html">Image Compressor</a>
+        <a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a>
+      </details>
+      <details class="m-group">
+        <summary>Other Utilities</summary>
+        <a href="/tools/#pakistan"><strong>All other utilities</strong></a>
+        <a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <details class="m-group">
+        <summary>US Money &amp; Tax</summary>
+        <a href="/tools/#us-finance"><strong>All us money &amp; tax</strong></a>
+        <a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a>
+        <a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a>
+        <a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a>
+        <a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+        <a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a>
+        <a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a>
+        <a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a>
+        <a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a>
+        <a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a>
+        <a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>UK Money &amp; Tax</summary>
+        <a href="/tools/#uk-finance"><strong>All uk money &amp; tax</strong></a>
+        <a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a>
+        <a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a>
+        <a href="/tools/vat-calculator.html">UK VAT Calculator</a>
+        <a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a>
+        <a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a>
+        <a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a>
+        <a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a>
+        <a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Business</summary>
+        <a href="/tools/#business"><strong>All business</strong></a>
+        <a href="/tools/invoice-generator.html">Invoice Generator</a>
+        <a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a>
+        <a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a>
+        <a href="/tools/markup-calculator.html">Markup Calculator</a>
+        <a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a>
+        <a href="/tools/commission-calculator.html">Sales Commission Calculator</a>
+        <a href="/tools/business-profit-calculator.html">Business Profit Calculator</a>
+        <a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Debt &amp; Retirement</summary>
+        <a href="/tools/#debt"><strong>All debt &amp; retirement</strong></a>
+        <a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+        <a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a>
+        <a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a>
+        <a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Marketing &amp; Writing</summary>
+        <a href="/tools/#marketing"><strong>All marketing &amp; writing</strong></a>
+        <a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a>
+        <a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a>
+        <a href="/tools/qr-code-generator.html">QR Code Generator</a>
+        <a href="/tools/word-counter.html">Word &amp; Character Counter</a>
+      </details>
+      <details class="m-group">
+        <summary>Hira Science Academy</summary>
+        <a href="/"><strong>Academy home</strong></a>
+        <a href="/9th-class-notes.html">Class 9 Notes</a>
+        <a href="/10th-class-notes.html">Class 10 Notes</a>
+        <a href="/blog.html">Study Tips &amp; Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/tools/" class="btn btn-accent">Browse all 100 tools</a>
+    </div>
+  </nav>
+</header>
 
-    <!-- Hidden live region for announcements -->
-    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<!-- role="main" on a div, as on the other redesigned pages -->
+<div id="main" role="main">
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="Chronological age calculator inputs" id="calc-section">
+<section class="hero page-hero tool-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <ol>
+        <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
+        <li aria-current="page">Chronological Age Calculator</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><a href="https://hiraacademy.com.pk/tools/#datetime"><span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>Date &amp; Time</a></p>
+    <h1 id="page-title">Chronological Age Calculator for Testing &amp; Assessments</h1>
+    <p class="hero-tagline">The reliable, free alternative to the discontinued Pearson chronological age calculator. Calculate exact age in <strong>years;months;days (Y;M;D)</strong> for WISC, KTEA, BASC, CELF, and other assessments — running entirely in your browser.</p>
+  </div>
+</section>
+
+<div class="tu-wrap" id="main-content">
+
+    <div class="tu-app">
+      <div class="tu-in">
+      <section class="tu-card" id="calc-section" aria-label="Chronological age calculator inputs">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label for="dob" class="calc-label">Date of Birth</label>
@@ -398,56 +656,55 @@
         <span><strong>100% private.</strong> The calculation runs entirely in your browser. No dates are stored, transmitted, or tracked — safe for sensitive client information.</span>
       </div>
     </section>
+      
+      </div>
 
-    <!-- RESULT (role=region; no aria-live on panel; answer box first) -->
-    <section id="result-panel" class="result-panel mt-6" role="region" aria-label="Chronological age result"></section>
+      <div class="tu-out">
+        <section class="tu-result result-panel" id="result-panel" role="region" aria-label="Chronological age result"
+                 data-empty="Your result appears here. Fill in the fields and press the button."></section>
 
-   <!-- Ad Slot: after result panel -->
-<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="5582325625"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
 
-    <article class="space-y-8 text-gray-700 mt-8">
+        <aside class="tu-ad" aria-label="Advertisement">
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="5582325625" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        </aside>
+
+        
+      </div>
+    </div>
+    <div id="answer-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    
+
+    <article class="tu-article">
 
       <!-- NEW: What is a chronological age calculator -->
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">What is a chronological age calculator?</h2>
-        <p class="leading-relaxed prose-justify text-[#0f172a]">
+        <h2>What is a chronological age calculator?</h2>
+        <p>
           A <strong>chronological age calculator</strong> determines a person's exact age in <strong>years, months, and days</strong> between their date of birth and a testing or assessment date. It is a core tool for psychologists, speech-language pathologists (SLPs), special educators, and researchers who administer <strong>norm-referenced assessments</strong> such as the WISC-V, KTEA-3, BASC-3, CELF-5, and the Woodcock-Johnson.
         </p>
-        <p class="leading-relaxed prose-justify text-[#0f172a] mt-3">
+        <p>
           The result is typically written in <strong>Y;M;D</strong> format (for example, <code>7;10</code> for 7 years and 10 months) and is used to select the correct age-based norm group from the test manual. The calculator also gives total days, weeks, months, and hours lived for record-keeping and milestone tracking.
         </p>
       </section>
 
       <!-- NEW: The Pearson gap -->
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">The Pearson chronological age calculator has been discontinued</h2>
+        <h2>The Pearson chronological age calculator has been discontinued</h2>
         <div class="pearson-callout">
-          <p class="leading-relaxed text-[#0f172a]">
+          <p>
             <strong>Pearson Assessments no longer offers a live chronological age calculator on its website.</strong> The official Pearson page now says, in its own words, that it no longer has a live age calculator and redirects visitors to a generic third-party duration calculator on timeanddate.com — a tool that is not designed for clinical or assessment use.
           </p>
         </div>
-        <p class="leading-relaxed prose-justify text-[#0f172a]">
+        <p>
           Professionals who previously relied on the Pearson tool now need a <strong>free, reliable, and privacy-respecting alternative</strong>. This calculator fills that gap. It uses strict calendar arithmetic on dates only, handles leap years correctly, and runs entirely in your browser — so no client data ever leaves your device.
         </p>
       </section>
 
       <!-- NEW: Who this calculator is for -->
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Who this calculator is for</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed text-[#0f172a]">
+        <h2>Who this calculator is for</h2>
+        <ul>
           <li><strong>School psychologists</strong> calculating chronological age for WISC-V, WPPSI-IV, and other cognitive assessments.</li>
           <li><strong>Speech-language pathologists</strong> scoring the CELF-5, PLS-5, and other language assessments.</li>
           <li><strong>Special educators and diagnosticians</strong> completing initial evaluations and re-evaluations.</li>
@@ -459,27 +716,30 @@
 
       <!-- NEW: Why chronological age matters -->
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Why chronological age matters in testing</h2>
-        <p class="leading-relaxed prose-justify text-[#0f172a]">
+        <h2>Why chronological age matters in testing</h2>
+        <p>
           Standardized assessments are scored against <strong>age-specific norms</strong>. A miscalculated chronological age — even by one month — can place the examinee in the wrong norm band, which can:
         </p>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed text-[#0f172a] mt-3">
+        <ul>
           <li>Produce an invalid or misleading standard score.</li>
           <li>Lead to an under- or over-identification of a disability.</li>
           <li>Compromise the defensibility of the evaluation in an IEP meeting or due-process hearing.</li>
         </ul>
-        <p class="leading-relaxed prose-justify text-[#0f172a] mt-3">
+        <p>
           Because of this, many professionals prefer to calculate age in <strong>Y;M;D format</strong> rather than relying on a rough "years and months" estimate. This calculator follows the strict calendar-arithmetic method used in clinical reports.
         </p>
       </section>
 
       <!-- How to calculate chronological age (manual + worked examples) -->
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="1822958293" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">How to calculate chronological age manually</h2>
-        <p class="leading-relaxed text-[#0f172a] mb-3">Chronological age is counted in calendar units, not by dividing a number of days by 365. Write both dates in <strong>year-month-day</strong> order and subtract:</p>
-        <div class="formula-block">
-          <div class="formula-label">Steps</div>
-          <ol class="list-decimal pl-5 space-y-2 text-[#0f172a]">
+        <h2>How to calculate chronological age manually</h2>
+        <p>Chronological age is counted in calendar units, not by dividing a number of days by 365. Write both dates in <strong>year-month-day</strong> order and subtract:</p>
+        <div class="tu-formula">
+          <div class="tu-formula-label">Steps</div>
+          <ol>
             <li>Subtract the birth <strong>days</strong> from the testing days. If the testing day is smaller, borrow one month (add the number of days in the previous month to the testing day, and subtract 1 from the testing month).</li>
             <li>Subtract the birth <strong>months</strong> from the testing months. If the testing month is smaller, borrow 12 months (add 12 to the testing month, and subtract 1 from the testing year).</li>
             <li>Subtract the birth <strong>years</strong> from the testing years.</li>
@@ -487,31 +747,31 @@
           </ol>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Worked example 1 — testing date later in the month</h3>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Born August 15, 2005 · Tested October 9, 2026</p>
+        <h3>Worked example 1 — testing date later in the month</h3>
+        <div class="tu-example">
+          <p>Born August 15, 2005 · Tested October 9, 2026</p>
           <ol>
             <li>Days: 9 − 15 → borrow one month. 9 + 30 (September has 30 days) = 39. 39 − 15 = <strong>24 days</strong>.</li>
-            <li>Months: 9 (October) became 9 − 1 = 8. 8 − 8 = <strong>0 months</strong>.</li>
-            <li>Years: 2026 − 2005 = <strong>21 years</strong>.</li>
+            <li>Months: 9 (October) became 9 − 1 = 8. \( 8 - 8 = \mathbf{0 \text{months}} \).</li>
+            <li>Years: \( 2026 - 2005 = \mathbf{21 \text{years}} \).</li>
             <li><strong>Result: 21;0;24</strong> (21 years, 0 months, 24 days), which is 7,725 days in total.</li>
           </ol>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Worked example 2 — testing month earlier than birth month</h3>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Born June 15, 2015 · Tested February 5, 2024</p>
+        <h3>Worked example 2 — testing month earlier than birth month</h3>
+        <div class="tu-example">
+          <p>Born June 15, 2015 · Tested February 5, 2024</p>
           <ol>
             <li>Days: 5 − 15 → borrow one month. 5 + 31 (January has 31 days) = 36. 36 − 15 = <strong>21 days</strong>.</li>
-            <li>Months: February (2) became 1. 1 − 6 → borrow 12 months. 1 + 12 = 13. 13 − 6 = <strong>7 months</strong>.</li>
-            <li>Years: 2024 became 2023 (due to borrowing). 2023 − 2015 = <strong>8 years</strong>.</li>
+            <li>Months: February (2) became 1. 1 − 6 → borrow 12 months. \( 1 + 12 = 13 \). \( 13 - 6 = \mathbf{7 \text{months}} \).</li>
+            <li>Years: 2024 became 2023 (due to borrowing). \( 2023 - 2015 = \mathbf{8 \text{years}} \).</li>
             <li><strong>Result: 8;7;21</strong> — written as <code>8;7</code> in a clinical report.</li>
           </ol>
         </div>
 
-        <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-2">Worked example 3 — February 29 birth date</h3>
-        <div class="worked-example">
-          <p class="font-semibold text-gray-900">Born February 29, 2004 · Tested February 28, 2025</p>
+        <h3>Worked example 3 — February 29 birth date</h3>
+        <div class="tu-example">
+          <p>Born February 29, 2004 · Tested February 28, 2025</p>
           <ol>
             <li>February 29, 2004 → January 29, 2025 = 20 years, 11 months.</li>
             <li>January 29 → February 28, 2025 = 30 days.</li>
@@ -521,27 +781,14 @@
       </section>
 
       <!-- Ad Slot 2 -->
-<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="1822958293"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Y;M;D vs. decimal age — which should I use?</h2>
-        <p class="leading-relaxed prose-justify text-[#0f172a]">
+        <h2>Y;M;D vs. decimal age — which should I use?</h2>
+        <p>
           Most assessment manuals express norms in <strong>Y;M;D</strong> (years;months;days) — for example, "7 years, 10 months." Use Y;M;D when you are selecting a norm group or writing a clinical report. Some research protocols and data-management systems instead require a <strong>decimal age</strong> (e.g., 7.83). To convert, divide the months by 12 and add to the years; this calculator also shows the total months so you can convert easily.
         </p>
-        <div style="overflow-x:auto;" class="mt-4">
+        <div style="overflow-x:auto;">
           <table class="grade-table">
             <thead><tr><th>Format</th><th>Example</th><th>Best for</th></tr></thead>
             <tbody>
@@ -556,8 +803,8 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Common uses</h2>
-        <ul class="list-disc pl-6 space-y-2 leading-relaxed text-[#0f172a]">
+        <h2>Common uses</h2>
+        <ul>
           <li>Selecting the correct age-based norm group for standardized assessments.</li>
           <li>Checking whether a child meets an age requirement on a deadline, such as a kindergarten cutoff, early-intervention window, or sports league cutoff.</li>
           <li>Filling out forms that ask for exact age on a specific date — applications, insurance, benefits, and program paperwork.</li>
@@ -568,8 +815,8 @@
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Common age milestones in the United States</h2>
-        <p class="leading-relaxed text-[#0f172a] mb-3">These are typical rules, and many of them vary by state, school district, or organization, so confirm the exact requirement before you rely on it.</p>
+        <h2>Common age milestones in the United States</h2>
+        <p>These are typical rules, and many of them vary by state, school district, or organization, so confirm the exact requirement before you rely on it.</p>
         <div style="overflow-x:auto;">
           <table class="grade-table">
             <thead><tr><th>Age</th><th>What it usually means</th></tr></thead>
@@ -587,383 +834,165 @@
         </div>
       </section>
 
+      <aside class="tu-ad tu-ad--inline" aria-label="Advertisement">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4029002473204443" data-ad-slot="4429026058" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      </aside>
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Frequently Asked Questions</h2>
-        <div class="space-y-3">
-          <details class="faq-item">
-            <summary>What is a chronological age calculator?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">A chronological age calculator determines a person's exact age in years, months, and days between their date of birth and a testing or assessment date. It is used by psychologists, speech-language pathologists, and special educators to identify the correct norm group for standardized assessments such as the WISC-V, KTEA-3, BASC-3, and CELF-5.</p>
+        <h2>Frequently Asked Questions</h2>
+        <div>
+          <details class="tu-faq">
+            <summary>What is a chronological age calculator?</summary>
+            <p>A chronological age calculator determines a person's exact age in years, months, and days between their date of birth and a testing or assessment date. It is used by psychologists, speech-language pathologists, and special educators to identify the correct norm group for standardized assessments such as the WISC-V, KTEA-3, BASC-3, and CELF-5.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why did Pearson discontinue its chronological age calculator?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Pearson Assessments no longer offers a live chronological age calculator on its website. The official Pearson page now redirects users to a generic third-party duration calculator on timeanddate.com. Professionals who relied on the Pearson tool now need a reliable, free, and privacy-respecting alternative — which is exactly what this calculator provides.</p>
+          <details class="tu-faq">
+            <summary>Why did Pearson discontinue its chronological age calculator?</summary>
+            <p>Pearson Assessments no longer offers a live chronological age calculator on its website. The official Pearson page now redirects users to a generic third-party duration calculator on timeanddate.com. Professionals who relied on the Pearson tool now need a reliable, free, and privacy-respecting alternative — which is exactly what this calculator provides.</p>
           </details>
-          <details class="faq-item">
-            <summary>How is chronological age used in psychological and educational testing?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Chronological age determines which age-based norm group is used to score a standardized test. For example, the WISC-V, KTEA-3, BASC-3, and CELF-5 all use age-specific norms. A miscalculated chronological age — even by one month — can place the examinee in the wrong norm band and lead to a misdiagnosis or an invalid score.</p>
+          <details class="tu-faq">
+            <summary>How is chronological age used in psychological and educational testing?</summary>
+            <p>Chronological age determines which age-based norm group is used to score a standardized test. For example, the WISC-V, KTEA-3, BASC-3, and CELF-5 all use age-specific norms. A miscalculated chronological age — even by one month — can place the examinee in the wrong norm band and lead to a misdiagnosis or an invalid score.</p>
           </details>
-          <details class="faq-item">
-            <summary>How do I calculate chronological age manually?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Write the testing date and date of birth in year-month-day format, then subtract the days, months, and years separately. When the testing day is earlier than the birth day, borrow one month (add 30 to the testing day and subtract 1 from the testing month). When the testing month is earlier than the birth month, borrow 12 months (add 12 to the testing month and subtract 1 from the testing year). Write the final result as years;months (for example, 7;10).</p>
+          <details class="tu-faq">
+            <summary>How do I calculate chronological age manually?</summary>
+            <p>Write the testing date and date of birth in year-month-day format, then subtract the days, months, and years separately. When the testing day is earlier than the birth day, borrow one month (add 30 to the testing day and subtract 1 from the testing month). When the testing month is earlier than the birth month, borrow 12 months (add 12 to the testing month and subtract 1 from the testing year). Write the final result as years;months (for example, 7;10).</p>
           </details>
-          <details class="faq-item">
-            <summary>What is the Y;M;D format and why is it used?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Y;M;D (or Y:M:D) is the standard notation used in psychoeducational reports to express chronological age as years, months, and days, separated by semicolons or colons. For example, 7;10 means 7 years and 10 months. This format allows a clinician to compare the examinee's age directly to the norm tables in the test manual.</p>
+          <details class="tu-faq">
+            <summary>What is the Y;M;D format and why is it used?</summary>
+            <p>Y;M;D (or Y:M:D) is the standard notation used in psychoeducational reports to express chronological age as years, months, and days, separated by semicolons or colons. For example, 7;10 means 7 years and 10 months. This format allows a clinician to compare the examinee's age directly to the norm tables in the test manual.</p>
           </details>
-          <details class="faq-item">
-            <summary>How does the calculator handle February 29 birthdays?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">The calculator counts exact calendar days using UTC dates, so leap years are handled correctly. For people born on February 29, this calculator follows strict calendar arithmetic. Which day counts as the birthday in non-leap years can vary by state, school district, or organization, so check the rule that applies to your setting for official purposes.</p>
+          <details class="tu-faq">
+            <summary>How does the calculator handle February 29 birthdays?</summary>
+            <p>The calculator counts exact calendar days using UTC dates, so leap years are handled correctly. For people born on February 29, this calculator follows strict calendar arithmetic. Which day counts as the birthday in non-leap years can vary by state, school district, or organization, so check the rule that applies to your setting for official purposes.</p>
           </details>
-          <details class="faq-item">
-            <summary>Is my date of birth or client data saved or sent anywhere?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">No. The calculation runs entirely in your web browser. The dates you enter are not stored, transmitted, or tracked on any server. This makes the tool safe for use with sensitive client information.</p>
+          <details class="tu-faq">
+            <summary>Is my date of birth or client data saved or sent anywhere?</summary>
+            <p>No. The calculation runs entirely in your web browser. The dates you enter are not stored, transmitted, or tracked on any server. This makes the tool safe for use with sensitive client information.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why might another age calculator show a different result?<span aria-hidden="true">▾</span></summary>
-            <p class="faq-answer">Some calculators count the day of birth as day one, use the local time zone, or treat month lengths differently. This tool uses strict calendar arithmetic on dates only, with no time zone, which matches how age is normally counted on clinical forms and assessment protocols.</p>
+          <details class="tu-faq">
+            <summary>Why might another age calculator show a different result?</summary>
+            <p>Some calculators count the day of birth as day one, use the local time zone, or treat month lengths differently. This tool uses strict calendar arithmetic on dates only, with no time zone, which matches how age is normally counted on clinical forms and assessment protocols.</p>
           </details>
         </div>
       </section>
 
       <!-- Ad Slot: near the end -->
-<div class="ad-slot my-6 text-center no-print" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4029002473204443"
-       crossorigin="anonymous"></script>
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4029002473204443"
-       data-ad-slot="4429026058"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+
 
       <section>
-        <h2 class="text-2xl font-bold text-gray-900 mb-3">Related tools</h2>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <li><a href="time-duration-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Time Duration Calculator</a></li>
-          <li><a href="gpa-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">GPA Calculator</a></li>
-          <li><a href="percentage-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Percentage Calculator</a></li>
-          <li><a href="unit-converter.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Unit Converter</a></li>
+        <h2>Related tools</h2>
+        <nav aria-label="Related tools">
+        <ul class="tu-related">
+          <li><a href="time-duration-calculator.html"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span><span>Time Duration Calculator<small>Elapsed time and date/time differences.</small></span></a></li>
+          <li><a href="gpa-calculator.html"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>GPA Calculator<small>Grading scales, grades and credit hours.</small></span></a></li>
+          <li><a href="percentage-calculator.html"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg></span><span>Percentage Calculator<small>Percentage of a number, increase, decrease and difference.</small></span></a></li>
+          <li><a href="unit-converter.html"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span><span>Unit Converter<small>Length, mass, temperature, area, volume, speed, time.</small></span></a></li>
         </ul>
+        </nav>
       </section>
 
     </article>
-  </main>
+  </div>
 
-<!-- FOOTER -->
-<footer class="bg-blue-900 text-gray-100 shadow-xl relative z-10 mt-12">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-      
-      <div class="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <a class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-          <img alt="Hira Science Academy logo" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" src="https://hiraacademy.com.pk/images/logo.webp"/>
-          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent text-center lg:text-left">
-            Hira Science Academy
-          </span>
+</div>
+
+<!-- TOOLS FOOTER: footer of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<footer class="site-footer tools-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/tools/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Tools</span>
         </a>
-
-        <p class="mt-4 text-sm text-gray-200 leading-relaxed max-w-xs mx-auto lg:mx-0 text-center lg:text-left">
-          Subject specialist education by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry).
-        </p>
+        <p>100 free calculators and tools for maths, physics, grades, US and UK money and tax, business, units, PDFs and images. No signup: everything runs in your browser and your files never leave your device. Made by the teachers of <a href="/">Hira Science Academy</a>.</p>
       </div>
 
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Programs</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class9">9th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class10">10th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">F.Sc Pre-Medical</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">Entry Test Prep</a></li>
+      <div class="footer-links">
+        <div>
+          <h2>Tool categories</h2>
+          <ul>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/tools/#math">Math &amp; Statistics</a></li>
+            <li><a href="/tools/#physics">Physics</a></li>
+            <li><a href="/tools/#academic">Education &amp; GPA</a></li>
+            <li><a href="/tools/#finance">Finance</a></li>
+            <li><a href="/tools/#datetime">Date &amp; Time</a></li>
+            <li><a href="/tools/#conversions">Unit Converters</a></li>
+            <li><a href="/tools/#media">PDF Tools</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#pakistan">Other Utilities</a></li>
+            <li><a href="/tools/#us-finance">US Money &amp; Tax</a></li>
+            <li><a href="/tools/#uk-finance">UK Money &amp; Tax</a></li>
+            <li><a href="/tools/#business">Business</a></li>
+            <li><a href="/tools/#debt">Debt &amp; Retirement</a></li>
+            <li><a href="/tools/#marketing">Marketing &amp; Writing</a></li>
           </ul>
         </div>
-
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Resources</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/blog.html">Study Tips &amp; Blog</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/pairing-scheme.html">Pairing Scheme</a></li>
+        <div>
+          <h2>Popular tools</h2>
+          <ul>
+            <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+            <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+            <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+            <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+            <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+            <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+            <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
           </ul>
         </div>
-
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Legal</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li>
+        <div>
+          <h2>Hira Science Academy</h2>
+          <ul>
+            <li><a href="/">Academy home</a></li>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
           </ul>
         </div>
-
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <h2 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">About</h2>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/about.html">About Hira Academy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
           </ul>
         </div>
-
       </div>
-
     </div>
 
-    <div class="mt-12 border-t border-blue-700/60 pt-6 space-y-2 text-center">
-      <p class="text-base text-gray-200">© 2026 Hira Science Academy. All rights reserved. | Free Online Calculators</p>
-      <p class="text-sm text-gray-300">Tools &amp; Calculators by <a class="text-cyan-400 hover:text-cyan-300 underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab">Muhammad Tayyab</a> (MSc Mathematics, Subject Specialist) · Hira Science Academy, Daska</p>
-    </div>
-
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Results are for learning and planning: check important figures with your school, bank or board.</p>
   </div>
 </footer>
 
-  <a aria-label="Chat with Hira Science Academy on WhatsApp" class="fixed bottom-6 left-6 z-50 group" href="https://wa.me/923007242631" rel="noopener noreferrer" target="_blank">
-    <div class="flex items-center gap-3">
-      <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-all duration-300 group-hover:scale-110">
-        <span class="absolute inset-0 rounded-full border-2 border-green-300/60 animate-ping opacity-30"></span>
-        <svg class="relative w-8 h-8 sm:w-9 sm:h-9" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
-          <path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"></path>
-        </svg>
-      </div>
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/923007242631"
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+</a>
+
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- 🔍 Pagefind site search dialog (files in /pagefind/ are created by the GitHub build step) -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
     </div>
-  </a>
+    <div id="pf-search"></div>
+  </div>
+</div>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-
-  <script src="assets/tools-common.js"></script>
-  <script>
-  (function () {
-    'use strict';
-    const { trackEvent, parseNum, showError, clearAllErrors, showResult, hideResult } = ToolsCommon;
-    const CALC_NAME = 'chronological-age-calculator';
-    const dobEl = document.getElementById('dob');
-    const asofEl = document.getElementById('asof');
-    const calcBtn = document.getElementById('calc-btn');
-    const resetBtn = document.getElementById('reset-btn');
-    const resultPanel = document.getElementById('result-panel');
-    const section = document.getElementById('calc-section');
-    const siteNav = document.getElementById('site-nav');
-    const answerLive = document.getElementById('answer-live');
-
-    const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function revealResult() {
-      const box = resultPanel.querySelector('.answer-box');
-      if (!box) return;
-      const ae = document.activeElement;
-      if (coarsePointer && ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur();
-      const run = (behavior) => {
-        const vv = window.visualViewport;
-        const vh = vv ? vv.height : window.innerHeight;
-        const stickyH = (siteNav && getComputedStyle(siteNav).position === 'sticky') ? siteNav.offsetHeight : 0;
-        const topLimit = stickyH + 8;
-        const bottomLimit = vh - 80;
-        const r = box.getBoundingClientRect();
-        if (r.top >= topLimit && r.bottom <= bottomLimit) return;
-        window.scrollBy({ top: r.top - (stickyH + 12), left: 0, behavior: reduceMotion ? 'auto' : behavior });
-      };
-      requestAnimationFrame(() => {
-        run('smooth');
-        if (coarsePointer) setTimeout(() => run('auto'), 350);
-      });
-    }
-
-    function announce(text) {
-      if (!answerLive) return;
-      answerLive.textContent = '';
-      setTimeout(() => { answerLive.textContent = text; }, 60);
-    }
-
-    function copyText(text, btn) {
-      const done = () => {
-        const old = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.disabled = true;
-        setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1400);
-      };
-      const fail = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.top = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(fail);
-      } else { fail(); }
-    }
-
-    resultPanel.addEventListener('click', (e) => {
-      const btn = e.target.closest('.copy-btn');
-      if (!btn) return;
-      copyText(btn.getAttribute('data-copy') || '', btn);
-    });
-
-    function todayStr() {
-      const t = new Date();
-      return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
-    }
-    asofEl.value = todayStr();
-
-    function parseDate(str) {
-      const [y, m, d] = str.split('-').map(Number);
-      return new Date(Date.UTC(y, m - 1, d));
-    }
-    function daysInMonth(year, month) {
-      return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-    }
-    function fmtDate(d, withWeekday) {
-      const opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
-      if (withWeekday) opts.weekday = 'long';
-      return d.toLocaleDateString('en-US', opts);
-    }
-    function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
-
-    function diffYMD(from, to) {
-      const y1 = from.getUTCFullYear(), m1 = from.getUTCMonth(), d1 = from.getUTCDate();
-      const y2 = to.getUTCFullYear(), m2 = to.getUTCMonth(), d2 = to.getUTCDate();
-      let years = y2 - y1, months = m2 - m1, days = d2 - d1;
-      if (days < 0) {
-        months--;
-        const prevMonth = m2 === 0 ? 11 : m2 - 1;
-        const prevYear = m2 === 0 ? y2 - 1 : y2;
-        days += daysInMonth(prevYear, prevMonth);
-      }
-      if (months < 0) { years--; months += 12; }
-      return { years, months, days };
-    }
-
-    function calculate() {
-      clearAllErrors(section);
-      const dobStr = dobEl.value;
-      const asofStr = asofEl.value;
-
-      if (!dobStr) { showError(dobEl, 'Please enter the date of birth.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
-      if (!asofStr) { showError(asofEl, 'Please enter the testing date.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
-
-      const dob = parseDate(dobStr);
-      const asof = parseDate(asofStr);
-
-      if (dob > asof) {
-        showError(dobEl, 'Date of birth must be on or before the testing date.');
-        trackEvent(CALC_NAME, 'invalid_input');
-        return;
-      }
-
-      const ymd = diffYMD(dob, asof);
-      const msPerDay = 86400000;
-      const totalDays = Math.round((asof - dob) / msPerDay);
-      const totalWeeks = Math.floor(totalDays / 7);
-      const totalMonths = ymd.years * 12 + ymd.months;
-      const totalHours = totalDays * 24;
-
-      const nextBday = new Date(Date.UTC(asof.getUTCFullYear(), dob.getUTCMonth(), dob.getUTCDate()));
-      if (nextBday < asof) nextBday.setUTCFullYear(asof.getUTCFullYear() + 1);
-      const daysToNext = Math.round((nextBday - asof) / msPerDay);
-      const nextLine = daysToNext === 0
-        ? `<strong>Next birthday:</strong> today. Happy birthday!`
-        : `<strong>Next birthday:</strong> ${fmtDate(nextBday, true)} <strong>(${plural(daysToNext, 'day')} from the testing date)</strong>`;
-
-      const answerPlain = `${ymd.years};${ymd.months};${ymd.days}`;
-      const answerLong = `${ymd.years} years, ${ymd.months} months, ${ymd.days} days`;
-
-      resultPanel.innerHTML = `
-        <div class="answer-box">
-          <div class="answer-head">
-            <span class="answer-heading">Chronological Age (Y;M;D)</span>
-            <button type="button" class="copy-btn" data-copy="${answerPlain}" aria-label="Copy age in Y;M;D format">Copy Y;M;D</button>
-          </div>
-          <div class="answer-value">
-            <span style="font-family:'Montserrat',sans-serif;letter-spacing:-0.02em;">
-              ${ymd.years}<span style="color:#0284c7;">;</span>${String(ymd.months).padStart(2,'0')}<span style="color:#0284c7;">;</span>${String(ymd.days).padStart(2,'0')}
-            </span>
-          </div>
-          <p class="text-center text-sm text-slate-600 mt-2" style="margin-top:.5rem;">
-            ${answerLong}
-          </p>
-        </div>
-
-        <div class="age-display">
-          <div class="age-unit"><div class="age-unit-value">${totalMonths.toLocaleString('en-US')}</div><div class="age-unit-label">Total months</div></div>
-          <div class="age-unit"><div class="age-unit-value">${totalWeeks.toLocaleString('en-US')}</div><div class="age-unit-label">Total weeks</div></div>
-          <div class="age-unit"><div class="age-unit-value">${totalDays.toLocaleString('en-US')}</div><div class="age-unit-label">Total days</div></div>
-          <div class="age-unit"><div class="age-unit-value">${totalHours.toLocaleString('en-US')}</div><div class="age-unit-label">Total hours</div></div>
-        </div>
-
-        <div class="steps-block mt-6">
-          <details open>
-            <summary>Show / Hide step-by-step working</summary>
-            <div class="formula-label" style="margin:0.5rem 0;">Calculation Breakdown</div>
-            <ol class="mt-2 space-y-2 text-[0.95rem]">
-              <li>Date of birth: <strong>${fmtDate(dob, true)}</strong>.</li>
-              <li>Testing / assessment date: <strong>${fmtDate(asof, true)}</strong>.</li>
-              <li>Years: from ${dob.getUTCFullYear()} to ${asof.getUTCFullYear()} gives ${ymd.years} full years.</li>
-              <li>Months: ${ymd.months} month(s) after the last full year.</li>
-              <li>Days: ${ymd.days} day(s) after the last full month.</li>
-              <li>Total days: ${totalDays.toLocaleString('en-US')} days.</li>
-            </ol>
-          </details>
-        </div>
-
-        <div class="age-summary">
-          <p>📅 ${nextLine}</p>
-          <p>🎂 <strong>Date of birth:</strong> ${fmtDate(dob, true)}</p>
-          <p>📆 <strong>Testing date:</strong> ${fmtDate(asof, true)}</p>
-        </div>
-      `;
-      showResult(resultPanel, resultPanel.innerHTML);
-      trackEvent(CALC_NAME, 'calculate');
-      announce(`Chronological age: ${answerLong}`);
-      revealResult();
-    }
-
-    calcBtn.addEventListener('click', calculate);
-
-    section.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' || e.isComposing || e.shiftKey) return;
-      const t = e.target;
-      if (t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.tagName === 'A' || t.tagName === 'SUMMARY') return;
-      e.preventDefault();
-      calcBtn.click();
-    });
-
-    resetBtn.addEventListener('click', () => {
-      dobEl.value = '';
-      asofEl.value = todayStr();
-      clearAllErrors(section);
-      hideResult(resultPanel);
-      if (answerLive) answerLive.textContent = '';
-      trackEvent(CALC_NAME, 'reset');
-    });
-
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-    const io = document.getElementById('menu-icon-open');
-    const ic = document.getElementById('menu-icon-close');
-    if (btn) btn.addEventListener('click', () => {
-      const open = menu.classList.toggle('hidden') === false;
-      btn.setAttribute('aria-expanded', String(open));
-      io.classList.toggle('hidden');
-      ic.classList.toggle('hidden');
-    });
-    const btt = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => btt.classList.toggle('show', window.pageYOffset > 400), { passive: true });
-    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  })();
-  </script>
+<script src="assets/tools-registry.js"></script>
+<script src="assets/calculator-ui.js"></script>
+<script src="assets/calc/age-calculator.js"></script>
+<script src="../js/hira.js" defer></script>
 </body>
 </html>

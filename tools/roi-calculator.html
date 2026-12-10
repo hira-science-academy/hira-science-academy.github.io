@@ -281,197 +281,456 @@
 }
   </script>
 
-  <script src="https://cdn.tailwindcss.com/"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Montserrat','sans-serif'] },
-        colors: {
-          primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-          secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-        }
-      }}
-    };
-  </script>
-  <link rel="stylesheet" href="assets/tools.css" />
+  <!-- Site design (tools redesign, Dec 2026) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/hira.css">
+  <link rel="stylesheet" href="../css/article.css">
+  <link rel="stylesheet" href="assets/tools-global.css">
+  <link rel="stylesheet" href="assets/tools-legacy.css">
+  <link rel="stylesheet" href="assets/calc/roi-calculator.css">
+  <link rel="stylesheet" href="assets/tools-utilities.css">
 
-  <style>
-    body { background:#f9fafb; color:#0f172a; }
-    .skip-link { position:absolute; left:-999px; top:0; background:#0369a1; color:#fff; padding:.75rem 1rem; z-index:100; border-radius:0 0 .5rem 0; }
-    .skip-link:focus { left:0; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:3px solid #0ea5e9; outline-offset:2px; }
-    .header-gradient { background:linear-gradient(135deg,#020617 0%,#0f172a 40%,#1e1b4b 100%) !important; position:relative; overflow:hidden; }
-    .header-gradient::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 30%,rgba(37,99,235,.15),transparent 60%),radial-gradient(circle at 80% 70%,rgba(99,102,241,.08),transparent 50%); pointer-events:none; }
-    .glass-card { background:rgba(255,255,255,.7); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.4); box-shadow:0 8px 32px rgba(0,0,0,.05); }
-    nav.bg-white\/80 { background:rgba(255,255,255,.85) !important; backdrop-filter:blur(12px); border-bottom:1px solid #e2e8f0; }
-    .bg-blue-900 { background:linear-gradient(135deg,#020617 0%,#0f172a 40%,#1e1b4b 100%) !important; border-top:1px solid rgba(37,99,235,.15); }
-    .student-portal-blink { animation:portalPulse 1.8s infinite ease-in-out; }
-    @keyframes portalPulse { 0% { box-shadow:0 0 0 rgba(250,204,21,.6); } 50% { box-shadow:0 0 18px rgba(250,204,21,.9); } 100% { box-shadow:0 0 0 rgba(250,204,21,.6); } }
-    @media (prefers-reduced-motion: reduce) { .student-portal-blink { animation:none; } }
-    .back-to-top { position:fixed; bottom:6rem; right:1.5rem; background:#0284c7; color:#fff; width:3.5rem; height:3.5rem; border-radius:9999px; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px -5px rgba(2,132,199,.5); opacity:0; visibility:hidden; transition:all .3s; cursor:pointer; z-index:40; font-size:1.25rem; font-weight:700; border:0; }
-    .back-to-top.show { opacity:1; visibility:visible; }
-    .back-to-top:hover { background:#0369a1; }
-    .hero-centered, .hero-centered .hero-inner { text-align:center !important; }
-    .hero-centered .hero-inner { display:flex; flex-direction:column; align-items:center; }
-    .hero-centered h1, .hero-centered p { text-align:center !important; margin-left:auto; margin-right:auto; }
-    .hero-title { text-wrap:balance; line-height:1.15; }
-    .hero-sub { text-wrap:balance; }
-    .ad-slot { min-height:100px; }
-    .ad-inline { text-align:center; clear:both; }
-    .ad-label { font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:#475569; margin:0 0 .25rem; text-align:center; }
-    nav[aria-label="Breadcrumb"], nav[aria-label="Breadcrumb"] a { color:#1e293b; }
-    nav[aria-label="Breadcrumb"] li[aria-current="page"] { color:#020617; }
-    article, article p, article li, article dd, article dt { color:#0f172a; }
-    article h2, article h3 { color:#020617; }
-    .worked-example, .worked-example li, .faq-answer, .formula-label { color:#0f172a; }
-    article section > p, article ul:not(.grid) li, article ol li, article dd, .faq-answer, .worked-example li {
-      text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word;
-    }
-    .worked-example > p.font-semibold, .math-block, .formula-label { text-align:left; hyphens:manual; }
-    .plain-lead { background:#f0f9ff; border-left:4px solid #0ea5e9; padding:.875rem 1rem; border-radius:.5rem; color:#0c4a6e; font-size:.9375rem; line-height:1.6; }
-    .cluster-link { color:#0369a1; font-weight:600; text-decoration:underline; text-decoration-color:#7dd3fc; }
-    .cluster-link:hover { color:#0284c7; }
-    .hint-line { font-size:.8125rem; color:#1e293b; margin-top:.25rem; }
-    .katex { font-size:1.08em; }
-    .math-block { display:block; font-family:'JetBrains Mono',monospace; font-size:1.05rem; color:#0b1220; background:#f8fafc; padding:1rem; border-radius:.5rem; border-left:4px solid #0ea5e9; margin:.35rem 0 0; text-align:center; overflow-x:auto; max-width:100%; }
-
-    /* ---- finance calculator UI ---- */
-    .tools-page .fin-ui p, .tools-page .fin-ui dd, .tools-page .fin-ui dt, .tools-page .fin-ui li { text-align:left; hyphens:none; }
-    .fin-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
-    @media (min-width:640px) { .fin-grid { grid-template-columns:1fr 1fr; } }
-    .fin-grid .full { grid-column:1 / -1; }
-    .opt-tag { font-weight:500; color:#475569; font-size:.8125rem; }
-    .fin-ui [hidden] { display:none !important; }
-    .mode-toggle { display:inline-flex; background:#fff; border:1.5px solid #e2e8f0; border-radius:.75rem; padding:.25rem; gap:.25rem; flex-wrap:wrap; }
-    .mode-toggle button { min-height:44px; padding:.5rem 1.1rem; border-radius:.5rem; font-weight:600; font-size:.875rem; cursor:pointer; border:none; background:transparent; color:#475569; transition:all .15s; }
-    .mode-toggle button.is-active { background:linear-gradient(135deg,#0ea5e9,#0284c7); color:#fff; box-shadow:0 2px 6px -1px rgba(14,165,233,.5); }
-    .quick-row { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.25rem 0 .75rem; }
-    .quick-label { font-size:.8125rem; font-weight:600; color:#1e293b; }
-    .quick-chip { padding:.45rem .85rem; min-height:44px; border-radius:999px; border:1.5px solid #e2e8f0; background:#fff; color:#0369a1; font-weight:700; font-size:.8125rem; cursor:pointer; transition:all .15s; }
-    .quick-chip:hover { background:#f0f9ff; border-color:#7dd3fc; }
-
-    .answer-box { background:#fff; border:2px solid #0284c7; border-radius:1rem; padding:1.1rem; scroll-margin-top:12px; box-shadow:0 6px 20px -8px rgba(2,132,199,.35); }
-    .answer-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
-    .answer-title { font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#0c4a6e; margin:0; }
-    .answer-value { font-family:'Montserrat',sans-serif; font-size:2.25rem; font-weight:800; color:#0b1220; line-height:1.15; word-break:break-word; text-align:center; margin:.5rem 0 .1rem; }
-    .answer-value.is-negative { color:#b91c1c; }
-    .answer-value.is-positive { color:#047857; }
-    .answer-sub { text-align:center; font-size:.9rem; color:#1e293b; margin:0; }
-    .copy-answer-btn { min-height:44px; padding:.5rem 1rem; border-radius:.625rem; border:1.5px solid #0284c7; background:#fff; color:#0369a1; font-weight:700; font-size:.9rem; cursor:pointer; transition:background .15s; }
-    .copy-answer-btn:hover { background:#f0f9ff; }
-    .copy-answer-btn.copied { background:#ecfdf5; border-color:#047857; color:#047857; }
-    .fin-summary { display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin:1rem 0 0; }
-    @media (min-width:640px) { .fin-summary { grid-template-columns:repeat(3,1fr); } }
-    .fin-unit { background:#fff; border:1px solid #e2e8f0; border-radius:.75rem; padding:.75rem .5rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.25rem; }
-    .fin-unit-value { font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:700; color:#0b1220; line-height:1.25; word-break:break-word; }
-    .fin-unit-label { font-size:.78rem; color:#334155; font-weight:600; }
-    .split-bar { display:flex; height:.9rem; border-radius:999px; overflow:hidden; background:#e2e8f0; margin-top:1rem; }
-    .split-bar i { display:block; height:100%; }
-    .split-legend { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-top:.5rem; font-size:.8rem; color:#1e293b; }
-    .split-legend span { display:inline-flex; align-items:center; gap:.35rem; }
-    .split-legend b { display:inline-block; width:.75rem; height:.75rem; border-radius:999px; }
-    .fin-context { background:linear-gradient(135deg,#f0f9ff 0%,#ede9fe 100%); border:1px solid #bae6fd; border-radius:.75rem; padding:1rem 1.25rem; margin-top:1rem; }
-    .fin-context p { margin:.25rem 0; color:#0f172a; line-height:1.6; font-size:.9375rem; }
-    .fin-context-title { font-weight:700; color:#0b1220; margin-bottom:.25rem; }
-    .steps-details { margin-top:1rem; background:#fff; border:1px solid #e2e8f0; border-radius:.875rem; padding:0 1rem; }
-    .steps-details > summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.75rem; min-height:48px; font-weight:700; color:#0b1220; }
-    .steps-details > summary::-webkit-details-marker { display:none; }
-    .steps-details > summary .toggle-hint { font-size:.8125rem; font-weight:600; color:#0369a1; }
-    .steps-details > summary .toggle-hint::after { content:'Hide ▴'; }
-    .steps-details:not([open]) > summary .toggle-hint::after { content:'Show ▾'; }
-    .steps-details[open] > summary { border-bottom:1px solid #e2e8f0; margin-bottom:1rem; }
-    .steps-details .inner { padding-bottom:1rem; }
-    .fin-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:.5rem; }
-    .fin-table { width:100%; min-width:26rem; border-collapse:collapse; font-size:.9rem; }
-    .fin-table caption { text-align:left; font-weight:700; color:#0c4a6e; padding:.25rem 0 .5rem; font-size:.9rem; }
-    .fin-table th, .fin-table td { border:1px solid #e2e8f0; padding:.5rem .75rem; vertical-align:top; color:#0f172a; }
-    .fin-table td { text-align:right; font-variant-numeric:tabular-nums; }
-    .fin-table tbody th { text-align:left; font-weight:600; background:#f8fafc; }
-    .fin-table thead th { background:#f0f9ff; color:#0c4a6e; text-align:right; }
-    .fin-table thead th:first-child { text-align:left; }
-    article .fin-table-wrap { margin:.75rem 0 1rem; }
-    .notice { font-size:.88rem; color:#475569; background:#fffbeb; border:1px solid #fde68a; padding:.8rem 1rem; border-radius:.625rem; margin-top:1rem; }
-    .fin-def dt { font-weight:700; color:#020617; margin-top:.5rem; }
-    .fin-def dd { margin:0 0 .25rem; }
-    @media (max-width:540px) {
-      .calc-input, .calc-select { font-size:16px; min-height:48px; }
-      .btn-calc { min-height:48px; flex:1 1 auto; }
-      .answer-value { font-size:1.9rem; }
-    }
-  </style>
 </head>
 
-<body class="tools-page bg-slate-50 text-slate-800 font-sans antialiased">
-  <a class="skip-link" href="#main-content">Skip to the calculator</a>
+<body class="tu-page tu-page--legacy">
+<a class="skip-link" href="#main-content">Skip to the calculator</a>
 
-  <nav id="site-nav" class="bg-white/80 backdrop-blur-md border-b border-slate-200 md:sticky md:top-0 z-50 shadow-sm" aria-label="Main navigation">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between h-20 items-center">
-        <div class="flex-shrink-0 flex items-center">
-          <a class="flex items-center gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-            <img alt="Hira Science Academy logo" width="40" height="40" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" src="https://hiraacademy.com.pk/images/logo.webp"/>
-            <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-          </a>
-        </div>
-        <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-          <a class="text-blue-600 px-2 py-2 text-sm font-medium whitespace-nowrap" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-          <a class="text-gray-900 hover:text-blue-600 px-2 py-2 text-sm font-medium" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-          <a class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform hover:scale-105" href="https://hiraacademy.com.pk/student-portal.html"><span aria-hidden="true">🎓</span> Student Portal</a>
-        </div>
-        <div class="flex items-center md:hidden">
-          <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100" id="mobile-menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false">
-            <span class="sr-only">Open main menu</span>
-            <svg class="block h-6 w-6" fill="none" id="menu-icon-open" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            <svg class="hidden h-6 w-6" fill="none" id="menu-icon-close" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl" id="mobile-menu">
-      <div class="px-4 pt-2 pb-6 space-y-1">
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#home">Home</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#notes">Notes</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#courses">Courses</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#features">Features</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-blue-600 bg-blue-50" aria-current="page" href="https://hiraacademy.com.pk/tools/">Tools and Calculators</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#blog-preview">Blog</a>
-        <a class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50" href="https://hiraacademy.com.pk/index.html#contact">Contact</a>
-        <div class="pt-4"><a class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400" href="https://hiraacademy.com.pk/student-portal.html">🎓 Student Portal</a></div>
-      </div>
-    </div>
-  </nav>
+<!-- TOOLS HEADER: navigation of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<header class="site-header tools-header">
+  <div class="container header-inner">
+    <a href="/tools/" class="brand tools-brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span class="tools-brand-text">Hira Tools<small>by Hira Science Academy</small></span>
+    </a>
 
-  <header class="header-gradient hero-centered text-white relative py-6 md:py-16 overflow-hidden shadow-lg">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 40px 40px;"></div>
-    <div class="hero-inner max-w-4xl mx-auto px-4 relative z-10">
-      <p class="hero-badge hidden sm:inline-block bg-yellow-400/20 text-yellow-100 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-yellow-300/30">Free finance calculator · No signup · Runs in your browser</p>
-      <h1 class="hero-title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-2 md:mb-4 tracking-tight drop-shadow-lg">Return on Investment (ROI) Calculator</h1>
-      <p class="hero-sub text-base md:text-xl text-blue-100 max-w-2xl leading-relaxed">Enter what an investment cost and what it is worth now to get the ROI percentage and net gain or loss. Add income and the holding period for the annualized ROI.</p>
-    </div>
-  </header>
+    <nav class="nav" aria-label="Tools navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-math">Math</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-math">
+            <div>
+              <p class="dropdown-title">Numbers</p>
+              <ul>
+                <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+                <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+                <li><a href="/tools/fraction-calculator.html">Fraction Calculator</a></li>
+                <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
+                <li><a href="/tools/ratio-calculator.html">Ratio Calculator</a></li>
+                <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+                <li><a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a></li>
+                <li><a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a></li>
+                <li><a href="/tools/square-root-calculator.html">Square Root Calculator</a></li>
+                <li><a href="/tools/truth-table-calculator.html">Truth Table Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Algebra</p>
+              <ul>
+                <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+                <li><a href="/tools/linear-equation-solver.html">Linear Equation Solver</a></li>
+                <li><a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Geometry</p>
+              <ul>
+                <li><a href="/tools/slope-calculator.html">Slope Calculator</a></li>
+                <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+                <li><a href="/tools/midpoint-calculator.html">Midpoint Calculator</a></li>
+                <li><a href="/tools/triangle-calculator.html">Triangle Calculator</a></li>
+                <li><a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a></li>
+                <li><a href="/tools/circle-calculator.html">Circle Calculator</a></li>
+                <li><a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Statistics</p>
+              <ul>
+                <li><a href="/tools/average-calculator.html">Average Calculator</a></li>
+                <li><a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a></li>
+                <li><a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-science">Science &amp; Grades</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-science">
+            <div>
+              <p class="dropdown-title">Physics</p>
+              <ul>
+                <li><a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a></li>
+                <li><a href="/tools/force-calculator.html">Force Calculator (F = ma)</a></li>
+                <li><a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a></li>
+                <li><a href="/tools/acceleration-calculator.html">Acceleration Calculator</a></li>
+                <li><a href="/tools/density-calculator.html">Density Calculator</a></li>
+                <li><a href="/tools/pressure-calculator.html">Pressure Calculator</a></li>
+                <li><a href="/tools/work-calculator.html">Work Calculator</a></li>
+                <li><a href="/tools/power-calculator.html">Power Calculator</a></li>
+                <li><a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a></li>
+                <li><a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Grades &amp; GPA</p>
+              <ul>
+                <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+                <li><a href="/tools/cgpa-calculator.html">CGPA Calculator</a></li>
+                <li><a href="/tools/final-grade-calculator.html">Final Grade Calculator</a></li>
+                <li><a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a></li>
+                <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+                <li><a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a></li>
+                <li><a href="/tools/grade-point-converter.html">Grade Point Converter</a></li>
+                <li><a href="/tools/study-time-calculator.html">Study Time Calculator</a></li>
+                <li><a href="/tools/attendance-calculator.html">Attendance Calculator</a></li>
+                <li><a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-money">Money</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-money">
+            <div>
+              <p class="dropdown-title">US money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a></li>
+                <li><a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a></li>
+                <li><a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a></li>
+                <li><a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a></li>
+                <li><a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a></li>
+                <li><a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a></li>
+                <li><a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a></li>
+                <li><a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a></li>
+                <li><a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a></li>
+                <li><a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">UK money &amp; tax</p>
+              <ul>
+                <li><a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a></li>
+                <li><a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a></li>
+                <li><a href="/tools/vat-calculator.html">UK VAT Calculator</a></li>
+                <li><a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a></li>
+                <li><a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a></li>
+                <li><a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a></li>
+                <li><a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a></li>
+                <li><a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Debt &amp; retirement</p>
+              <ul>
+                <li><a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a></li>
+                <li><a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a></li>
+                <li><a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a></li>
+                <li><a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Savings &amp; loans</p>
+              <ul>
+                <li><a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+                <li><a href="/tools/savings-calculator.html">Savings Calculator</a></li>
+                <li><a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a></li>
+                <li><a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a></li>
+                <li><a href="/tools/roi-calculator.html">ROI Calculator</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-business">Business</button>
+          <div class="dropdown dropdown-wide dropdown-tools" id="dd-t-business">
+            <div>
+              <p class="dropdown-title">Business</p>
+              <ul>
+                <li><a href="/tools/invoice-generator.html">Invoice Generator</a></li>
+                <li><a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a></li>
+                <li><a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a></li>
+                <li><a href="/tools/markup-calculator.html">Markup Calculator</a></li>
+                <li><a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a></li>
+                <li><a href="/tools/commission-calculator.html">Sales Commission Calculator</a></li>
+                <li><a href="/tools/business-profit-calculator.html">Business Profit Calculator</a></li>
+                <li><a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Marketing &amp; writing</p>
+              <ul>
+                <li><a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a></li>
+                <li><a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a></li>
+                <li><a href="/tools/qr-code-generator.html">QR Code Generator</a></li>
+                <li><a href="/tools/word-counter.html">Word &amp; Character Counter</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-t-utils">Utilities</button>
+          <div class="dropdown dropdown-wide dropdown-tools dropdown-right" id="dd-t-utils">
+            <div>
+              <p class="dropdown-title">Unit converters</p>
+              <ul>
+                <li><a href="/tools/unit-converter.html">Unit Converter</a></li>
+                <li><a href="/tools/length-converter.html">Length Converter</a></li>
+                <li><a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a></li>
+                <li><a href="/tools/temperature-converter.html">Temperature Converter</a></li>
+                <li><a href="/tools/area-unit-converter.html">Area Unit Converter</a></li>
+                <li><a href="/tools/volume-converter.html">Volume Converter</a></li>
+                <li><a href="/tools/speed-unit-converter.html">Speed Unit Converter</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Date &amp; time</p>
+              <ul>
+                <li><a href="/tools/age-calculator.html">Age Calculator</a></li>
+                <li><a href="/tools/time-duration-calculator.html">Time Duration Calculator</a></li>
+              </ul>
+              <p class="dropdown-title">Other</p>
+              <ul>
+                <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+                <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">PDF tools</p>
+              <ul>
+                <li><a href="/tools/image-to-pdf.html">Image to PDF Converter</a></li>
+                <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+                <li><a href="/tools/pdf-splitter.html">PDF Splitter</a></li>
+                <li><a href="/tools/pdf-merger.html">PDF Merger</a></li>
+                <li><a href="/tools/pdf-watermark.html">PDF Watermark Tool</a></li>
+              </ul>
+              <p class="dropdown-title">Image tools</p>
+              <ul>
+                <li><a href="/tools/image-compressor.html">Image Compressor</a></li>
+                <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-academy">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-academy">
+            <ul>
+              <li><a href="/"><strong>Hira Science Academy home</strong></a></li>
+              <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+              <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+              <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <div class="max-w-3xl mx-auto px-3 sm:px-6 -mt-4 relative z-20">
-    <div class="glass-card rounded-2xl px-3 py-2 md:p-5 shadow-md border border-white/50">
-      <nav aria-label="Breadcrumb" class="text-xs md:text-sm text-slate-600">
-        <ol class="flex items-center gap-2 flex-wrap justify-center">
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/index.html">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-          <li aria-hidden="true">/</li>
-          <li><a class="hover:text-primary-600 font-medium" href="https://hiraacademy.com.pk/tools/#finance">Finance &amp; Money</a></li>
-          <li aria-hidden="true">/</li>
-          <li class="text-slate-900 font-semibold" aria-current="page">ROI Calculator</li>
-        </ol>
-      </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search tools, notes and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/tools/" class="btn btn-accent btn-sm portal-btn">All tools</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open tools menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <main id="main-content" class="max-w-3xl mx-auto px-3 sm:px-6 py-5 md:py-10">
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Tools navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/tools/" class="m-link">All tools</a>
+      <details class="m-group">
+        <summary>Math &amp; Statistics</summary>
+        <a href="/tools/#math"><strong>All math &amp; statistics</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/fraction-calculator.html">Fraction Calculator</a>
+        <a href="/tools/decimal-calculator.html">Decimal Calculator</a>
+        <a href="/tools/ratio-calculator.html">Ratio Calculator</a>
+        <a href="/tools/proportion-calculator.html">Proportion Calculator</a>
+        <a href="/tools/lcm-gcf-calculator.html">LCM &amp; GCF Calculator</a>
+        <a href="/tools/exponent-calculator.html">Exponent &amp; Power Calculator</a>
+        <a href="/tools/square-root-calculator.html">Square Root Calculator</a>
+        <a href="/tools/truth-table-calculator.html">Truth Table Calculator</a>
+        <a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a>
+        <a href="/tools/linear-equation-solver.html">Linear Equation Solver</a>
+        <a href="/tools/simultaneous-equations-solver.html">Simultaneous Equations Solver</a>
+        <a href="/tools/slope-calculator.html">Slope Calculator</a>
+        <a href="/tools/distance-calculator.html">Distance Between Two Points</a>
+        <a href="/tools/midpoint-calculator.html">Midpoint Calculator</a>
+        <a href="/tools/triangle-calculator.html">Triangle Calculator</a>
+        <a href="/tools/area-perimeter-calculator.html">Area &amp; Perimeter Calculator</a>
+        <a href="/tools/circle-calculator.html">Circle Calculator</a>
+        <a href="/tools/pythagorean-calculator.html">Pythagorean Theorem Calculator</a>
+        <a href="/tools/average-calculator.html">Average Calculator</a>
+        <a href="/tools/mean-median-mode-calculator.html">Mean, Median &amp; Mode Calculator</a>
+        <a href="/tools/standard-deviation-calculator.html">Standard Deviation Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Physics</summary>
+        <a href="/tools/#physics"><strong>All physics</strong></a>
+        <a href="/tools/physics-formula-calculator.html">Physics Formula Calculator</a>
+        <a href="/tools/force-calculator.html">Force Calculator (F = ma)</a>
+        <a href="/tools/speed-distance-time-calculator.html">Speed, Distance &amp; Time Calculator</a>
+        <a href="/tools/acceleration-calculator.html">Acceleration Calculator</a>
+        <a href="/tools/density-calculator.html">Density Calculator</a>
+        <a href="/tools/pressure-calculator.html">Pressure Calculator</a>
+        <a href="/tools/work-calculator.html">Work Calculator</a>
+        <a href="/tools/power-calculator.html">Power Calculator</a>
+        <a href="/tools/kinetic-energy-calculator.html">Kinetic Energy Calculator</a>
+        <a href="/tools/ohms-law-calculator.html">Ohm’s Law Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Education &amp; GPA</summary>
+        <a href="/tools/#academic"><strong>All education &amp; gpa</strong></a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/cgpa-calculator.html">CGPA Calculator</a>
+        <a href="/tools/final-grade-calculator.html">Final Grade Calculator</a>
+        <a href="/tools/weighted-grade-calculator.html">Weighted Grade Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/required-exam-score-calculator.html">Required Exam Score Calculator</a>
+        <a href="/tools/grade-point-converter.html">Grade Point Converter</a>
+        <a href="/tools/study-time-calculator.html">Study Time Calculator</a>
+        <a href="/tools/attendance-calculator.html">Attendance Calculator</a>
+        <a href="/tools/semester-gpa-planner.html">Semester GPA Planner</a>
+      </details>
+      <details class="m-group">
+        <summary>Finance</summary>
+        <a href="/tools/#finance"><strong>All finance</strong></a>
+        <a href="/tools/compound-interest-calculator.html">Compound Interest Calculator</a>
+        <a href="/tools/savings-calculator.html">Savings Calculator</a>
+        <a href="/tools/loan-repayment-calculator.html">Loan Repayment Calculator</a>
+        <a href="/tools/monthly-budget-calculator.html">Monthly Budget Calculator</a>
+        <a href="/tools/roi-calculator.html">ROI Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Date &amp; Time</summary>
+        <a href="/tools/#datetime"><strong>All date &amp; time</strong></a>
+        <a href="/tools/age-calculator.html">Age Calculator</a>
+        <a href="/tools/time-duration-calculator.html">Time Duration Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Unit Converters</summary>
+        <a href="/tools/#conversions"><strong>All unit converters</strong></a>
+        <a href="/tools/unit-converter.html">Unit Converter</a>
+        <a href="/tools/length-converter.html">Length Converter</a>
+        <a href="/tools/weight-mass-converter.html">Weight &amp; Mass Converter</a>
+        <a href="/tools/temperature-converter.html">Temperature Converter</a>
+        <a href="/tools/area-unit-converter.html">Area Unit Converter</a>
+        <a href="/tools/volume-converter.html">Volume Converter</a>
+        <a href="/tools/speed-unit-converter.html">Speed Unit Converter</a>
+      </details>
+      <details class="m-group">
+        <summary>PDF Tools</summary>
+        <a href="/tools/#media"><strong>All pdf tools</strong></a>
+        <a href="/tools/image-to-pdf.html">Image to PDF Converter</a>
+        <a href="/tools/pdf-to-image.html">PDF to Image Converter</a>
+        <a href="/tools/pdf-splitter.html">PDF Splitter</a>
+        <a href="/tools/pdf-merger.html">PDF Merger</a>
+        <a href="/tools/pdf-watermark.html">PDF Watermark Tool</a>
+      </details>
+      <details class="m-group">
+        <summary>Image Tools</summary>
+        <a href="/tools/#image"><strong>All image tools</strong></a>
+        <a href="/tools/image-compressor.html">Image Compressor</a>
+        <a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a>
+      </details>
+      <details class="m-group">
+        <summary>Other Utilities</summary>
+        <a href="/tools/#pakistan"><strong>All other utilities</strong></a>
+        <a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <details class="m-group">
+        <summary>US Money &amp; Tax</summary>
+        <a href="/tools/#us-finance"><strong>All us money &amp; tax</strong></a>
+        <a href="/tools/us-paycheck-calculator.html">US Paycheck Calculator</a>
+        <a href="/tools/hourly-wage-calculator.html">US Hourly Wage Calculator</a>
+        <a href="/tools/overtime-pay-calculator.html">US Overtime Pay Calculator</a>
+        <a href="/tools/federal-income-tax-calculator.html">US Federal Income Tax Calculator</a>
+        <a href="/tools/sales-tax-calculator.html">US Sales Tax Calculator</a>
+        <a href="/tools/mortgage-calculator.html">Mortgage Payment Calculator</a>
+        <a href="/tools/home-affordability-calculator.html">Home Affordability Calculator</a>
+        <a href="/tools/mortgage-refinance-calculator.html">Mortgage Refinance Calculator</a>
+        <a href="/tools/auto-loan-calculator.html">Auto Loan Calculator</a>
+        <a href="/tools/rent-vs-buy-calculator.html">Rent vs Buy Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>UK Money &amp; Tax</summary>
+        <a href="/tools/#uk-finance"><strong>All uk money &amp; tax</strong></a>
+        <a href="/tools/uk-salary-calculator.html">UK Salary Take-Home Calculator</a>
+        <a href="/tools/uk-hourly-wage-calculator.html">UK Hourly Wage Calculator</a>
+        <a href="/tools/vat-calculator.html">UK VAT Calculator</a>
+        <a href="/tools/stamp-duty-calculator.html">UK Stamp Duty Calculator</a>
+        <a href="/tools/national-insurance-calculator.html">UK National Insurance Calculator</a>
+        <a href="/tools/uk-student-loan-calculator.html">UK Student Loan Repayment Calculator</a>
+        <a href="/tools/uk-pension-calculator.html">UK Pension Calculator</a>
+        <a href="/tools/holiday-entitlement-calculator.html">UK Holiday Entitlement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Business</summary>
+        <a href="/tools/#business"><strong>All business</strong></a>
+        <a href="/tools/invoice-generator.html">Invoice Generator</a>
+        <a href="/tools/quote-generator.html">Quote &amp; Estimate Generator</a>
+        <a href="/tools/profit-margin-calculator.html">Profit Margin Calculator</a>
+        <a href="/tools/markup-calculator.html">Markup Calculator</a>
+        <a href="/tools/break-even-calculator.html">Business Break-Even Calculator</a>
+        <a href="/tools/commission-calculator.html">Sales Commission Calculator</a>
+        <a href="/tools/business-profit-calculator.html">Business Profit Calculator</a>
+        <a href="/tools/freelance-rate-calculator.html">Freelance Hourly Rate Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Debt &amp; Retirement</summary>
+        <a href="/tools/#debt"><strong>All debt &amp; retirement</strong></a>
+        <a href="/tools/credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a>
+        <a href="/tools/debt-snowball-calculator.html">Debt Snowball Calculator</a>
+        <a href="/tools/student-loan-calculator.html">US Student Loan Calculator</a>
+        <a href="/tools/401k-calculator.html">401(k) Retirement Calculator</a>
+      </details>
+      <details class="m-group">
+        <summary>Marketing &amp; Writing</summary>
+        <a href="/tools/#marketing"><strong>All marketing &amp; writing</strong></a>
+        <a href="/tools/cpc-cpm-ctr-calculator.html">CPC, CPM &amp; CTR Calculator</a>
+        <a href="/tools/roas-calculator.html">ROAS &amp; Ad Profit Calculator</a>
+        <a href="/tools/qr-code-generator.html">QR Code Generator</a>
+        <a href="/tools/word-counter.html">Word &amp; Character Counter</a>
+      </details>
+      <details class="m-group">
+        <summary>Hira Science Academy</summary>
+        <a href="/"><strong>Academy home</strong></a>
+        <a href="/9th-class-notes.html">Class 9 Notes</a>
+        <a href="/10th-class-notes.html">Class 10 Notes</a>
+        <a href="/blog.html">Study Tips &amp; Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/tools/" class="btn btn-accent">Browse all 100 tools</a>
+    </div>
+  </nav>
+</header>
+
+<!-- role="main" on a div, as on the other redesigned pages -->
+<div id="main" role="main">
+
+<section class="hero page-hero tool-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <ol>
+        <li><a href="https://hiraacademy.com.pk/index.html">Home</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
+        <li><a href="https://hiraacademy.com.pk/tools/#finance">Finance &amp; Money</a></li>
+        <li aria-current="page">ROI Calculator</li>
+      </ol>
+    </nav>
+    <p class="eyebrow"><a href="https://hiraacademy.com.pk/tools/#finance"><span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Finance</a></p>
+    <h1 id="page-title">Return on Investment (ROI) Calculator</h1>
+    <p class="hero-tagline">Enter what an investment cost and what it is worth now to get the ROI percentage and net gain or loss. Add income and the holding period for the annualized ROI.</p>
+  </div>
+</section>
+
+<div class="tu-wrap tu-legacy" id="main-content">
 
     <section id="tool-card" class="fin-ui bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-8" aria-label="ROI Calculator inputs">
       <div class="fin-grid">
@@ -532,292 +791,107 @@
 
 <section aria-labelledby="related-h"><h2 id="related-h" class="text-2xl font-bold text-gray-900 mb-3">Related finance calculators and maths tools</h2><h3 class="text-lg font-bold text-gray-900 mb-2">More free finance calculators</h3><ul class="grid grid-cols-1 sm:grid-cols-2 gap-3"><li><a href="compound-interest-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Compound Interest Calculator</a> <span class="text-sm text-slate-600">Grow a lump sum with compounding, APY and a year-by-year table.</span></li><li><a href="savings-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Savings Calculator</a> <span class="text-sm text-slate-600">Project a balance from monthly deposits and find the deposit your goal needs.</span></li><li><a href="loan-repayment-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Loan Repayment Calculator</a> <span class="text-sm text-slate-600">Monthly payment, total interest, extra-payment savings and a yearly schedule.</span></li><li><a href="monthly-budget-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Monthly Budget Calculator</a> <span class="text-sm text-slate-600">Income against spending, with a 50/30/20 comparison.</span></li></ul><h3 class="text-lg font-bold text-gray-900 mt-5 mb-2">The maths behind them</h3><ul class="grid grid-cols-1 sm:grid-cols-2 gap-3"><li><a href="percentage-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Percentage Calculator</a> <span class="text-sm text-slate-600">for percentage change and difference</span></li><li><a href="exponent-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Exponent & Power Calculator</a> <span class="text-sm text-slate-600">for roots used in annualizing</span></li><li><a href="scientific-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Scientific Calculator</a> <span class="text-sm text-slate-600">for step-by-step checking</span></li><li><a href="ratio-calculator.html" class="text-blue-600 underline hover:text-blue-800 font-medium">Ratio Calculator</a> <span class="text-sm text-slate-600">for comparing costs and returns</span></li></ul><p class="mt-4"><a href="https://hiraacademy.com.pk/tools/" class="text-blue-600 underline hover:text-blue-800 font-medium">Browse all 60 Tools &amp; Calculators</a> or jump straight to the <a href="https://hiraacademy.com.pk/tools/#finance" class="text-blue-600 underline hover:text-blue-800 font-medium">finance &amp; money calculators</a>.</p></section>
     </article>
-  </main>
+  </div>
 
-  <footer class="bg-blue-900 text-gray-100 shadow-xl relative z-10 mt-12">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-3 flex flex-col items-center lg:items-start text-center lg:text-left">
-        <a class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 group transition duration-300" href="https://hiraacademy.com.pk/index.html">
-          <img alt="Hira Science Academy logo" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" src="https://hiraacademy.com.pk/images/logo.webp"/>
-          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent text-center lg:text-left">Hira Science Academy</span>
+</div>
+
+<!-- TOOLS FOOTER: footer of the tools section only (generated by make_tools_chrome.py; edit there). -->
+<footer class="site-footer tools-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/tools/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Tools</span>
         </a>
-        <p class="mt-4 text-sm text-gray-200 leading-relaxed max-w-xs mx-auto lg:mx-0 text-center lg:text-left">Subject specialist education by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry).</p>
+        <p>100 free calculators and tools for maths, physics, grades, US and UK money and tax, business, units, PDFs and images. No signup: everything runs in your browser and your files never leave your device. Made by the teachers of <a href="/">Hira Science Academy</a>.</p>
       </div>
-      <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <p class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Programs</p>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class9">9th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/courses-details.html#class10">10th Class</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">F.Sc Pre-Medical</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/fsc-entry-test.html">Entry Test Prep</a></li>
+
+      <div class="footer-links">
+        <div>
+          <h2>Tool categories</h2>
+          <ul>
+            <li><a href="/tools/">All tools</a></li>
+            <li><a href="/tools/#math">Math &amp; Statistics</a></li>
+            <li><a href="/tools/#physics">Physics</a></li>
+            <li><a href="/tools/#academic">Education &amp; GPA</a></li>
+            <li><a href="/tools/#finance">Finance</a></li>
+            <li><a href="/tools/#datetime">Date &amp; Time</a></li>
+            <li><a href="/tools/#conversions">Unit Converters</a></li>
+            <li><a href="/tools/#media">PDF Tools</a></li>
+            <li><a href="/tools/#image">Image Tools</a></li>
+            <li><a href="/tools/#pakistan">Other Utilities</a></li>
+            <li><a href="/tools/#us-finance">US Money &amp; Tax</a></li>
+            <li><a href="/tools/#uk-finance">UK Money &amp; Tax</a></li>
+            <li><a href="/tools/#business">Business</a></li>
+            <li><a href="/tools/#debt">Debt &amp; Retirement</a></li>
+            <li><a href="/tools/#marketing">Marketing &amp; Writing</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <p class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Resources</p>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/blog.html">Study Tips &amp; Blog</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/tools/">Tools &amp; Calculators</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/pairing-scheme.html">Pairing Scheme</a></li>
+        <div>
+          <h2>Popular tools</h2>
+          <ul>
+            <li><a href="/tools/load-tax-calculator.html">Load Tax &amp; Package Calculator</a></li>
+            <li><a href="/tools/picture-resizer-bise.html">Picture Resizer for BISE Forms</a></li>
+            <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="/tools/distance-calculator.html">Distance Between Two Points</a></li>
+            <li><a href="/tools/quadratic-solver.html">Quadratic Equation Solver</a></li>
+            <li><a href="/tools/proportion-calculator.html">Proportion Calculator</a></li>
+            <li><a href="/tools/pdf-to-image.html">PDF to Image Converter</a></li>
+            <li><a href="/tools/decimal-calculator.html">Decimal Calculator</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <p class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">Legal</p>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li>
+        <div>
+          <h2>Hira Science Academy</h2>
+          <ul>
+            <li><a href="/">Academy home</a></li>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
           </ul>
         </div>
-        <div class="flex flex-col items-center lg:items-start text-center lg:text-left">
-          <p class="text-sm font-semibold tracking-wider uppercase mb-4 text-white text-center lg:text-left">About</p>
-          <ul class="space-y-2.5 text-sm text-gray-200 flex flex-col items-center lg:items-start w-full">
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/about.html">About Hira Academy</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li>
-            <li><a class="hover:text-cyan-400 transition-colors" href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-blue-700/60 pt-6 space-y-2 text-center">
-      <p class="text-base text-gray-200">© 2026 Hira Science Academy. All rights reserved. | Free Online Calculators</p>
-      <p class="text-sm text-gray-300">Tools &amp; Calculators by <a class="text-cyan-400 hover:text-cyan-300 underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab">Muhammad Tayyab</a> (MSc Mathematics, Subject Specialist) · Hira Science Academy, Daska</p>
-    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Results are for learning and planning: check important figures with your school, bank or board.</p>
   </div>
 </footer>
 
-  <a aria-label="Chat with Hira Science Academy on WhatsApp" class="fixed bottom-6 left-6 z-50 group" href="https://wa.me/923007242631" rel="noopener noreferrer" target="_blank">
-    <div class="flex items-center gap-3">
-      <div class="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-900/25 transition-all duration-300 group-hover:scale-110">
-        <span class="absolute inset-0 rounded-full border-2 border-green-300/60 animate-ping opacity-30"></span>
-        <svg class="relative w-8 h-8 sm:w-9 sm:h-9" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path>
-          <path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"></path>
-        </svg>
-      </div>
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/923007242631"
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+</a>
+
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- 🔍 Pagefind site search dialog (files in /pagefind/ are created by the GitHub build step) -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
     </div>
-  </a>
+    <div id="pf-search"></div>
+  </div>
+</div>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-
-  <script src="assets/tools-common.js"></script>
-  <script>
-  (function () {
-    'use strict';
-    if (typeof ToolsCommon === 'undefined') { return; }
-    const CALC_NAME = 'roi-calculator';
-
-  const { trackEvent, parseNum, showError, clearAllErrors, showResult, hideResult, bindEnterKey } = ToolsCommon;
-  const $ = (id) => document.getElementById(id);
-  const section = $('tool-card'), resultPanel = $('result-panel'), answerLive = $('answer-live'),
-        siteNav = $('site-nav'), calcBtn = $('calc-btn'), resetBtn = $('reset-btn'), currencyEl = $('currency');
-  let ok = true;
-
-  function round2(n) { return Math.round(n * 100) / 100; }
-  function fmt(n, d) { d = d === undefined ? 2 : d; return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function money(n) { let r = round2(n); if (r === 0) r = 0; return (r < 0 ? '\u2212' : '') + currencyEl.value + fmt(Math.abs(r)); }
-  function pct(n, d) { d = d === undefined ? 2 : d; const f = Math.pow(10, d); let r = Math.round(n * f) / f; if (r === 0) r = 0; return (r < 0 ? '\u2212' : '') + Math.abs(r).toFixed(d) + '%'; }
-  function yearsMonths(m) { const y = Math.floor(m / 12), r = m % 12; const a = []; if (y) a.push(y + (y === 1 ? ' year' : ' years')); if (r || !y) a.push(r + (r === 1 ? ' month' : ' months')); return a.join(' '); }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-
-  /* Reads one numeric field; shows an error under the field and flags the whole form as not ok. */
-  function num(id, label, o) {
-    o = o || {};
-    const el = $(id), raw = el.value.trim();
-    if (raw === '') {
-      if (o.optional) return o.def === undefined ? 0 : o.def;
-      showError(el, 'Enter ' + label + '.'); ok = false; return null;
-    }
-    if (/^\d+,\d{1,2}$/.test(raw)) { showError(el, 'Use a full stop as the decimal separator, for example 1.5.'); ok = false; return null; }
-    const v = parseNum(raw);
-    if (!Number.isFinite(v)) { showError(el, 'Enter a valid number, for example 1500 or 2.5.'); ok = false; return null; }
-    const min = o.min === undefined ? 0 : o.min, max = o.max === undefined ? 1e12 : o.max;
-    if (o.gt ? v <= min : v < min) { showError(el, cap(label) + ' must be ' + (o.gt ? 'greater than ' : 'zero or more') + (o.gt ? fmt(min, 0) : '') + '.'); ok = false; return null; }
-    if (v > max) { showError(el, cap(label) + ' must not be more than ' + fmt(max, 0) + '.'); ok = false; return null; }
-    return v;
-  }
-
-  function answerBox(title, valueText, copyText, sub, tone) {
-    return '<div class="answer-box"><div class="answer-head"><p class="answer-title">' + title + '</p>' +
-      '<button type="button" class="copy-answer-btn" data-copy="' + copyText + '" title="Copy only the final answer">Copy answer</button></div>' +
-      '<p class="answer-value' + (tone ? ' is-' + tone : '') + '">' + valueText + '</p>' + (sub ? '<p class="answer-sub">' + sub + '</p>' : '') + '</div>';
-  }
-  function summary(items) {
-    return '<div class="fin-summary">' + items.map(function (it) {
-      return '<div class="fin-unit"><div class="fin-unit-value">' + it[1] + '</div><div class="fin-unit-label">' + it[0] + '</div></div>';
-    }).join('') + '</div>';
-  }
-  function splitBar(aLabel, a, bLabel, b) {
-    const t = a + b; if (!(t > 0)) return '';
-    const pa = Math.max(0, Math.min(100, a / t * 100));
-    return '<div class="split-bar" role="img" aria-label="' + aLabel + ' ' + pa.toFixed(1) + ' percent, ' + bLabel + ' ' + (100 - pa).toFixed(1) + ' percent">' +
-      '<i style="width:' + pa.toFixed(2) + '%;background:#0284c7"></i><i style="width:' + (100 - pa).toFixed(2) + '%;background:#10b981"></i></div>' +
-      '<div class="split-legend"><span><b style="background:#0284c7"></b>' + aLabel + ' ' + pa.toFixed(1) + '%</span><span><b style="background:#10b981"></b>' + bLabel + ' ' + (100 - pa).toFixed(1) + '%</span></div>';
-  }
-  function table(caption, heads, rows) {
-    return '<div class="fin-table-wrap"><table class="fin-table"><caption>' + caption + '</caption><thead><tr>' +
-      heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') +
-      '</tbody></table></div>';
-  }
-  function details(title, inner, open) {
-    return '<details class="steps-details"' + (open ? ' open' : '') + '><summary><span>' + title + '</span><span class="toggle-hint"></span></summary><div class="inner">' + inner + '</div></details>';
-  }
-  function context(lines) {
-    return '<div class="fin-context"><p class="fin-context-title">What this result means</p>' + lines.map(function (l) { return '<p>\uD83D\uDD39 ' + l + '</p>'; }).join('') + '</div>';
-  }
-
-  const coarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function revealResult() {
-    const box = resultPanel.querySelector('.answer-box');
-    if (!box) return;
-    const ae = document.activeElement;
-    if (coarsePointer && ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur();
-    const run = function (behavior) {
-      const vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
-      const stickyH = (siteNav && getComputedStyle(siteNav).position === 'sticky') ? siteNav.offsetHeight : 0;
-      const r = box.getBoundingClientRect();
-      if (r.top >= stickyH + 8 && r.bottom <= vh - 80) return;
-      window.scrollBy({ top: r.top - (stickyH + 12), left: 0, behavior: reduceMotion ? 'auto' : behavior });
-    };
-    requestAnimationFrame(function () { run('smooth'); if (coarsePointer) setTimeout(function () { run('auto'); }, 350); });
-  }
-  function announce(text) { answerLive.textContent = ''; setTimeout(function () { answerLive.textContent = text; }, 60); }
-  function publish(html, spoken) {
-    showResult(resultPanel, html);
-    trackEvent(CALC_NAME, 'calculate');
-    announce(spoken);
-    revealResult();
-  }
-  function fail(id, msg) { showError($(id), msg); ok = false; }
-
-  resultPanel.addEventListener('click', function (e) {
-    const btn = e.target.closest ? e.target.closest('.copy-answer-btn') : null;
-    if (!btn) return;
-    const text = btn.dataset.copy || '';
-    const done = function () {
-      btn.textContent = 'Copied \u2713'; btn.classList.add('copied'); announce('Answer copied'); trackEvent(CALC_NAME, 'copy_answer');
-      setTimeout(function () { btn.textContent = 'Copy answer'; btn.classList.remove('copied'); }, 1800);
-    };
-    const fallback = function () {
-      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (err) {}
-      document.body.removeChild(ta);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-  });
-
-  calcBtn.addEventListener('click', function () { clearAllErrors(section); ok = true; calculate(); if (!ok) { trackEvent(CALC_NAME, 'invalid_input'); } });
-  bindEnterKey(section, calcBtn);
-
-  resetBtn.addEventListener('click', function () {
-    section.querySelectorAll('input[type="text"]').forEach(function (el) { el.value = el.defaultValue; });
-    section.querySelectorAll('select').forEach(function (el) { el.selectedIndex = Math.max(0, Array.prototype.findIndex.call(el.options, function (o) { return o.defaultSelected; })); });
-    clearAllErrors(section); hideResult(resultPanel); answerLive.textContent = '';
-    trackEvent(CALC_NAME, 'reset');
-  });
-
-  document.querySelectorAll('.quick-chip[data-fill]').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      const data = JSON.parse(chip.getAttribute('data-fill'));
-      if (typeof onChipFill === 'function') onChipFill(data);
-      Object.keys(data).forEach(function (k) { const el = $(k); if (el) el.value = data[k]; });
-      clearAllErrors(section); ok = true; calculate();
-      trackEvent(CALC_NAME, 'example_' + (chip.getAttribute('data-name') || 'chip'));
-    });
-  });
-
-  const mbtn = $('mobile-menu-button'), menu = $('mobile-menu'), io = $('menu-icon-open'), ic = $('menu-icon-close');
-  if (mbtn && menu) mbtn.addEventListener('click', function () {
-    const open = menu.classList.toggle('hidden') === false;
-    mbtn.setAttribute('aria-expanded', String(open)); io.classList.toggle('hidden'); ic.classList.toggle('hidden');
-  });
-  const btt = $('backToTop');
-  window.addEventListener('scroll', function () { btt.classList.toggle('show', window.pageYOffset > 400); }, { passive: true });
-  btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-
-  let mode = 'length';
-  function setMode(m) {
-    mode = m;
-    $('mode-length').classList.toggle('is-active', m === 'length'); $('mode-length').setAttribute('aria-pressed', String(m === 'length'));
-    $('mode-dates').classList.toggle('is-active', m === 'dates'); $('mode-dates').setAttribute('aria-pressed', String(m === 'dates'));
-    $('panel-length').hidden = m !== 'length'; $('panel-dates').hidden = m !== 'dates';
-    clearAllErrors(section);
-  }
-  function parseDate(v) {
-    const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!p) return null;
-    const t = Date.UTC(+p[1], +p[2] - 1, +p[3]), d = new Date(t);
-    return (d.getUTCFullYear() === +p[1] && d.getUTCMonth() === +p[2] - 1 && d.getUTCDate() === +p[3]) ? t : null;
-  }
-  function fmtDate(t) { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
-  function onChipFill(d) { setMode(d.mode === 'dates' ? 'dates' : 'length'); if (d.mode === 'dates') { $('years').value = ''; } else { $('startdate').value = ''; $('enddate').value = ''; } }
-  $('mode-length').addEventListener('click', function () { setMode('length'); });
-  $('mode-dates').addEventListener('click', function () { setMode('dates'); });
-  resetBtn.addEventListener('click', function () { $('startdate').value = ''; $('enddate').value = ''; setMode('length'); });
-
-  function calculate() {
-    const C = num('cost', 'the initial investment cost', { gt: true });
-    const F = num('final', 'the final value or proceeds');
-    const I = num('income', 'the additional income', { optional: true, def: 0 });
-    let Y = 0, periodText = '';
-    if (mode === 'length') {
-      Y = num('years', 'the holding period', { optional: true, def: 0, max: 100 });
-      if (Y > 0) periodText = Y + (Y === 1 ? ' year' : ' years');
-    } else {
-      const sv = $('startdate').value.trim(), ev = $('enddate').value.trim();
-      if (sv || ev) {
-        const st = parseDate(sv), en = parseDate(ev);
-        if (!sv) { showError($('startdate'), 'Enter the start date.'); ok = false; }
-        else if (st === null) { showError($('startdate'), 'Enter a valid start date (YYYY-MM-DD).'); ok = false; }
-        if (!ev) { showError($('enddate'), 'Enter the end date.'); ok = false; }
-        else if (en === null) { showError($('enddate'), 'Enter a valid end date (YYYY-MM-DD).'); ok = false; }
-        if (st !== null && en !== null) {
-          if (en <= st) { showError($('enddate'), 'The end date must be after the start date.'); ok = false; }
-          else {
-            const days = (en - st) / 864e5; Y = days / 365;
-            if (Y > 100) { showError($('enddate'), 'The period must not be more than 100 years.'); ok = false; }
-            else periodText = fmtDate(st) + ' to ' + fmtDate(en) + ' (' + fmt(days, 0) + ' days, ' + Y.toFixed(2) + ' years)';
-          }
-        }
-      }
-    }
-    if (!ok) return;
-    const proceeds = F + I, gain = proceeds - C, roi = gain / C * 100, multiple = proceeds / C;
-    if (!Number.isFinite(roi)) { fail('cost', 'These values are too large to calculate.'); return; }
-    const hasYears = Y > 0;
-    const ann = hasYears ? (multiple <= 0 ? -100 : (Math.pow(multiple, 1 / Y) - 1) * 100) : null;
-    const tone = gain > 0 ? 'positive' : (gain < 0 ? 'negative' : '');
-
-    const lines = [
-      gain > 0 ? 'The investment returned <strong>' + money(gain) + '</strong> on a cost of ' + money(C) + ', an ROI of <strong>' + pct(roi) + '</strong>.' :
-      (gain < 0 ? 'The investment lost <strong>' + money(-gain) + '</strong> on a cost of ' + money(C) + ', an ROI of <strong>' + pct(roi) + '</strong>.' : 'The investment broke even: proceeds equal the cost.'),
-      'Break-even needs proceeds of ' + money(C) + '. Because you entered ' + money(I) + ' of additional income, the final value must be at least ' + money(Math.max(C - I, 0)) + '.'
-    ];
-    if (gain < 0 && proceeds > 0) lines.push('To recover from this loss, the remaining ' + money(proceeds) + ' would have to grow by ' + pct((C / proceeds - 1) * 100) + '. Losses need a larger percentage gain to reverse than the percentage that was lost.');
-    if (hasYears) lines.push('Over ' + periodText + ' the <strong>annualized ROI is ' + pct(ann) + '</strong> a year. Annualizing lets you compare investments held for different lengths of time.' + (Y < 1 ? ' Periods under a year are extrapolated, so the annual figure can look extreme.' : ''));
-    else lines.push('Add the <em>holding period</em> (as a length or as start and end dates) to see the annualized ROI. A 30% return in one year is very different from 30% over five.');
-    lines.push('For growth at a steady rate over time, use the <a class="cluster-link" href="compound-interest-calculator.html">compound interest calculator</a>. To check percentages yourself, use the <a class="cluster-link" href="percentage-calculator.html">percentage calculator</a>.');
-
-    const items = [['Net gain or loss', money(gain)], ['Initial cost', money(C)], ['Final value', money(F)]];
-    if (I > 0) items.push(['Additional income', money(I)]);
-    items.push(['Return multiple', multiple.toFixed(3) + '\u00D7']);
-    if (hasYears) items.push(['Holding period', mode === 'dates' ? periodText.replace(/^.*\(/, '').replace(')', '') : periodText], ['Annualized ROI', pct(ann)]);
-
-    const html = answerBox('Return on investment', pct(roi), 'ROI: ' + pct(roi) + ' (net ' + (gain >= 0 ? 'gain ' : 'loss ') + money(Math.abs(gain)) + ')',
-        (gain >= 0 ? 'net gain of ' : 'net loss of ') + money(Math.abs(gain)) + ' on ' + money(C), tone) +
-      summary(items) +
-      context(lines);
-    publish(html, 'Return on investment ' + pct(roi) + '. Net ' + (gain >= 0 ? 'gain ' : 'loss ') + money(Math.abs(gain)) + '.');
-  }
-
-  })();
-  </script>
+<script src="assets/tools-common.js"></script>
+<script src="assets/calc/roi-calculator.js"></script>
+<script src="../js/hira.js" defer></script>
 </body>
 </html>

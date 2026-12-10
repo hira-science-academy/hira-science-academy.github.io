@@ -1,0 +1,70 @@
+/* Hira Tools: layout for the tools added in Dec 2026 (body.tu-page--new).
+   - Screens >= 1280px: content column + a 300px right rail whose single ad stays in view while the page scrolls
+     (sticky, beside the content, never on top of it). One ad unit, labelled.
+   - Smaller screens: no rail; the same ad unit sits under the result instead (only one of the two is shown,
+     so only one is requested; see initAds in calculator-ui.js). */
+
+.tu-stickyrail { display: none; }
+.tu-ad--flow { margin-top: 8px; }
+
+@media (min-width: 1280px) {
+  .tu-page--new .tu-wrap.tu-sticky { max-width: 88rem; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+  .tu-sticky .tu-main { min-width: 0; }
+  .tu-sticky .tu-app { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+  .tu-sticky .tu-out { display: grid; }
+  .tu-sticky .tu-ad--flow { display: none; }
+  .tu-stickyrail { display: block; align-self: stretch; }
+  .tu-stickyrail-in { position: sticky; top: calc(var(--header-h, 68px) + 16px); }
+  .tu-ad--rail { min-height: 600px; border-top: 0; padding-top: 20px; }
+  .tu-ad--rail ins.adsbygoogle { width: 300px; min-height: 600px; }
+}
+
+/* checkbox fields */
+.tu-check label { display: flex; align-items: flex-start; gap: .6rem; font-weight: 600; color: var(--tu-ink); cursor: pointer; line-height: 1.45; }
+.tu-check input { width: 1.25rem; height: 1.25rem; margin-top: .1rem; flex: none; accent-color: #2563eb; }
+
+/* card heading inside the input card */
+.tu-page--new .tu-card h2.tu-card-title { font-size: 1.1rem; margin-bottom: 1rem; }
+.tu-page--new .tu-card .tu-card-title + .tu-row, .tu-page--new .tu-card p.tu-card-title { margin-top: .5rem; }
+
+/* article bits */
+.tu-page--new .tu-formula { font-family: var(--tu-mono); font-size: .98rem; }
+.tu-page--new .tu-article table { width: 100%; border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
+.tu-page--new .tu-article th, .tu-page--new .tu-article td { border: 1px solid var(--tu-line); padding: .45rem .6rem; text-align: left; }
+.tu-page--new .tu-article thead th { background: #eff6ff; }
+.tu-page--new .tu-article .tbl { overflow-x: auto; }
+
+/* editable line-item tables (invoice, quote, debt list) */
+.li-table { width: 100%; border-collapse: collapse; margin: .25rem 0 .5rem; }
+.li-table th { font-size: .8rem; text-align: left; color: var(--tu-text); padding: .25rem .3rem; }
+.li-table td { padding: .25rem .3rem; vertical-align: top; }
+.li-table .tu-input { min-height: 42px; padding: .4rem .55rem; font-size: 1rem; }
+.li-del { min-width: 42px; min-height: 42px; border: 1.5px solid #fecaca; border-radius: .6rem; background: #fff; color: #b91c1c; font-weight: 800; cursor: pointer; }
+.li-del:hover { background: #fef2f2; }
+@media (max-width: 640px) {
+  .li-table thead { display: none; }
+  .li-table, .li-table tbody, .li-table tr, .li-table td { display: block; width: 100%; }
+  .li-table tr { padding: .5rem; margin-bottom: .6rem; border: 1px solid var(--tu-line); border-radius: .75rem; background: #fbfdff; }
+  .li-table td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 700; color: var(--tu-text); margin-bottom: .15rem; }
+}
+
+/* printable document (invoice / quote) */
+.doc-preview { margin-top: .75rem; padding: 1.25rem; background: #fff; border: 1px solid var(--tu-line); border-radius: .75rem; color: #0f172a; font-size: .95rem; }
+.doc-preview h3 { margin: 0 0 .25rem; font-size: 1.4rem; letter-spacing: .04em; }
+.doc-preview .doc-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: .5rem 0 1rem; }
+.doc-preview .doc-meta p { margin: 0; white-space: pre-line; text-align: left; }
+.doc-preview table { width: 100%; border-collapse: collapse; }
+.doc-preview th, .doc-preview td { padding: .4rem .5rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+.doc-preview td.r, .doc-preview th.r { text-align: right; }
+.doc-preview .doc-total td { font-weight: 800; border-bottom: 0; }
+.doc-preview .doc-notes { margin-top: 1rem; white-space: pre-line; color: #334155; }
+
+/* QR code output */
+.qr-out { display: flex; flex-direction: column; align-items: center; gap: .75rem; margin-top: .75rem; }
+.qr-out canvas, .qr-out img { width: 100%; max-width: 280px; height: auto; image-rendering: pixelated; border: 1px solid var(--tu-line); border-radius: .5rem; background: #fff; }
+
+@media print {
+  body.tu-page--new.print-doc * { visibility: hidden !important; }
+  body.tu-page--new.print-doc .doc-preview, body.tu-page--new.print-doc .doc-preview * { visibility: visible !important; }
+  body.tu-page--new.print-doc .doc-preview { position: absolute; left: 0; top: 0; width: 100%; border: 0; }
+}
