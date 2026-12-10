@@ -420,12 +420,6 @@ body.tu-page {
 .tu-wrap.tu-legacy.pdf-main { position: relative; max-width: 48rem; }
 .tu-wrap.tu-legacy.pdf-main--wide { max-width: 64rem; }
 .tu-legacy .pdf-side-inner { position: static; }
-@media (min-width: 1200px) { .tu-wrap.tu-legacy.pdf-main--wide { max-width: min(64rem, calc(100vw - 420px)); } }
-@media (min-width: 1440px) and (max-width: 1719px) {
-  .pdf-main--wide .pdf-side { width: 160px; }
-  .pdf-main--wide .pdf-rail-narrow { display: block; }
-  .pdf-main--wide .pdf-rail-wide { display: none; }
-}
 /* KaTeX's hidden MathML copy is absolutely positioned: keep it inside horizontal scroll boxes */
 .tu-wrap .overflow-x-auto { position: relative; }
 
@@ -513,11 +507,15 @@ body.tu-page { --tu-page: #eef2f7; background-color: #eef2f7; }
   .tu-app--legacy .tu-out { display: grid; }
   .tu-railwrap--narrow:has(.tu-app--legacy) { max-width: calc(80rem + 356px); }
 }
-/* PDF tools: right rail only (Dec 2026). Shift the column left by half the rail so column + rail sit centred. */
-@media (min-width: 1200px) { .tu-wrap.tu-legacy.pdf-main { left: -92px; } }
-@media (min-width: 1440px) { .tu-wrap.tu-legacy.pdf-main { left: -162px; } }
-@media (min-width: 1440px) and (max-width: 1719px) { .tu-wrap.tu-legacy.pdf-main--wide { left: -92px; } }
-@media (min-width: 1200px) { .tu-wrap.tu-legacy.pdf-main--wide { max-width: min(64rem, calc(100vw - 260px)); } }
+/* PDF tools: one right rail, 300px wide from 1200px like the other tools (Dec 2026).
+   The column shifts left by half the rail (300 + 24 gap) so column + rail sit centred. */
+@media (min-width: 1200px) {
+  .tu-wrap.tu-legacy.pdf-main { left: -162px; }
+  .tu-wrap.tu-legacy.pdf-main--wide { max-width: min(64rem, calc(100vw - 400px)); }
+  .tu-legacy.pdf-main .pdf-side { width: 300px; }
+  .tu-legacy.pdf-main .pdf-rail-narrow { display: none; }
+  .tu-legacy.pdf-main .pdf-rail-wide { display: block; }
+}
 /* Redesign-era tools (Dec 2026): same as UK Hourly Wage. From 1200px: input | result, and the ad moves
    from below the result into a sticky right rail that follows the page down. Below 1200px nothing changes. */
 @media (min-width: 1200px) {
