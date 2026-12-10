@@ -545,8 +545,9 @@
       <p class="font-bold text-amber-900 mb-2">📋 Common BISE Photo Requirements</p>
       <ul class="list-disc pl-5 space-y-1 text-gray-800 text-sm">
         <li><strong>Format:</strong> JPG / JPEG</li>
-        <li><strong>Dimensions:</strong> 130 × 130 pixels is commonly requested for many Punjab Board forms</li>
-        <li><strong>File size:</strong> 20 KB or less is common for standard registration; correction portals may allow more</li>
+        <li><strong>Dimensions:</strong> 130 × 130 pixels or greater (BISE Lahore)</li>
+        <li><strong>Resolution:</strong> 70 × 70 DPI or greater. This tool saves every photo at 300 × 300 DPI</li>
+        <li><strong>File size:</strong> 20 KB or less is common for standard registration, and portals also reject files that are too small. The default setting keeps the photo between 12 and 20 KB</li>
         <li><strong>Background:</strong> Plain white or light-colored background is commonly requested</li>
       </ul>
       <p class="text-xs text-amber-800 mt-3 font-medium">These are commonly observed requirements, not an official board publication. BISE Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal, and FBISE may have different requirements. Always confirm the exact dimensions, format, and file size on your board’s current portal before submitting.</p>
@@ -573,10 +574,10 @@
       <div class="mb-4">
         <label class="calc-label">Quick presets</label>
         <div class="flex flex-wrap gap-2">
-          <button type="button" class="preset-btn is-active" data-w="130" data-h="130" data-q="0.7" data-target="20">BISE 130×130 · &lt;20 KB</button>
-          <button type="button" class="preset-btn" data-w="130" data-h="130" data-q="0.85" data-target="50">BISE 130×130 · &lt;50 KB</button>
-          <button type="button" class="preset-btn" data-w="200" data-h="200" data-q="0.85" data-target="100">200×200 · &lt;100 KB</button>
-          <button type="button" class="preset-btn" data-w="300" data-h="300" data-q="0.9" data-target="500">300×300 · &lt;500 KB</button>
+          <button type="button" class="preset-btn is-active" data-w="130" data-h="130" data-q="0.95" data-target="20" data-min="12">BISE 130×130 · &lt;20 KB</button>
+          <button type="button" class="preset-btn" data-w="130" data-h="130" data-q="0.95" data-target="50" data-min="12">BISE 130×130 · &lt;50 KB</button>
+          <button type="button" class="preset-btn" data-w="200" data-h="200" data-q="0.95" data-target="100" data-min="">200×200 · &lt;100 KB</button>
+          <button type="button" class="preset-btn" data-w="300" data-h="300" data-q="0.95" data-target="500" data-min="">300×300 · &lt;500 KB</button>
         </div>
       </div>
       <div class="grid-2">
@@ -584,14 +585,19 @@
         <div><label for="height" class="calc-label">Height (px)</label><input type="number" id="height" class="calc-input" value="130" min="20" max="2000" /></div>
       </div>
       <div class="mt-4">
-        <label for="quality" class="calc-label">JPEG quality — <span id="quality-val" class="font-mono text-blue-700">0.70</span></label>
-        <input type="range" id="quality" class="w-full mt-2" min="0.1" max="1" step="0.05" value="0.7" />
-        <p class="text-xs text-gray-500 mt-1">Lower quality = smaller file. 0.6–0.8 usually works for 130×130 photos.</p>
+        <label for="quality" class="calc-label">JPEG quality — <span id="quality-val" class="font-mono text-blue-700">0.95</span></label>
+        <input type="range" id="quality" class="w-full mt-2" min="0.1" max="1" step="0.05" value="0.95" />
+        <p class="text-xs text-gray-500 mt-1">This is the highest quality the tool starts from. It lowers quality only as far as needed to stay under the maximum file size.</p>
       </div>
       <div class="mt-4">
-        <label for="target-kb" class="calc-label">Target file size (KB) — optional</label>
+        <label for="target-kb" class="calc-label">Maximum file size (KB)</label>
         <input type="number" id="target-kb" class="calc-input" value="20" min="1" max="5000" />
-        <p class="text-xs text-gray-500 mt-1">If set, the tool will automatically reduce quality to meet this target — but never below <strong>6 KB</strong>, to keep the photo legible.</p>
+        <p class="text-xs text-gray-500 mt-1">The tool reduces quality until the file is at or under this size, but never below <strong>6 KB</strong>, to keep the photo legible.</p>
+      </div>
+      <div class="mt-4">
+        <label for="min-kb" class="calc-label">Minimum file size (KB)</label>
+        <input type="number" id="min-kb" class="calc-input" value="12" min="0" max="5000" />
+        <p class="text-xs text-gray-500 mt-1">Board portals reject photos that are too small (&ldquo;smaller than the permitted size&rdquo;). If the photo comes out smaller, the tool adds an invisible comment to the file to reach this size. The picture itself does not change. Leave empty to turn this off.</p>
       </div>
       <div class="flex flex-wrap gap-3 mt-6">
         <button type="button" id="process-btn" class="btn-calc btn-primary-calc">Process &amp; Download</button>
