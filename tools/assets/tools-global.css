@@ -476,3 +476,24 @@ body.tu-page {
   .tu-railwrap:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) { grid-template-columns: minmax(0, 1fr); max-width: 80rem; }
   .tu-railwrap:has(> .tu-stickyrail ins[data-ad-status="unfilled"]) > .tu-stickyrail { display: none; }
 }
+
+/* ---------- Colour refresh (Dec 2026): slightly deeper hero, soft tinted page, cards lifted ---------- */
+body.tu-page { --tu-page: #eef2f7; background-color: #eef2f7; }
+/* Same hero design as before (sky gradient + soft blue and amber glows), a few shades deeper.
+   Was #eff6ff -> #f8fbff -> #ffffff with glows .10 / .08 */
+.tu-page .hero.page-hero.tool-hero,
+.tu-page .hero.page-hero.hub-hero {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(37, 99, 235, .28), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(245, 158, 11, .18), transparent 70%),
+    linear-gradient(180deg, #c7dcfa 0%, #d6e4fa 60%, #e2ebf9 100%);
+  border-bottom: 1px solid #b4c9e6;
+}
+/* Deeper hero needs deeper blue links to stay readable (6:1) */
+.tu-page .tool-hero .breadcrumb a, .tu-page .tool-hero .eyebrow a,
+.tu-page .hub-hero .breadcrumb a, .tu-page .tool-hero .eyebrow, .tu-page .hub-hero .eyebrow { color: #1e40af; }
+.tu-page .tool-hero .breadcrumb li, .tu-page .hub-hero .breadcrumb li { color: #475569; }
+/* Cards stay white and lift off the tinted page */
+.tu-card, .tu-wrap.tu-legacy > section.bg-white, .tu-examples {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px -12px rgba(15, 23, 42, .18);
+}
