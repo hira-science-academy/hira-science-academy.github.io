@@ -455,3 +455,16 @@ body.tu-page {
   .tools-header .dropdown-tools { left: 50%; right: auto; translate: -50% 0; max-width: calc(100vw - 24px); }
   .tools-header .dropdown-tools::before { top: -28px; height: 28px; }
 }
+
+/* Sticky right-rail ad on the older tool pages (Dec 2026), same as the new tools: screens >= 1280px only,
+   beside the content (never on top of it). Below 1280px the rail is hidden and its ad is never requested. */
+.tu-railwrap > .tu-stickyrail { display: none; }
+@media (min-width: 1280px) {
+  .tu-railwrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; max-width: calc(80rem + 356px); margin: 0 auto; padding-right: 24px; }
+  .tu-railwrap--narrow { max-width: calc(52rem + 380px); }
+  .tu-railwrap > .tu-wrap { min-width: 0; width: 100%; }
+  .tu-railwrap > .tu-stickyrail { display: block; align-self: stretch; padding-top: 24px; }
+  .tu-railwrap .tu-stickyrail-in { position: sticky; top: calc(var(--header-h, 68px) + 16px); }
+  .tu-railwrap .tu-ad--rail { min-height: 600px; border-top: 0; padding-top: 20px; }
+  .tu-railwrap .tu-ad--rail ins.adsbygoogle { width: 300px; min-height: 600px; }
+}
