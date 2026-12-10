@@ -441,7 +441,12 @@ body.tu-page {
   .tools-header .dropdown-tools .dropdown-title + ul + .dropdown-title { margin-top: .9rem; }
 }
 .tools-footer .footer-brand p a { color: inherit; text-decoration: underline; }
-@media (min-width: 1024px) and (max-width: 1199px) { .tools-brand-text small { display: none; } }
+.brand .tools-brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Laptop widths: the full menu needs the room, so the name wraps onto two short lines and the byline hides */
+@media (max-width: 559px), (min-width: 1024px) and (max-width: 1279px) {
+  .tools-brand-text small { display: none; }
+  .brand .tools-brand-name { white-space: normal; max-width: 9.5em; font-size: .9rem; line-height: 1.15; }
+}
 .tools-brand-text { min-width: 0; }
 /* Wide tool menus (Dec 2026): centred under the whole header so they never run off the screen at 1024px+ */
 @media (min-width: 1024px) {
