@@ -148,3 +148,14 @@ svg.ico { display: inline-block !important; }
 /* Short labels that used to be upper case: follow their box's alignment, never stretched by justify */
 .art-body .uppercase, .art-hero .uppercase { text-align: inherit !important; text-align-last: auto !important; }
 .art-body [class*="bg-gradient-to"] :is(p, span).uppercase, .art-body .sc .uppercase { color: rgba(255, 255, 255, .78) !important; }
+/* Breadcrumb: first line of the banner on every post (Home > Blog > page) */
+.art-crumbs { margin: 0 0 16px !important; padding: 0 !important; max-width: 100% !important; }
+.art-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; list-style: none; margin: 0; padding: 0; font: 500 13px/1.5 Inter, system-ui, sans-serif; color: var(--p-muted); }
+.art-crumbs li { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.art-crumbs li + li::before { content: "›"; color: #94a3b8; font-size: 15px; line-height: 1; }
+[dir="rtl"] .art-crumbs li + li::before, .art-crumbs:dir(rtl) li + li::before { content: "‹"; }
+.art-crumbs a { color: var(--p-ink-2) !important; text-decoration: none !important; border-radius: 4px; transition: color .15s var(--p-ease); }
+.art-crumbs a:hover { color: var(--p-blue) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+.art-crumbs a:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.art-crumbs [aria-current="page"] { color: var(--p-ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60ch; }
+@media (max-width: 640px) { .art-crumbs [aria-current="page"] { max-width: 100%; white-space: normal; } }
