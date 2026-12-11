@@ -1,0 +1,150 @@
+/* Blog polish layer (Dec 2026), loaded after css/blog-article.css on blog posts.
+   Direction: dependable, exact, a little warm - a teacher explaining an official circular.
+   Quiet chrome; colour only in the key dates and the official notice. Ads are never styled here.
+   Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. Icons: lucide (ISC). */
+:root {
+  --p-ink: #102a43;        /* primary text */
+  --p-ink-2: #334155;      /* secondary text */
+  --p-muted: #64748b;      /* meta */
+  --p-line: rgba(16, 42, 67, .10);
+  --p-paper: #ffffff;
+  --p-page: #f6f7f9;
+  --p-raised: #eef2f7;
+  --p-blue: #1d4ed8;       /* links and actions */
+  --p-amber: #b45309;      /* dates only (4.9:1 on white) */
+  --p-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --p-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Page: plain paper instead of the formula watermark ---------- */
+body:has(.art-body) { background-image: none !important; background-color: var(--p-page) !important; }
+
+/* ---------- Banner: calm, no looping glows, no grid overlay ---------- */
+.art-hero, .hd.art-hero:not(footer) { background: #eef3f9 !important; background-image: none !important; border-bottom: 1px solid var(--p-line); }
+.art-hero::before, .art-hero::after { display: none !important; animation: none !important; }
+.art-hero > .absolute.inset-0, .art-hero > .absolute.bottom-0 { display: none !important; }
+.art-hero h1 {
+  font-family: Inter, system-ui, sans-serif !important; font-weight: 600 !important;
+  letter-spacing: -.02em; color: var(--p-ink) !important; text-shadow: none !important;
+}
+.art-hero h1 ~ p, .art-hero p { color: var(--p-ink-2); }
+.art-hero h1 ~ p { animation-duration: .45s !important; }
+
+/* Signature: the date stamp - one per post, same everywhere */
+.art-stamp {
+  display: inline-flex !important; align-items: center; gap: 8px; width: auto !important;
+  font: 500 12.5px/1 var(--p-mono) !important; letter-spacing: 0 !important;
+  color: var(--p-blue) !important; background: var(--p-paper);
+  border: 1px solid rgba(29, 78, 216, .28); border-radius: 6px; padding: 7px 10px !important;
+  margin: 0 0 16px !important; font-variant-numeric: tabular-nums;
+}
+.art-stamp::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; flex: none; }
+
+/* Moment 1: the key-dates strip in the banner */
+.art-dates { gap: 12px !important; counter-reset: none; }
+.art-dates > div {
+  position: relative; background: var(--p-paper) !important; backdrop-filter: none !important;
+  border: 1px solid var(--p-line) !important; border-top: 3px solid #cbd5e1 !important;
+  border-radius: 12px !important; padding: 16px 20px !important; box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  transition: border-color .18s var(--p-ease);
+}
+.art-dates > div > p:first-child {
+  font: 500 13px/1.2 Inter, system-ui, sans-serif !important; text-transform: none !important;
+  letter-spacing: 0 !important; color: var(--p-muted) !important; display: flex; align-items: center; gap: 8px;
+}
+.art-dates > div > p:nth-child(2) { font: 600 18px/1.3 Inter, system-ui, sans-serif !important; color: var(--p-ink) !important; margin-top: 4px; }
+.art-dates > div > p:nth-child(3) {
+  font: 500 14px/1.4 var(--p-mono) !important; color: var(--p-amber) !important; margin-top: 8px !important;
+  font-variant-numeric: tabular-nums;
+}
+.art-dates > div.is-now { border-top-color: #f59e0b !important; }
+.art-dates > div.is-now > p:first-child::after {
+  content: "Open now"; font: 500 12px/1 Inter, system-ui, sans-serif; color: #166534;
+  background: #dcfce7; border-radius: 4px; padding: 4px 6px;
+}
+.art-dates > div.is-past { opacity: .62; }
+.art-dates > div.is-past > p:first-child::after {
+  content: "Closed"; font: 500 12px/1 Inter, system-ui, sans-serif; color: var(--p-muted);
+  background: var(--p-raised); border-radius: 4px; padding: 4px 6px;
+}
+
+/* ---------- Type: one family, weight 600 at most, sentence case ---------- */
+.art-body .serif, .art-hero .serif { font-family: Inter, system-ui, sans-serif !important; }
+.art-body :is(h1, h2, h3, h4), .art-body .font-extrabold, .art-body .font-black, .art-hero .font-extrabold { font-weight: 600 !important; }
+.art-body .font-bold:not(strong):not(b) { font-weight: 600 !important; }
+.art-body :is(section, article) > h2, .art-body > h2 { letter-spacing: -.01em; }
+.art-hero .uppercase, .art-body .uppercase, .art-toc-title { text-transform: none !important; letter-spacing: 0 !important; }
+.art-body p.uppercase, .art-body span.uppercase { font-size: 13px !important; font-weight: 500 !important; color: var(--p-muted) !important; }
+.art-toc-title { font-size: 13px !important; font-weight: 600 !important; color: var(--p-ink) !important; }
+.art-ad::before, .art-inad::before { text-transform: none !important; letter-spacing: 0 !important; font-size: 11px !important; font-weight: 500 !important; }
+.art-body :is(table, .tabular, time) { font-variant-numeric: tabular-nums; }
+.art-body em.not-italic, .art-body i { font-style: normal; }
+
+/* ---------- Icons: one set, one size, text colour ---------- */
+.ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.art-body .mt-0\.5 > .ico, .art-body span > .ico:only-child { width: 18px; height: 18px; color: var(--p-muted); }
+
+/* ---------- Colour: quiet surfaces, hairlines, no hue gradients ---------- */
+.art-body [class*="bg-gradient-to"]:not(.sc):not(img) {
+  background-image: none !important; background-color: var(--p-paper) !important;
+  border-color: var(--p-line) !important;
+}
+.art-body .w-24.h-24[class*="bg-gradient"], .art-body .author-avatar { background: var(--p-ink) !important; box-shadow: none !important; }
+.art-body .shadow-lg, .art-body .shadow-xl, .art-body .shadow-2xl { box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06) !important; }
+.art-body .ring-4 { --tw-ring-shadow: 0 0 #0000 !important; box-shadow: none !important; }
+.art-body .backdrop-blur, .art-body .glass-card { backdrop-filter: none !important; }
+
+/* ---------- Details: radius by size, not pills everywhere ---------- */
+.art-body a.rounded-full, .art-body button.rounded-full,
+.art-body span.rounded-full:not([class*="w-"]), .art-hero span.rounded-full:not([class*="w-"]), .art-hero a.rounded-full { border-radius: 8px !important; }
+.art-body a.inline-flex, .art-body button.inline-flex { gap: 8px; transition: background-color .15s var(--p-ease), border-color .15s var(--p-ease), color .15s var(--p-ease) !important; }
+.art-body a.inline-flex:active, .art-body button:active { transform: scale(.98); }
+.art-body .hover\:shadow:hover, .art-body .hover\:shadow-lg:hover { box-shadow: none !important; }
+.art-body [class*="hover:scale"]:hover, .art-body [class*="hover:-translate"]:hover { transform: none !important; }
+
+/* Moment 2: the official notice, framed like a pinned document */
+.art-body .figbox, .art-body figure {
+  background: var(--p-paper); border: 1px solid var(--p-line); border-radius: 12px;
+  padding: 12px 12px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06);
+}
+.art-body .figbox img, .art-body figure img { border-radius: 4px; border: 1px solid var(--p-line); }
+.art-body figure figcaption { color: var(--p-muted) !important; font-size: 13px !important; text-align: start !important; text-align-last: auto !important; }
+
+/* In-article contents list: plain numbered rows */
+.art-body nav.toc { box-shadow: none !important; border-color: var(--p-line) !important; }
+.art-body nav.toc .n {
+  background: none !important; color: var(--p-muted) !important; border: 0 !important;
+  font: 500 12.5px/1 var(--p-mono) !important; width: 24px !important; min-width: 24px; height: auto !important;
+  justify-content: flex-start !important; box-shadow: none !important;
+}
+.art-body nav.toc li a { border-radius: 8px !important; }
+
+/* ---------- Motion: one curve, short rise, nothing looping ---------- */
+.art-js .art-reveal { transform: translateY(8px); transition: opacity .4s var(--p-ease), transform .4s var(--p-ease) !important; }
+.art-body .animate-pulse, .art-body .animate-ping, .art-body .animate-bounce, .art-hero .animate-pulse, .art-hero .animate-ping { animation: none !important; }
+.art-body .transition-all, .art-hero .transition-all { transition-property: color, background-color, border-color, opacity, transform !important; }
+
+@media (max-width: 640px) {
+  .art-dates > div { padding: 12px 16px !important; }
+  .art-stamp { font-size: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .art-dates > div, .art-body a.inline-flex { transition: none !important; } }
+/* Status marks that carry meaning (correct / wrong / caution / checklist) keep a semantic colour */
+.ico-ok { color: #16a34a; } .ico-no { color: #dc2626; } .ico-warn { color: #b45309; } .ico-box { color: var(--p-muted); }
+/* One interface family: older posts asked for Montserrat / Fraunces display headings */
+.art-hero .font-display, .art-body .font-display, .art-body .serif { font-family: Inter, system-ui, sans-serif !important; }
+/* Tailwind's base makes every svg a block: keep line icons inline with their text */
+svg.ico { display: inline-block !important; }
+/* Dark gradient panels (white text on them) become one solid navy surface, never white */
+.art-body [class*="bg-gradient-to"]:is([class*="from-"][class*="-500"], [class*="from-"][class*="-600"], [class*="from-"][class*="-700"], [class*="from-"][class*="-800"], [class*="from-"][class*="-900"], [class*="from-"][class*="-950"], .text-white) {
+  background-image: none !important; background-color: #102a43 !important; border-color: transparent !important;
+}
+/* Text on coloured panels and filled buttons stays white (older page rules painted it navy or link-blue) */
+.art-body article.sc, .art-body article.sc :is(h2, h3, h4, p, li, strong, b, span) { color: #fff !important; }
+.art-body a[class*="bg-"].text-white, .art-body a[class*="bg-"].text-white * { color: #fff !important; }
+/* Stamp holding several dates or a link: let it flow as one line of text, in the direction of its own words */
+.art-stamp { display: inline-block !important; line-height: 1.6 !important; unicode-bidi: plaintext; max-width: 100%; }
+.art-stamp::before { display: inline-block; vertical-align: middle; margin-inline-end: 8px; }
+/* Short labels that used to be upper case: follow their box's alignment, never stretched by justify */
+.art-body .uppercase, .art-hero .uppercase { text-align: inherit !important; text-align-last: auto !important; }
+.art-body [class*="bg-gradient-to"] :is(p, span).uppercase, .art-body .sc .uppercase { color: rgba(255, 255, 255, .78) !important; }
