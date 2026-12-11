@@ -20,7 +20,14 @@
 body:has(.art-body) { background-image: none !important; background-color: var(--p-page) !important; }
 
 /* ---------- Banner: calm, no looping glows, no grid overlay ---------- */
-.art-hero, .hd.art-hero:not(footer) { background: #eef3f9 !important; background-image: none !important; border-bottom: 1px solid var(--p-line); }
+/* Same banner background as the home page and blog page (theme-deep .hero / theme-deep-tw .hd): static, nothing moves */
+.art-hero, .hd.art-hero:not(footer) {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(37,99,235,.28), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(245,158,11,.18), transparent 70%),
+    linear-gradient(180deg, #c7dcfa 0%, #d6e4fa 60%, #e2ebf9 100%) !important;
+  border-bottom: 1px solid #b4c9e6;
+}
 .art-hero::before, .art-hero::after { display: none !important; animation: none !important; }
 .art-hero > .absolute.inset-0, .art-hero > .absolute.bottom-0 { display: none !important; }
 .art-hero h1 {
