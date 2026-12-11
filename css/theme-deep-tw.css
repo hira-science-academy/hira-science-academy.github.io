@@ -5,34 +5,46 @@
 
 body { background-color: #eef2f7 !important; color: #1e293b; }
 
-/* Hero: dark navy -> light blue */
-header.hd {
+/* Hero: dark banner -> light blue. The page builder marks each page's top banner with .hd
+   (exam-schedule pages already had it; others were <header class="header-gradient"> or a dark <section>). */
+.hd:not(footer) {
   background:
     radial-gradient(60% 70% at 100% 0%, rgba(37,99,235,.28), transparent 70%),
     radial-gradient(50% 60% at 0% 100%, rgba(245,158,11,.18), transparent 70%),
     linear-gradient(180deg, #c7dcfa 0%, #d6e4fa 60%, #e2ebf9 100%) !important;
   color: #102a43 !important;
   border-bottom: 1px solid #b4c9e6;
+  box-shadow: none !important;
 }
-header.hd > .absolute { display: none; } /* white grid lines meant for the dark hero */
-header.hd h1, header.hd .text-white { color: #102a43 !important; }
-header.hd .text-blue-100 { color: #1e293b !important; }
-header.hd .text-blue-200 { color: #1e40af !important; }
-header.hd .text-yellow-300 { color: #b45309 !important; }
-header.hd a { color: #1e40af; }
+.hd:not(footer) > .absolute.inset-0, .hd:not(footer) > .absolute.pointer-events-none { display: none; } /* grid lines / glows meant for the dark banner */
+.hd:not(footer) h1, .hd:not(footer) h2, .hd:not(footer) .text-white { color: #102a43 !important; }
+.hd:not(footer) [class*="text-slate-"], .hd:not(footer) [class*="text-gray-"],
+.hd:not(footer) .text-blue-100, .hd:not(footer) [class*="text-white\/"] { color: #1e293b !important; }
+.hd:not(footer) [class*="text-blue-"]:not(.text-blue-100), .hd:not(footer) [class*="text-indigo-"],
+.hd:not(footer) [class*="text-cyan-"], .hd:not(footer) [class*="text-sky-"] { color: #1e40af !important; }
+.hd:not(footer) [class*="text-yellow-"], .hd:not(footer) [class*="text-amber-"], .hd:not(footer) [class*="text-orange-"] { color: #b45309 !important; }
+.hd:not(footer) [class*="text-emerald-"], .hd:not(footer) [class*="text-green-"] { color: #047857 !important; }
+.hd:not(footer) [class*="text-rose-"], .hd:not(footer) [class*="text-pink-"], .hd:not(footer) [class*="text-red-"] { color: #be123c !important; }
+.hd:not(footer) a:not([class*="bg-"]) { color: #1e40af !important; }
+/* gradient-clip headline text becomes plain navy */
+.hd:not(footer) .bg-clip-text { background: none !important; -webkit-text-fill-color: #102a43 !important; color: #102a43 !important; }
 
-/* Hero summary box: glass -> white lifted card */
-header.hd .bg-white\/10 {
+/* Glass boxes and dark inputs inside the banner -> white lifted cards */
+.hd:not(footer) [class*="bg-white\/"], .hd:not(footer) [class*="bg-slate-8"], .hd:not(footer) [class*="bg-slate-9"],
+.hd:not(footer) [class*="bg-black\/"] {
   background: #fff !important;
   border-color: #c7d6ec !important;
   box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px -12px rgba(15,23,42,.25);
 }
-header.hd .ofc { border-top-color: #e2e8f0; }
-header.hd p.text-xs, header.hd p.text-sm, header.hd .ofc span { text-align: left !important; }
+.hd:not(footer) input { color: #1e293b !important; }
+.hd:not(footer) input::placeholder { color: #64748b !important; }
+.hd:not(footer) [class*="border-white"] { border-color: #c7d6ec !important; }
+.hd .ofc { border-top-color: #e2e8f0; }
+.hd p.text-xs, .hd p.text-sm, .hd .ofc span { text-align: start !important; }
 
 /* Headings and links (paragraphs stay justified; headings and short cells read better left-aligned) */
 main h2, main h3 { color: #102a43; }
-h1, h2, h3, h4, dt, dd, th, td, figcaption { text-align: left !important; }
+h1, h2, h3, h4, dt, dd, th, td, figcaption { text-align: start !important; }
 main .text-slate-700, main .text-slate-800 { color: #1e293b !important; }
 main .text-slate-600 { color: #4b5a6e !important; }
 
@@ -56,4 +68,15 @@ header.site-header, footer.site-footer li, footer.site-footer h2, footer.site-fo
 /* Phones: subject link buttons in the notes cards were wider than their 2-column grid,
    which made the whole page slide sideways. One column fixes it. */
 .notes-tags a { min-width: 0; }
+video, iframe { max-width: 100% !important; }
+video { height: auto !important; }
 @media (max-width: 480px) { .notes-tags { grid-template-columns: 1fr !important; } }
+/* Long notification codes / URLs in text pushed some pages wider than a phone */
+main, article { overflow-wrap: break-word; }
+/* Wide formula blocks scroll inside their own box instead of moving the page */
+.math-equation { max-width: 100%; overflow-x: auto; }
+
+/* Search button in the light banner: glass -> white */
+.hd .ss-glass { background: #fff !important; border-color: #c7d6ec !important; }
+.hd .ss-trigger, .hd .ss-trigger span { color: #475569 !important; }
+@media (max-width: 480px) { .formula-grid { grid-template-columns: minmax(0, 1fr) !important; } }
