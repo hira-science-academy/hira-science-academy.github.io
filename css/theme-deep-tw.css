@@ -215,3 +215,10 @@ main, article { overflow-wrap: break-word; }
 @media(max-width:600px){.fx-item>summary{padding:14px !important;gap:10px;font-size:15.5px !important}.fx-n{width:28px;height:28px;font-size:13px}.fx-a{padding:0 14px 16px 14px}[dir="rtl"] .fx-a,.fx-a:dir(rtl){padding:0 14px 16px}}
 @media(prefers-reduced-motion:reduce){.fx-item[open] .fx-a{animation:none}.fx-ic,.fx-ic::before,.fx-ic::after{transition:none}}
 @media print{.fx-item .fx-a{display:block}}
+
+/* hira.css forces .hidden {display:none !important}, which also beat Tailwind's "hidden lg:block" pattern
+   and hid the blog sidebar ads (blog hub 9537354213, OSM / E-Sheet 1188309102) on every screen. Restore it. */
+@media (min-width: 640px)  { .hidden.sm\:block { display: block !important; } .hidden.sm\:flex { display: flex !important; } }
+@media (min-width: 768px)  { .hidden.md\:block { display: block !important; } .hidden.md\:flex { display: flex !important; } }
+@media (min-width: 1024px) { .hidden.lg\:block { display: block !important; } .hidden.lg\:flex { display: flex !important; } }
+@media (min-width: 1280px) { .hidden.xl\:block { display: block !important; } .hidden.xl\:flex { display: flex !important; } }
