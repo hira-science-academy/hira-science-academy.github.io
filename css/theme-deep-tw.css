@@ -1,0 +1,59 @@
+/* Deeper colour theme for the older Tailwind article pages (Dec 2026).
+   Matches css/theme-deep.css (home, tools, Smart Syllabus, Pairing Scheme):
+   light-blue hero, soft grey-blue page, navy headings, white lifted cards, amber accents.
+   Footer (.hd footer) stays dark. Selectors are scoped to beat Tailwind CDN utilities. */
+
+body { background-color: #eef2f7 !important; color: #1e293b; }
+
+/* Hero: dark navy -> light blue */
+header.hd {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgba(37,99,235,.28), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(245,158,11,.18), transparent 70%),
+    linear-gradient(180deg, #c7dcfa 0%, #d6e4fa 60%, #e2ebf9 100%) !important;
+  color: #102a43 !important;
+  border-bottom: 1px solid #b4c9e6;
+}
+header.hd > .absolute { display: none; } /* white grid lines meant for the dark hero */
+header.hd h1, header.hd .text-white { color: #102a43 !important; }
+header.hd .text-blue-100 { color: #1e293b !important; }
+header.hd .text-blue-200 { color: #1e40af !important; }
+header.hd .text-yellow-300 { color: #b45309 !important; }
+header.hd a { color: #1e40af; }
+
+/* Hero summary box: glass -> white lifted card */
+header.hd .bg-white\/10 {
+  background: #fff !important;
+  border-color: #c7d6ec !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px -12px rgba(15,23,42,.25);
+}
+header.hd .ofc { border-top-color: #e2e8f0; }
+header.hd p.text-xs, header.hd p.text-sm, header.hd .ofc span { text-align: left !important; }
+
+/* Headings and links (paragraphs stay justified; headings and short cells read better left-aligned) */
+main h2, main h3 { color: #102a43; }
+h1, h2, h3, h4, dt, dd, th, td, figcaption { text-align: left !important; }
+main .text-slate-700, main .text-slate-800 { color: #1e293b !important; }
+main .text-slate-600 { color: #4b5a6e !important; }
+
+/* Cards, tables, FAQ: white with a soft lifted shadow */
+.cls, .bd, details, .tw, .figbox {
+  box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px -12px rgba(15,23,42,.18);
+  border-color: #d5e0ee !important;
+}
+.tw th { background: #dbeafe !important; color: #102a43; }
+.bd { border-left-color: #2563eb !important; }
+details[open] { border-color: #2563eb !important; }
+summary::after { color: #2563eb !important; }
+.rail { border-left-color: #bfdbfe !important; }
+.rail-item::before { background: #2563eb !important; border-color: #eef2f7 !important; }
+.rp { background: linear-gradient(90deg, #2563eb, #f59e0b) !important; }
+:focus-visible { outline-color: #2563eb !important; }
+
+/* Shared header/footer: match the home page (these pages justify all body text) */
+header.site-header, footer.site-footer li, footer.site-footer h2, footer.site-footer h3 { text-align: start !important; }
+
+/* Phones: subject link buttons in the notes cards were wider than their 2-column grid,
+   which made the whole page slide sideways. One column fixes it. */
+.notes-tags a { min-width: 0; }
+@media (max-width: 480px) { .notes-tags { grid-template-columns: 1fr !important; } }
