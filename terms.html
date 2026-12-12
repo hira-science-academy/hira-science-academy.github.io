@@ -106,447 +106,502 @@
   <meta name="theme-color" content="#0d6efd" />
   <meta name="msapplication-TileColor" content="#0d6efd" />
   <meta name="google-site-verification" content="PoG2THxUheASrY2fAcLy7YogjEOxZiE7CJvJeMx_ivs" />
-
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Poppins', 'Inter', 'sans-serif'],
-            display: ['Montserrat', 'sans-serif']
-          },
-          colors: {
-            primary: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
-            secondary: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' }
-          }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] } } } };
   </script>
-
-  <style>
-    body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
-    p, li { text-align: justify; }
-    .nav-link.active { color: #0ea5e9 !important; font-weight: 600; position: relative; }
-    .nav-link.active::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 100%; height: 3px; background: linear-gradient(to right, #0ea5e9, #8b5cf6); border-radius: 3px; }
-    #mobile-menu { transition: all 0.3s ease-in-out; max-height: 0; overflow: hidden; }
-    #mobile-menu:not(.hidden) { max-height: 500px; }
-    .student-portal-blink { animation: portalPulse 1.8s infinite ease-in-out; position: relative; }
-    @keyframes portalPulse { 0% { box-shadow: 0 0 0px rgba(250,204,21,0.6); } 50% { box-shadow: 0 0 18px rgba(250,204,21,0.9); } 100% { box-shadow: 0 0 0px rgba(250,204,21,0.6); } }
-    .student-portal-blink::after { content: ''; position: absolute; top: -6px; right: -6px; width: 10px; height: 10px; background: #22c55e; border-radius: 50%; animation: portalPulse 1.8s infinite; }
-    .back-to-top { position: fixed; bottom: 6rem; right: 1.5rem; background: #0284c7; color: white; width: 3.5rem; height: 3.5rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px -5px rgba(2,132,199,0.5); opacity: 0; visibility: hidden; transition: all 0.3s; cursor: pointer; z-index: 40; }
-    .back-to-top.show { opacity: 1; visibility: visible; }
-    .back-to-top:hover { background: #0369a1; transform: translateY(-5px); }
-    .terms-section { scroll-margin-top: 100px; }
-    .pattern-bg { background-image: radial-gradient(circle at 25px 25px, rgba(255,255,255,0.1) 2%, transparent 2%), radial-gradient(circle at 75px 75px, rgba(255,255,255,0.1) 2%, transparent 2%); background-size: 100px 100px; }
-  </style>
+  <link rel="stylesheet" href="css/hira.css"/>
+  <link rel="stylesheet" href="css/theme-deep.css"/>
+  <link rel="stylesheet" href="css/theme-deep-tw.css"/>
+  <link rel="stylesheet" href="css/info-page.css"/>
 </head>
-<body class="bg-gradient-to-br from-gray-50 to-white min-h-screen">
+<body class="has-watermark antialiased">
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span>Hira Science Academy</span>
+    </a>
 
-<nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between h-20 items-center">
-      <div class="flex-shrink-0 flex items-center">
-        <a href="index.html" class="flex items-center gap-3 group transition duration-300">
-          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" />
-          <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent group-hover:scale-105 transition duration-300">Hira Science Academy</span>
+    <!-- HIRA:NAV (shared header — same on every page; links start with / so they work from any folder) -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-classes">Classes &amp; Notes</button>
+          <div class="dropdown dropdown-wide" id="dd-classes">
+            <div>
+              <p class="dropdown-title">Class 9 · Current Syllabus</p>
+              <ul>
+                <li><a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a></li>
+                <li><a href="/Mathematics-9th.html">Mathematics</a></li>
+                <li><a href="/Physics-9th.html">Physics</a></li>
+                <li><a href="/Chemistry-9th.html">Chemistry</a></li>
+                <li><a href="/Biology-9th.html">Biology</a></li>
+                <li><a href="/Islamiat-9th.html">Islamiat</a></li>
+                <li><a href="/9th-class-english-notes/">English</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Class 10 · 2026 Syllabus</p>
+              <ul>
+                <li><a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a></li>
+                <li><a href="/math10/">Mathematics</a></li>
+                <li><a href="/Physics-10th-New-2026.html">Physics</a></li>
+                <li><a href="/Chemistry-10th.html">Chemistry</a></li>
+                <li><a href="/Biology-10th.html">Biology</a></li>
+                <li><a href="/PakistanStudies-10th.html">Pakistan Studies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Study Help</p>
+              <ul>
+                <li><a href="/Math-9th-Definitions.html">Math 9 Definitions</a></li>
+                <li><a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a></li>
+                <li><a href="/physics-formulas.html">Physics Formulas</a></li>
+                <li><a href="/mathematics-formulas.html">Mathematics Formulas</a></li>
+                <li><a href="/physics-numericals.html">Physics Numericals</a></li>
+                <li><a href="/math-mistakes.html">Common Math Mistakes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-exams">Exam Prep</button>
+          <div class="dropdown dropdown-wide" id="dd-exams">
+            <div>
+              <p class="dropdown-title">Papers &amp; Schemes</p>
+              <ul>
+                <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+                <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+                <li><a href="/model-papers/9th-class/">Class 9 Model Papers</a></li>
+                <li><a href="/model-papers/10th-class/">Class 10 Model Papers</a></li>
+                <li><a href="/exam-strategies.html">Exam Strategies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Smart Syllabus 2027</p>
+              <ul>
+                <li><a href="/smart-syllabus/">All Smart Syllabus Pages</a></li>
+                <li><a href="/smart-syllabus/9th-class/">Class 9</a></li>
+                <li><a href="/smart-syllabus/10th-class/">Class 10</a></li>
+                <li><a href="/smart-syllabus/11th-class/index.html">Class 11 (1st Year)</a></li>
+                <li><a href="/smart-syllabus/12th-class/index.html">Class 12 (2nd Year)</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Board Updates</p>
+              <ul>
+                <li><a href="/punjab-board-exam-schedule/">Exam Schedule</a></li>
+                <li><a href="/punjab-board-admission-schedule-2026-27/">Admission Schedule 2026–27</a></li>
+                <li><a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a></li>
+                <li><a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-tools">Free Tools</button>
+          <div class="dropdown" id="dd-tools">
+            <ul>
+              <li><a href="/tools/"><strong>All Tools &amp; Calculators</strong></a></li>
+              <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+              <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+              <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+              <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+              <li><a href="/tools/quadratic-solver.html">Quadratic Solver</a></li>
+              <li><a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a></li>
+              <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-about">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-about">
+            <ul>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/mission.html">Our Mission</a></li>
+              <li><a href="/courses-details.html">Courses &amp; Fees</a></li>
+              <li><a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a></li>
+              <li><a href="/events.html">Events &amp; Workshops</a></li>
+              <li><a href="/contact.html"><strong>Contact Us</strong></a></li>
+              <li><a href="/student-portal.html"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg> Student Portal</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search all notes, tools and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/student-portal.html" class="btn btn-accent btn-sm portal-btn"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open main menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu: same sections as the desktop dropdowns, as tap-to-open groups -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Main navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/" class="m-link">Home</a>
+      <details class="m-group">
+        <summary>Class 9 Notes</summary>
+        <a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a>
+        <a href="/Mathematics-9th.html">Mathematics</a>
+        <a href="/Physics-9th.html">Physics</a>
+        <a href="/Chemistry-9th.html">Chemistry</a>
+        <a href="/Biology-9th.html">Biology</a>
+        <a href="/Islamiat-9th.html">Islamiat</a>
+        <a href="/9th-class-english-notes/">English</a>
+      </details>
+      <details class="m-group">
+        <summary>Class 10 Notes</summary>
+        <a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a>
+        <a href="/math10/">Mathematics</a>
+        <a href="/Physics-10th-New-2026.html">Physics</a>
+        <a href="/Chemistry-10th.html">Chemistry</a>
+        <a href="/Biology-10th.html">Biology</a>
+        <a href="/PakistanStudies-10th.html">Pakistan Studies</a>
+      </details>
+      <details class="m-group">
+        <summary>Exam Prep</summary>
+        <a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a>
+        <a href="/pairing-scheme.html">Pairing Scheme 2027</a>
+        <a href="/model-papers/9th-class/">Class 9 Model Papers</a>
+        <a href="/model-papers/10th-class/">Class 10 Model Papers</a>
+        <a href="/smart-syllabus/">Smart Syllabus 2027</a>
+        <a href="/punjab-board-exam-schedule/">Exam Schedule</a>
+        <a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a>
+        <a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a>
+      </details>
+      <details class="m-group">
+        <summary>Study Help</summary>
+        <a href="/Math-9th-Definitions.html">Math 9 Definitions</a>
+        <a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a>
+        <a href="/physics-formulas.html">Physics Formulas</a>
+        <a href="/mathematics-formulas.html">Mathematics Formulas</a>
+        <a href="/physics-numericals.html">Physics Numericals</a>
+        <a href="/math-mistakes.html">Common Math Mistakes</a>
+      </details>
+      <details class="m-group">
+        <summary>Free Tools</summary>
+        <a href="/tools/"><strong>All Tools &amp; Calculators</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <a href="/blog.html" class="m-link">Blog</a>
+      <details class="m-group">
+        <summary>Academy</summary>
+        <a href="/about.html">About Us</a>
+        <a href="/mission.html">Our Mission</a>
+        <a href="/courses-details.html">Courses &amp; Fees</a>
+        <a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a>
+        <a href="/events.html">Events &amp; Workshops</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/student-portal.html" class="btn btn-accent"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
+    </div>
+  </nav>
+  <!-- /HIRA:NAV -->
+</header>
+
+<div class="ab ip-body">
+<!-- ===== HERO ===== -->
+<section class="hd ab-hero ip-left">
+  <div class="ab-wrap">
+    <nav class="ip-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span aria-current="page">Terms of service</span></nav>
+    <h1>Terms of service</h1>
+    <p class="ip-sub"><strong>User agreement</strong> and conditions for using <strong>Hira Science Academy</strong> educational resources</p>
+    <span class="ip-dates"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Last updated: <strong>August 18, 2026</strong></span>
+  </div>
+</section>
+
+<!-- ===== DOCUMENT ===== -->
+<section class="ab-sec">
+  <div class="ab-wrap ip-doc">
+    <details class="ip-toc" open>
+      <summary>On this page<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <ol>
+        <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#content">1. Use of content</a></li>
+        <li><a href="#responsibilities">2. User responsibilities</a></li>
+        <li><a href="#intellectual">3. Intellectual property</a></li>
+        <li><a href="#disclaimer">4. Accuracy disclaimer</a></li>
+        <li><a href="#liability">5. Limitation of liability</a></li>
+        <li><a href="#accounts">6. User accounts</a></li>
+        <li><a href="#modifications">7. Changes to these terms</a></li>
+        <li><a href="#governing">8. Governing law</a></li>
+        <li><a href="#contact">9. Contact information</a></li>
+      </ol>
+    </details>
+
+    <article class="ip-paper">
+      <div class="ip-part" id="welcome">
+        <h2>Welcome to Hira Science Academy</h2>
+        <p>Welcome to <strong>Hira Science Academy</strong> (<a href="https://hiraacademy.com.pk">https://hiraacademy.com.pk</a>). By accessing or using our website, you agree to these terms. If you do not agree, please discontinue using our services.</p>
+        <p>These Terms of Service are an agreement between you and Hira Science Academy. Please read them before using our website.</p>
+      </div>
+
+      <div class="ip-part" id="content">
+        <h2><span class="ab-step-no">1</span>Use of content</h2>
+        <p>Content on this site — notes, images, solved examples, and other original educational material — is intended for <strong>learning and teaching purposes</strong>.</p>
+        <div class="ip-note ok"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg><p>Personal academic use permitted</p></div>
+        <ul>
+          <li><strong>Permitted:</strong> Viewing, downloading, and printing our original resources for personal study and teaching</li>
+          <li><strong>Not Permitted:</strong> Reproducing, redistributing, selling, or modifying our original content without prior written consent</li>
+          <li><strong>Not Permitted:</strong> Using our original content for commercial purposes without explicit authorization</li>
+        </ul>
+        <p style="margin-top:12px">Some pages on this site reference or provide access to third-party material, such as official textbooks or board publications. That material is not owned by Hira Science Academy — see Section 3 for how we distinguish our own content from third-party content.</p>
+      </div>
+
+      <div class="ip-part" id="responsibilities">
+        <h2><span class="ab-step-no">2</span>User responsibilities</h2>
+        <p>You agree to use the website responsibly and in accordance with applicable law.</p>
+        <ul>
+          <li><strong>Do Not:</strong> Engage in activities that could harm, disrupt, or misuse the platform</li>
+          <li><strong>Do Not:</strong> Attempt unauthorized access to systems or data</li>
+          <li><strong>Do Not:</strong> Spam, harass, or interfere with other users' access to educational materials</li>
+          <li><strong>Do Not:</strong> Upload or distribute harmful content, viruses, or malware</li>
+          <li><strong>Do Not:</strong> Use the platform for illegal or unethical purposes</li>
+        </ul>
+        <div class="ip-note warn"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p>Violations may result in restricted access to our website</p></div>
+      </div>
+
+      <div class="ip-part" id="intellectual">
+        <h2><span class="ab-step-no">3</span>Intellectual property &amp; third-party material</h2>
+        <p>This site contains two categories of material, and it's important to keep them separate:</p>
+        <ul>
+          <li><strong>Hira Academy original content:</strong> notes, explanations, solved examples, and MCQs written by our own faculty (Muhammad Tayyab, MSc Mathematics; Mirza Abid Shabbir Mughal, M.Phil Chemistry) based on their own teaching. This original content belongs to Hira Science Academy.</li>
+          <li><strong>Official / third-party content:</strong> where a page references or links to official textbooks, board syllabus documents, or past papers, that material belongs to its original publisher or board (e.g. the relevant Punjab Curriculum &amp; Textbook Board or BISE). We do not claim ownership of it.</li>
+        </ul>
+        <p style="margin-top:12px"><strong>Note on redistribution rights:</strong> where third-party material (such as textbook PDFs or past papers) is hosted directly on this site rather than only linked, we have not independently verified formal redistribution permission from the original publisher for every such file. This is marked here as <strong>requiring review</strong>, and we will remove or replace any file on request from the rights holder.</p>
+        <p>The Hira Science Academy name and logo are used to identify our website and services; we are not claiming they are registered trademarks. Unauthorized use of our original content is not permitted.</p>
+      </div>
+
+      <div class="ip-part" id="disclaimer">
+        <h2><span class="ab-step-no">4</span>Educational &amp; accuracy disclaimer</h2>
+        <p>Our resources are prepared carefully to support learning and revision, but they are provided <strong>"as is"</strong> and <strong>"as available,"</strong> without warranty of any kind. In particular:</p>
+        <ul>
+          <li><strong>No guaranteed outcomes:</strong> we do not guarantee specific exam results, marks, admission, or any other outcome from using our resources</li>
+          <li><strong>Accuracy:</strong> we do not warrant that our notes and materials are fully complete, error-free, or identical to the latest official syllabus at all times</li>
+          <li><strong>Verify with official sources:</strong> please confirm the current official syllabus, exam dates, and board announcements directly with the relevant BISE or the Punjab Curriculum &amp; Textbook Board — Hira Science Academy is an independent educational resource, not an official board authority</li>
+          <li><strong>Availability:</strong> we do not guarantee uninterrupted or error-free access to the website</li>
+          <li><strong>Third-Party Links:</strong> we are not responsible for the content or practices of linked external websites</li>
+        </ul>
+      </div>
+
+      <div class="ip-part" id="liability">
+        <h2><span class="ab-step-no">5</span>Limitation of liability</h2>
+        <p>To the extent permitted by law, Hira Science Academy is not liable for damages arising from your use of, or inability to use, this website.</p>
+        <ul>
+          <li><strong>Direct Damages:</strong> we are not liable for direct losses resulting from use of our content</li>
+          <li><strong>Indirect Damages:</strong> we are not liable for consequential, incidental, or special damages</li>
+          <li><strong>Data Loss:</strong> we are not responsible for data loss or corruption on your own devices</li>
+        </ul>
+        <div class="ip-note no"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p>Some jurisdictions do not allow limitations on implied warranties — these limitations may not apply to you</p></div>
+      </div>
+
+      <div class="ip-part" id="accounts">
+        <h2><span class="ab-step-no">6</span>User accounts (future)</h2>
+        <p>Hira Science Academy does not currently require user accounts to access educational resources. All content is freely available without registration.</p>
+        <p>If we introduce accounts in the future, additional terms will apply, including account security responsibilities and how any account data would be used, in line with our Privacy Policy at that time.</p>
+      </div>
+
+      <div class="ip-part" id="modifications">
+        <h2><span class="ab-step-no">7</span>Modifications to terms</h2>
+        <p>We may update these Terms of Service from time to time. Changes will be posted on this page with a revised "Last updated" date. Continued use of the site after a change indicates acceptance of the updated terms.</p>
+      </div>
+
+      <div class="ip-part" id="governing">
+        <h2><span class="ab-step-no">8</span>Governing law</h2>
+        <p>These terms are governed by the laws of <strong>Pakistan</strong>. Disputes arising from these terms are subject to the courts of <strong>Punjab, Pakistan</strong>.</p>
+      </div>
+
+      <div class="ip-part" id="contact">
+        <h2><span class="ab-step-no">9</span>Contact information</h2>
+        <p>For any questions about these terms, please contact us:</p>
+        <dl class="ip-rows">
+          <div><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><dt>Email</dt><dd><a href="mailto:tayyabgchs@gmail.com">tayyabgchs@gmail.com</a></dd></span></div>
+          <div><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><dt>WhatsApp (chat only)</dt><dd><a href="https://wa.me/923007242631" target="_blank" rel="noopener">0300-7242631</a><br><span class="ab-meta" style="font-size:13px">Text messages only. No voice calls, video calls or voice notes.</span></dd></span></div>
+          <div><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><dt>Address</dt><dd>Near Masjid Usman Ghani, Model Town, Daska, Punjab, Pakistan</dd></span></div>
+          <div><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><dt>Response time</dt><dd>We aim to respond to inquiries within 2-3 business days.</dd></span></div>
+        </dl>
+      </div>
+
+      <div class="ip-end">
+        <a href="index.html" class="ab-btn ab-btn-alt"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Back to home</a>
+        <a href="privacy-policy.html" class="ab-btn ab-btn-alt"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><polyline points="9 12 11 14 15 10"/></svg>Privacy policy</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== FAQ (same accordion as the blog pages) ===== -->
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14" aria-labelledby="faq-heading">
+<h2 class="fx-title" id="faq-heading">Frequently asked questions about terms of service</h2>
+<p class="fx-sub">Tap a question to see the answer.</p>
+<div class="fx-list">
+<details class="fx-item" open><summary><span class="fx-n" aria-hidden="true">1</span><span class="fx-q">Can I download and print resources for personal use?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Yes, you may view, download, and print our original resources for personal study and teaching. You may not redistribute or sell them.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">2</span><span class="fx-q">Can I share your notes with other students?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>You may share links to our website or individual resource pages. Please don't copy or redistribute our original content elsewhere without permission.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">3</span><span class="fx-q">Is everything on the site original Hira Academy content?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>No. Our notes, explanations, and MCQs are original. Where pages reference official textbooks or board publications, that material belongs to its original publisher — see Section 3.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">4</span><span class="fx-q">Do you guarantee exam results if I use your notes?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>No. Our resources are meant to support learning and revision, but we cannot guarantee specific marks, results, or admission outcomes.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">5</span><span class="fx-q">Do you collect personal data from users?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>We do not collect personal information unless you voluntarily provide it (e.g., through our Contact form). See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">6</span><span class="fx-q">How often are these terms updated?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>We update these terms when our practices change. The current revision date is shown at the top of this page.</p></div></details>
+<details class="fx-item"><summary><span class="fx-n" aria-hidden="true">7</span><span class="fx-q">Who do I contact for questions about these terms?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Please contact us at <a href="mailto:tayyabgchs@gmail.com">tayyabgchs@gmail.com</a>.</p></div></details>
+</div>
+</section>
+
+<script>
+/* Contents list: close on phones, mark the section in view */
+(function () {
+  var toc = document.querySelector('.ip-toc');
+  if (!toc) return;
+  if (window.matchMedia('(max-width: 1023px)').matches) toc.removeAttribute('open');
+  var links = toc.querySelectorAll('a[href^="#"]');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.ip-part[id]').forEach(function (s) { io.observe(s); });
+})();
+</script>
+
+<!-- Internal links (accordion) -->
+<section class="ab-sec">
+  <div class="ab-wrap">
+    <details class="ab-more ab-card" style="padding:0">
+      <summary>Explore all learning resources (Class 9, 10 and more)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="ab-more-body">
+        <h2 style="font-size:20px">Learning resources for every class</h2>
+        <p class="ab-lead" style="margin-bottom:20px">Notes, definitions, pairing schemes and model papers, all in one place.</p>
+        <div class="ab-grid ab-g3">
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h3>Class 9 resources</h3></div><nav aria-label="Class 9 Resources"><ul class="ab-list"><li><a href="Mathematics-9th.html">Mathematics notes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Physics-9th.html">Physics notes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Chemistry-9th.html">Chemistry notes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Biology-9th.html">Biology notes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Islamiat-9th.html">Islamiat notes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="smart-reduced-syllabus-grade9-mathematics-2026.html">Smart reduced syllabus<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></nav></article>
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><h3>Class 10 resources</h3></div><nav aria-label="Class 10 Resources"><ul class="ab-list"><li><a href="class-10-maths-notes.html">Mathematics notes (2026)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Physics-10th-New-2026.html">Physics notes (2026)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Chemistry-10th.html">Chemistry notes (2026)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Biology-10th.html">Biology notes (2026)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="PakistanStudies-10th.html">Pakistan Studies (2026)<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></nav></article>
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><h3>Special resources</h3></div><ul class="ab-list"><li><a href="physics-numericals.html">Physics numericals<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="math-mistakes.html">Common maths mistakes<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="physics-formulas.html">Physics formulas<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="pairing-scheme.html">Pairing scheme<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="blog.html">Study blog<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></article>
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><h3>Quick links</h3></div><ul class="ab-list"><li><a href="courses-details.html">Courses overview<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="contact.html">Contact us<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="about.html">About us<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="student-portal.html">Student portal<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></article>
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><h3>Definitions and key resources</h3></div><ul class="ab-list"><li><a href="Math-9th-Definitions.html">Math 9 definitions<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="Physics-9th-Definitions.html">Physics 9 definitions<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="class9-math-pairing-scheme.html">Math pairing scheme<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="grade9-physics-pairing-scheme-2026.html">Physics pairing scheme<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="grade9-mathematics-model-paper-2026.html">Model paper 2026<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></article>
+          <article class="ab-card"><div class="ab-ihead"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg><h3>Support and policies</h3></div><ul class="ab-list"><li><a href="terms.html">Terms of service<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="privacy-policy.html">Privacy policy<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li><a href="about.html">About and contact ownership<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul></article>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+</div><!-- /.ab -->
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Science Academy</span>
         </a>
-      </div>
-      <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-        <a href="index.html#home" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Home</a>
-        <a href="index.html#notes" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Notes</a>
-        <a href="index.html#courses" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Courses</a>
-        <a href="index.html#features" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Features</a>
-        <a href="index.html#tools" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium whitespace-nowrap">Tools &amp; Calculators</a>
-        <a href="index.html#blog-preview" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Blog</a>
-        <a href="index.html#contact" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Contact</a>
-        <a href="student-portal.html" class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition-all transform hover:scale-105">🎓 Student Portal</a>
-      </div>
-      <div class="flex items-center md:hidden">
-        <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100 focus:outline-none">
-          <span class="sr-only">Open main menu</span>
-          <svg class="block h-6 w-6" id="menu-icon-open" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg class="hidden h-6 w-6" id="menu-icon-close" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl">
-    <div class="px-4 pt-2 pb-6 space-y-1">
-      <a href="index.html#home" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Home</a>
-      <a href="index.html#notes" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Notes</a>
-      <a href="index.html#courses" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Courses</a>
-      <a href="index.html#features" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Features</a>
-      <a href="index.html#tools" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 whitespace-nowrap">Tools &amp; Calculators</a>
-      <a href="index.html#blog-preview" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Blog</a>
-      <a href="index.html#contact" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600">Contact</a>
-      <div class="pt-4"><a href="student-portal.html" class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400">🎓 Student Portal</a></div>
-    </div>
-  </div>
-</nav>
-
-<section class="relative bg-gradient-to-r from-primary-700 via-secondary-700 to-primary-800 text-white py-16 lg:py-20 overflow-hidden">
-  <div class="absolute inset-0 opacity-10 pattern-bg"></div>
-  <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
-    <div class="text-5xl mb-4">📜</div>
-    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">Terms of Service</h1>
-    <p class="text-xl text-primary-100 max-w-3xl mx-auto"><strong>User agreement</strong> and conditions for using <strong>Hira Science Academy</strong> educational resources</p>
-    <p class="text-sm text-primary-200 mt-4 text-center">
-  Last updated: <strong>August 18, 2026</strong>
-</p>
-  </div>
-</section>
-
-<section class="max-w-4xl mx-auto px-4 py-12">
-  <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-gray-100">
-
-    <div class="mb-8 pb-8 border-b border-gray-200">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">Welcome to Hira Science Academy</h2>
-      <p class="text-gray-700 leading-relaxed">
-        Welcome to <strong>Hira Science Academy</strong> (<a href="https://hiraacademy.com.pk" class="text-primary-600 font-semibold hover:underline">https://hiraacademy.com.pk</a>). By accessing or using our website, you agree to these terms. If you do not agree, please discontinue using our services.
-      </p>
-      <p class="text-gray-700 leading-relaxed mt-3">These Terms of Service are an agreement between you and Hira Science Academy. Please read them before using our website.</p>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="content">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Use of Content</h2>
-      <p class="text-gray-700 leading-relaxed">Content on this site — notes, images, solved examples, and other original educational material — is intended for <strong>learning and teaching purposes</strong>.</p>
-      <div class="bg-green-50 rounded-xl p-4 border border-green-200 mt-3">
-        <p class="text-green-800 text-sm font-medium">✅ Personal academic use permitted</p>
-      </div>
-      <ul class="list-disc pl-6 mt-3 space-y-2 text-gray-700">
-        <li><strong>Permitted:</strong> Viewing, downloading, and printing our original resources for personal study and teaching</li>
-        <li><strong>Not Permitted:</strong> Reproducing, redistributing, selling, or modifying our original content without prior written consent</li>
-        <li><strong>Not Permitted:</strong> Using our original content for commercial purposes without explicit authorization</li>
-      </ul>
-      <p class="text-gray-700 leading-relaxed mt-3">
-        Some pages on this site reference or provide access to third-party material, such as official textbooks or board publications. That material is not owned by Hira Science Academy — see Section 3 for how we distinguish our own content from third-party content.
-      </p>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="responsibilities">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">2. User Responsibilities</h2>
-      <p class="text-gray-700 leading-relaxed">You agree to use the website responsibly and in accordance with applicable law.</p>
-      <ul class="list-disc pl-6 mt-3 space-y-2 text-gray-700">
-        <li><strong>Do Not:</strong> Engage in activities that could harm, disrupt, or misuse the platform</li>
-        <li><strong>Do Not:</strong> Attempt unauthorized access to systems or data</li>
-        <li><strong>Do Not:</strong> Spam, harass, or interfere with other users' access to educational materials</li>
-        <li><strong>Do Not:</strong> Upload or distribute harmful content, viruses, or malware</li>
-        <li><strong>Do Not:</strong> Use the platform for illegal or unethical purposes</li>
-      </ul>
-      <div class="bg-yellow-50 rounded-xl p-4 border border-yellow-200 mt-3">
-        <p class="text-yellow-800 text-sm font-medium">⚠️ Violations may result in restricted access to our website</p>
-      </div>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="intellectual">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Intellectual Property & Third-Party Material</h2>
-      <p class="text-gray-700 leading-relaxed">
-        This site contains two categories of material, and it's important to keep them separate:
-      </p>
-      <ul class="list-disc pl-6 mt-3 space-y-2 text-gray-700">
-        <li><strong>Hira Academy original content:</strong> notes, explanations, solved examples, and MCQs written by our own faculty (Muhammad Tayyab, MSc Mathematics; Mirza Abid Shabbir Mughal, M.Phil Chemistry) based on their own teaching. This original content belongs to Hira Science Academy.</li>
-        <li><strong>Official / third-party content:</strong> where a page references or links to official textbooks, board syllabus documents, or past papers, that material belongs to its original publisher or board (e.g. the relevant Punjab Curriculum & Textbook Board or BISE). We do not claim ownership of it.</li>
-      </ul>
-      <p class="text-gray-700 leading-relaxed mt-3">
-        <strong>Note on redistribution rights:</strong> where third-party material (such as textbook PDFs or past papers) is hosted directly on this site rather than only linked, we have not independently verified formal redistribution permission from the original publisher for every such file. This is marked here as <strong>requiring review</strong>, and we will remove or replace any file on request from the rights holder.
-      </p>
-      <p class="text-gray-700 leading-relaxed mt-3">
-        The Hira Science Academy name and logo are used to identify our website and services; we are not claiming they are registered trademarks. Unauthorized use of our original content is not permitted.
-      </p>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="disclaimer">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Educational & Accuracy Disclaimer</h2>
-      <p class="text-gray-700 leading-relaxed">
-        Our resources are prepared carefully to support learning and revision, but they are provided <strong>"as is"</strong> and <strong>"as available,"</strong> without warranty of any kind. In particular:
-      </p>
-      <ul class="list-disc pl-6 mt-3 space-y-2 text-gray-700">
-        <li><strong>No guaranteed outcomes:</strong> we do not guarantee specific exam results, marks, admission, or any other outcome from using our resources</li>
-        <li><strong>Accuracy:</strong> we do not warrant that our notes and materials are fully complete, error-free, or identical to the latest official syllabus at all times</li>
-        <li><strong>Verify with official sources:</strong> please confirm the current official syllabus, exam dates, and board announcements directly with the relevant BISE or the Punjab Curriculum & Textbook Board — Hira Science Academy is an independent educational resource, not an official board authority</li>
-        <li><strong>Availability:</strong> we do not guarantee uninterrupted or error-free access to the website</li>
-        <li><strong>Third-Party Links:</strong> we are not responsible for the content or practices of linked external websites</li>
-      </ul>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="liability">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Limitation of Liability</h2>
-      <p class="text-gray-700 leading-relaxed">To the extent permitted by law, Hira Science Academy is not liable for damages arising from your use of, or inability to use, this website.</p>
-      <ul class="list-disc pl-6 mt-3 space-y-2 text-gray-700">
-        <li><strong>Direct Damages:</strong> we are not liable for direct losses resulting from use of our content</li>
-        <li><strong>Indirect Damages:</strong> we are not liable for consequential, incidental, or special damages</li>
-        <li><strong>Data Loss:</strong> we are not responsible for data loss or corruption on your own devices</li>
-      </ul>
-      <div class="bg-red-50 rounded-xl p-4 border border-red-200 mt-3">
-        <p class="text-red-800 text-sm font-medium">⚠️ Some jurisdictions do not allow limitations on implied warranties — these limitations may not apply to you</p>
-      </div>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="accounts">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">6. User Accounts (Future)</h2>
-      <p class="text-gray-700 leading-relaxed">Hira Science Academy does not currently require user accounts to access educational resources. All content is freely available without registration.</p>
-      <p class="text-gray-700 leading-relaxed mt-3">If we introduce accounts in the future, additional terms will apply, including account security responsibilities and how any account data would be used, in line with our Privacy Policy at that time.</p>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="modifications">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">7. Modifications to Terms</h2>
-      <p class="text-gray-700 leading-relaxed">We may update these Terms of Service from time to time. Changes will be posted on this page with a revised "Last updated" date. Continued use of the site after a change indicates acceptance of the updated terms.</p>
-    </div>
-
-    <div class="mb-8 pb-8 border-b border-gray-200 terms-section" id="governing">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">8. Governing Law</h2>
-      <p class="text-gray-700 leading-relaxed">These terms are governed by the laws of <strong>Pakistan</strong>. Disputes arising from these terms are subject to the courts of <strong>Punjab, Pakistan</strong>.</p>
-    </div>
-
-    <div class="terms-section" id="contact">
-      <h2 class="text-2xl font-bold text-gray-900 mb-4">9. Contact Information</h2>
-      <p class="text-gray-700 leading-relaxed">For any questions about these terms, please contact us:</p>
-      <div class="mt-4 bg-gray-50 rounded-xl p-6 border border-gray-200">
-        <p class="text-gray-700"><strong>Email:</strong> <a href="mailto:tayyabgchs@gmail.com" class="text-primary-600 font-semibold hover:underline">tayyabgchs@gmail.com</a></p>
-        <p class="text-gray-700 mt-2"><strong>Phone:</strong> <a href="tel:+923007242631" class="text-primary-600 font-semibold hover:underline">+92 300 7242631</a></p>
-        <p class="text-gray-700 mt-2"><strong>Address:</strong> Near Masjid Usman Ghani, Model Town, Daska, Punjab, Pakistan</p>
-        <p class="text-gray-700 mt-2"><strong>Response Time:</strong> We aim to respond to inquiries within 2-3 business days.</p>
-      </div>
-    </div>
-
-    <div class="mt-10 text-center pt-8 border-t border-gray-200">
-      <a href="index.html" class="inline-flex items-center bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all"><span class="mr-2">🏠</span> Back to Home</a>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-4xl mx-auto px-4 py-8">
-  <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">Frequently Asked Questions About Terms of Service</h2>
-  <div class="space-y-4">
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Can I download and print resources for personal use?</h3>
-      <p class="text-gray-700">Yes, you may view, download, and print our original resources for personal study and teaching. You may not redistribute or sell them.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Can I share your notes with other students?</h3>
-      <p class="text-gray-700">You may share links to our website or individual resource pages. Please don't copy or redistribute our original content elsewhere without permission.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Is everything on the site original Hira Academy content?</h3>
-      <p class="text-gray-700">No. Our notes, explanations, and MCQs are original. Where pages reference official textbooks or board publications, that material belongs to its original publisher — see Section 3.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Do you guarantee exam results if I use your notes?</h3>
-      <p class="text-gray-700">No. Our resources are meant to support learning and revision, but we cannot guarantee specific marks, results, or admission outcomes.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Do you collect personal data from users?</h3>
-      <p class="text-gray-700">We do not collect personal information unless you voluntarily provide it (e.g., through our Contact form). See our Privacy Policy for details.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">How often are these terms updated?</h3>
-      <p class="text-gray-700">We update these terms when our practices change. The current revision date is shown at the top of this page.</p>
-    </div>
-    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition">
-      <h3 class="text-lg font-semibold text-primary-700 mb-2">Who do I contact for questions about these terms?</h3>
-      <p class="text-gray-700">Please contact us at <a href="mailto:tayyabgchs@gmail.com" class="text-primary-600 font-semibold hover:underline">tayyabgchs@gmail.com</a>.</p>
-    </div>
-  </div>
-</section>
-<!-- 🧭 Internal Linking Section (Accordion Layout) -->
-<section class="max-w-7xl mx-auto px-6 pb-14">
-  <details class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 rounded-3xl shadow-xl p-6 border border-gray-200 transition-all">
-    <summary class="text-2xl md:text-3xl font-bold text-primary-700 cursor-pointer hover:text-primary-600 list-none flex items-center justify-center gap-3 text-center">
-      <span class="text-3xl">📚</span> Explore Complete Learning Resources (Class 9, 10 & More)
-    </summary>
-    
-    <div class="mt-8">
-      <h2 class="text-2xl font-bold text-center text-primary-700 mb-3 tracking-wide">Explore Learning Resources Across All Grades</h2>
-      <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">From structured grade notes to exam preparation material, find everything you need to progress academically—all organized for your ease.</p>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Class 9 Resources -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-blue-100 p-3 rounded-xl text-2xl mr-3">📘</span> Class 9 Resources</h3>
-          <nav aria-label="Class 9 Resources">
-            <ul class="space-y-4 text-sm">
-              <li><a href="Mathematics-9th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🔢</span>Mathematics Notes</a></li>
-              <li><a href="Physics-9th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">⚛️</span>Physics Notes</a></li>
-              <li><a href="Chemistry-9th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🧪</span>Chemistry Notes</a></li>
-              <li><a href="Biology-9th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🧬</span>Biology Notes</a></li>
-              <li><a href="Islamiat-9th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📿</span>Islamiat Notes</a></li>
-              <li><a href="smart-reduced-syllabus-grade9-mathematics-2026.html" class="text-primary-600 font-semibold hover:text-primary-700 inline-flex items-center mt-2"><span class="mr-2">📋</span>Smart Reduced Syllabus</a></li>
-            </ul>
-          </nav>
-        </article>
-
-        <!-- Class 10 Resources -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-indigo-100 p-3 rounded-xl text-2xl mr-3">📗</span> Class 10 Resources</h3>
-          <nav aria-label="Class 10 Resources">
-            <ul class="space-y-4 text-sm">
-              <li><a href="Mathematics-10th-New-2026.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🔢</span>Mathematics Notes (2026)</a></li>
-              <li><a href="Physics-10th-New-2026.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">⚛️</span>Physics Notes (2026)</a></li>
-              <li><a href="Chemistry-10th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🧪</span>Chemistry Notes (2026)</a></li>
-              <li><a href="Biology-10th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🧬</span>Biology Notes (2026)</a></li>
-              <li><a href="PakistanStudies-10th.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🇵🇰</span>Pakistan Studies (2026)</a></li>
-            </ul>
-          </nav>
-        </article>
-
-        <!-- Special Resources -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-amber-100 p-3 rounded-xl text-2xl mr-3">⭐</span> Special Resources</h3>
-          <ul class="space-y-4 text-sm">
-            <li><a href="physics-numericals.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📊</span>Physics Numericals</a></li>
-            <li><a href="math-mistakes.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">⚠️</span>Common Math Mistakes</a></li>
-            <li><a href="physics-formulas.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📝</span>Physics Formulas</a></li>
-            <li><a href="pairing-scheme.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📋</span>Pairing Scheme</a></li>
-            <li><a href="blog.html" class="text-primary-600 font-semibold hover:text-primary-700 inline-flex items-center mt-2"><span class="mr-2">📚</span>Study Blog</a></li>
-          </ul>
-        </article>
-
-        <!-- Quick Links -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-violet-100 p-3 rounded-xl text-2xl mr-3">🔗</span> Quick Links</h3>
-          <ul class="space-y-4 text-sm">
-            <li><a href="courses-details.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🎓</span>Courses Overview</a></li>
-            <li><a href="contact.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📞</span>Contact Us</a></li>
-            <li><a href="about.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">ℹ️</span>About Us</a></li>
-            <li><a href="student-portal.html" class="text-primary-600 font-semibold hover:text-primary-700 inline-flex items-center mt-2"><span class="mr-2">🚪</span>Student Portal</a></li>
-          </ul>
-        </article>
-
-        <!-- Definitions & Key Resources -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-cyan-100 p-3 rounded-xl text-2xl mr-3">📖</span> Definitions & Key Resources</h3>
-          <ul class="space-y-4 text-sm">
-            <li><a href="Math-9th-Definitions.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📘</span>Math 9 Definitions</a></li>
-            <li><a href="Physics-9th-Definitions.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">⚛️</span>Physics 9 Definitions</a></li>
-            <li><a href="grade9-math-pairing-scheme-2026.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📋</span>Math Pairing Scheme</a></li>
-            <li><a href="grade9-physics-pairing-scheme-2026.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📋</span>Physics Pairing Scheme</a></li>
-            <li><a href="grade9-mathematics-model-paper-2026.html" class="text-primary-600 font-semibold hover:text-primary-700 inline-flex items-center mt-2"><span class="mr-2">📄</span>Model Paper 2026</a></li>
-          </ul>
-        </article>
-
-        <!-- Support & Policies -->
-        <article class="bg-white rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
-          <h3 class="text-xl font-bold text-primary-600 mb-6 flex items-center"><span class="bg-red-100 p-3 rounded-xl text-2xl mr-3">🛡️</span> Support & Policies</h3>
-          <ul class="space-y-4 text-sm">
-            <li><a href="terms.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">📜</span>Terms of Service</a></li>
-            <li><a href="privacy-policy.html" class="hover:text-primary-600 transition inline-flex items-center"><span class="mr-2">🔒</span>Privacy Policy</a></li>
-            <li><a href="about.html" class="text-primary-600 font-semibold hover:text-primary-700 inline-flex items-center mt-2"><span class="mr-2">🎯</span>About & Contact Ownership</a></li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="mt-10 text-center">
-        <a href="/" class="inline-flex items-center bg-primary-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-primary-700 hover:shadow-xl transition-all"><span class="mr-3">🏠</span>Return to Homepage</a>
-      </div>
-    </div>
-  </details>
-</section>
-
-<footer class="bg-gradient-to-b from-blue-800 via-slate-900 to-black text-gray-100 shadow-2xl relative z-10 -mb-16">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-6">
-      <div class="lg:col-span-1">
-        <div class="flex flex-col items-center lg:items-start">
-          <a href="/" class="flex flex-col items-center lg:flex-row lg:items-start gap-3 group transition duration-300">
-            <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" />
-            <span class="text-xl font-bold bg-gradient-to-r from-cyan-300 to-white bg-clip-text text-transparent mt-2 lg:mt-0 text-center lg:text-left">Hira Science Academy</span>
+        <p>Quality subject-specialist teaching by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry), supporting students across all nine BISE boards of Punjab.</p>
+        <ul class="footer-contact">
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><a href="https://maps.app.goo.gl/A5hUiSMdjnsyn3CV8" target="_blank" rel="noopener noreferrer">Near Masjid Usman Ghani, Model Town, Daska</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer">0300-7242631 (WhatsApp chat only)</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span>Mon–Sat, 3:00–7:00 PM</span></li>
+        </ul>
+        <div class="socials">
+          <a href="https://web.facebook.com/HiraScienceAcademy.Daska" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.87v-6.99h-2.1v-2.88h2.1V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.3v1.57h2.3l-.37 2.88h-1.93v6.99A10 10 0 0 0 22 12z"/></svg>
           </a>
-        </div>
-        <p class="mt-4 text-sm text-blue-100 leading-relaxed text-center lg:text-left max-w-xs mx-auto lg:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students across all 9 BISE Punjab Boards and FBISE (Federal Board).</p>
-        <div class="mt-5 flex justify-center lg:justify-start space-x-6 text-blue-100">
-          <a href="https://web.facebook.com/HiraScienceAcademy.Daska" target="_blank" aria-label="Facebook" class="hover:text-white transition duration-300 hover:scale-110">
-            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.87v-6.99h-2.1v-2.88h2.1V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.3v1.57h2.3l-.37 2.88h-1.93v6.99A10 10 0 0 0 22 12z"/></svg>
+          <a href="https://www.instagram.com/hira.scienceacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.25 1.13 1.13 0 0 1 0-2.25Z"/></svg>
           </a>
-          <a href="https://www.instagram.com/hira.scienceacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-pink-300 transition duration-300 hover:scale-110">
-            <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.25 1.13 1.13 0 0 1 0-2.25Z"/></svg>
-          </a>
-          <a href="https://wa.me/923007242631" target="_blank" aria-label="WhatsApp" class="hover:text-green-300 transition duration-300 hover:scale-110">
-            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 2.4c-7.51 0-13.6 6.09-13.6 13.6 0 2.39.63 4.71 1.83 6.76L2 30l7.45-2.31c1.92 1.05 4.09 1.61 6.3 1.61h.01c7.51 0 13.6-6.09 13.6-13.6S23.51 2.4 16 2.4zm0 24.6c-1.89 0-3.75-.5-5.39-1.46l-.39-.23-4.42 1.37 1.43-4.29-.26-.41a11.17 11.17 0 01-1.73-6.01c0-6.2 5.04-11.24 11.24-11.24S27.24 9.8 27.24 16 22.2 27 16 27zm6.13-8.67c-.34-.17-2.01-.99-2.32-1.1-.31-.11-.54-.17-.76.17-.22.34-.88 1.1-1.08 1.32-.2.22-.4.25-.74.08-.34-.17-1.44-.53-2.75-1.69-1.02-.91-1.71-2.02-1.91-2.36-.2-.34-.02-.52.15-.69.16-.16.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.08-.17-.76-1.84-1.04-2.53-.27-.64-.54-.55-.76-.56l-.65-.01c-.23 0-.6.08-.91.4-.31.31-1.19 1.16-1.19 2.83s1.22 3.29 1.39 3.51c.17.22 2.39 3.65 5.8 5.12.81.35 1.44.56 1.93.71.81.26 1.54.22 2.12.14.65-.1 2.01-.82 2.3-1.61.28-.79.28-1.46.2-1.61-.08-.14-.31-.23-.65-.4z"/></svg>
+          <a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
           </a>
         </div>
       </div>
-      <div class="text-center lg:text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Programs</h3>
-        <ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start">
-          <li><a href="courses-details.html#class9" class="hover:text-cyan-300 transition">9th Class</a></li>
-          <li><a href="courses-details.html#class10" class="hover:text-cyan-300 transition">10th Class</a></li>
-          <li><a href="fsc-entry-test.html" class="hover:text-cyan-300 transition">F.Sc (Pre-Medical/Pre-Engineering)</a></li>
-          <li><a href="fsc-entry-test.html" class="hover:text-cyan-300 transition">Entry Test Preparation</a></li>
-        </ul>
-      </div>
-      <div class="text-center lg:text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Resources</h3>
-        <ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start">
-          <li><a href="blog.html" class="hover:text-cyan-300 transition">Study Tips & Blog</a></li>
-          <li><a href="career-services.html" class="hover:text-cyan-300 transition">Career Guidance</a></li>
-          <li><a href="student-portal.html" class="hover:text-cyan-300 transition">Student Portal</a></li>
-          <li><a href="alumni-network.html" class="hover:text-cyan-300 transition">Alumni Network</a></li>
-          <li><a href="events.html" class="hover:text-cyan-300 transition">Events & Workshops</a></li>
-        </ul>
-      </div>
-      <div class="text-center lg:text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Legal</h3>
-        <ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start">
-          <li><a href="terms.html" class="hover:text-cyan-300 transition">Terms of Service</a></li>
-          <li><a href="privacy-policy.html" class="hover:text-cyan-300 transition">Privacy Policy</a></li>
-          <li><a href="refund-policy.html" class="hover:text-cyan-300 transition">Refund Policy</a></li>
-          <li><a href="accessibility.html" class="hover:text-cyan-300 transition">Accessibility</a></li>
-        </ul>
-      </div>
-      <div class="text-center lg:text-left">
-        <h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">About</h3>
-        <ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start">
-          <li><a href="about.html" class="hover:text-cyan-300 transition">About Hira Academy</a></li>
-          <li><a href="mission.html" class="hover:text-cyan-300 transition">Our Mission</a></li>
-          <li><a href="contact.html" class="hover:text-cyan-300 transition">Contact Us</a></li>
-        </ul>
+
+      <div class="footer-links">
+        <div>
+          <h2>Study</h2>
+          <ul>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+            <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Programs</h2>
+          <ul>
+            <li><a href="/courses-details.html#class9">9th Class</a></li>
+            <li><a href="/courses-details.html#class10">10th Class</a></li>
+            <li><a href="/fsc-entry-test.html">F.Sc (Pre-Medical/Pre-Engineering)</a></li>
+            <li><a href="/fsc-entry-test.html">Entry Test Preparation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/career-services.html">Career Guidance</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
+            <li><a href="/alumni-network.html">Alumni Network</a></li>
+            <li><a href="/events.html">Events &amp; Workshops</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Hira Academy</a></li>
+            <li><a href="/mission.html">Our Mission</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/refund-policy.html">Refund Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-blue-400/20 pt-6">
-      <p class="text-center text-sm md:text-base text-blue-100 leading-relaxed">
-        &copy; 2026 Hira Science Academy. All rights reserved.<br>
-        Serving students across all 9 BISE Punjab Boards (Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal) and FBISE (Federal Board).
-      </p>
-    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Serving students across all 9 BISE Punjab Boards (Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal).</p>
   </div>
 </footer>
 
-<a href="https://wa.me/923007242631?text=Hello%20I%20have%20a%20question%20about%20the%20terms%20of%20service" target="_blank" class="fixed bottom-6 left-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl hover:shadow-2xl transition-all z-50 animate-pulse flex items-center justify-center" aria-label="Chat on WhatsApp">
-  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6" viewBox="0 0 16 16"><path d="M13.601 2.326A7.919 7.919 0 0 0 8.005.002C3.594.002.002 3.594.002 8.003a7.93 7.93 0 0 0 1.098 4.05L0 16l4.104-1.079a7.92 7.92 0 0 0 3.9 1.012h.003c4.41 0 8.002-3.593 8.002-8.002a7.919 7.919 0 0 0-2.408-5.605zm-5.596 12.8h-.002a6.69 6.69 0 0 1-3.4-.935l-.244-.145-2.432.64.65-2.374-.158-.244a6.69 6.69 0 0 1-1.016-3.57c0-3.693 3.004-6.698 6.7-6.698a6.62 6.62 0 0 1 4.719 1.954 6.622 6.622 0 0 1 1.946 4.716c0 3.695-3.005 6.698-6.698 6.698zm3.727-4.975c-.202-.101-1.19-.589-1.374-.656-.184-.067-.318-.101-.451.101-.134.202-.517.655-.635.788-.117.134-.234.151-.436.051-.202-.101-.852-.314-1.623-1a6.533 6.533 0 0 1-1.21-1.501c-.134-.202-.014-.312.086-.413.088-.087.202-.234.303-.351.102-.117.135-.202.202-.336.067-.134.034-.252-.017-.353-.051-.101-.451-1.088-.618-1.488-.166-.4-.334-.347-.451-.354l-.386-.007c-.134 0-.353.05-.538.252-.184.202-.707.688-.707 1.675 0 .988.723 1.943.825 2.078.101.134 1.425 2.175 3.453 3.047.483.209.859.334 1.154.428.484.152.927.131 1.275.08.389-.058 1.19-.487 1.359-.958.168-.47.168-.873.118-.957-.05-.084-.184-.133-.386-.234z"/></svg>
+<a href="https://wa.me/923007242631?text=Assalam-o-Alaikum%2C%20I%20want%20information%20about%20admission%20at%20Hira%20Science%20Academy."
+   target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="Chat with Hira Science Academy on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
 </a>
 
-<div class="back-to-top" id="backToTop">↑</div>
+<button type="button" id="to-top" class="to-top" aria-label="Back to top">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const menuIconOpen = document.getElementById('menu-icon-open');
-  const menuIconClose = document.getElementById('menu-icon-close');
-  if(mobileMenuButton) {
-    mobileMenuButton.addEventListener('click', function() {
-      const isExpanded = mobileMenu.classList.toggle('hidden');
-      if(menuIconOpen && menuIconClose) { menuIconOpen.classList.toggle('hidden'); menuIconClose.classList.toggle('hidden'); }
-      this.setAttribute('aria-expanded', !isExpanded);
-    });
-  }
-  document.querySelectorAll('#mobile-menu .nav-link').forEach(link => {
-    link.addEventListener('click', function() {
-      mobileMenu.classList.add('hidden');
-      if(menuIconOpen && menuIconClose) { menuIconOpen.classList.remove('hidden'); menuIconClose.classList.add('hidden'); }
-    });
-  });
-  const backToTop = document.getElementById('backToTop');
-  if(backToTop) {
-    window.addEventListener('scroll', function() {
-      if(window.pageYOffset > 300) backToTop.classList.add('show'); else backToTop.classList.remove('show');
-    });
-    backToTop.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  }
-});
-</script>
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-labelledby="site-search-title" data-pagefind-ignore hidden>
+  <div class="site-search-panel">
+    <div class="site-search-head">
+      <h2 id="site-search-title">Search Hira Science Academy</h2>
+      <button type="button" class="site-search-close" id="site-search-close">Close (Esc)</button>
+    </div>
+    <div id="pf-search"></div>
+  </div>
+</div>
+
 <script src="/assets/js/ads-injector.js" defer></script>
+<script src="/site-search.js" defer></script>
+<script src="js/hira.js" defer></script>
 </body>
 </html>
