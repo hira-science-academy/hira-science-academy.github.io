@@ -222,3 +222,13 @@ main, article { overflow-wrap: break-word; }
 @media (min-width: 768px)  { .hidden.md\:block { display: block !important; } .hidden.md\:flex { display: flex !important; } }
 @media (min-width: 1024px) { .hidden.lg\:block { display: block !important; } .hidden.lg\:flex { display: flex !important; } }
 @media (min-width: 1280px) { .hidden.xl\:block { display: block !important; } .hidden.xl\:flex { display: flex !important; } }
+
+/* Graph paper in the blog page banner (blog.html), same as the home page, posts and calculators; static */
+.hd:not(footer):not(.art-hero)::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(37, 99, 235, .10) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, .10) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(90% 100% at 70% 20%, #000 45%, transparent 90%);
+          mask-image: radial-gradient(90% 100% at 70% 20%, #000 45%, transparent 90%);
+}
+.hd:not(footer):not(.art-hero) > :not(.absolute) { position: relative; z-index: 1; }
