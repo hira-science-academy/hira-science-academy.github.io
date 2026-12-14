@@ -72,298 +72,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <!-- MathJax for LaTeX equations -->
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Poppins', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            primary: { 50:'#faf5ff', 100:'#f3e8ff', 200:'#e9d5ff', 300:'#d8b4fe', 400:'#c084fc', 500:'#a855f7', 600:'#9333ea', 700:'#7e22ce', 800:'#6b21a8', 900:'#581c87' },
-            purple: { 50:'#faf5ff', 100:'#f3e8ff', 200:'#e9d5ff', 300:'#d8b4fe', 400:'#c084fc', 500:'#a855f7', 600:'#9333ea', 700:'#7e22ce', 800:'#6b21a8', 900:'#581c87' }
-          }
-        }
-      }
-    };
-  </script>
 
-  <style>
-    body {
-      font-family: 'Inter', 'Poppins', sans-serif;
-      background: #f1f5f9;
-      color: #1f2937;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    .card-hover {
-      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    }
-    .card-hover:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 25px 35px -12px rgba(147, 51, 234, 0.25);
-      border-color: #9333ea;
-    }
-    .gradient-hero {
-      background: linear-gradient(135deg, #0f0a1a 0%, #1a0f2a 40%, #1a0f2e 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .gradient-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.15), transparent 60%), radial-gradient(circle at 80% 70%, rgba(147, 51, 234, 0.08), transparent 50%);
-      pointer-events: none;
-    }
-    .gradient-hero::after {
-      content: '';
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: rgba(168, 85, 247, 0.05);
-      pointer-events: none;
-    }
-    .glass-badge {
-      background: rgba(147, 51, 234, 0.25);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      transition: all 0.3s ease;
-    }
-    .glass-badge:hover {
-      background: rgba(147, 51, 234, 0.35);
-      transform: scale(1.05);
-    }
-    .hero-title {
-      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-    .hero-tag {
-      transition: all 0.3s ease;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      color: #e2e8f0;
-    }
-    .hero-tag:hover {
-      background: rgba(168, 85, 247, 0.15);
-      transform: translateY(-2px);
-      border-color: rgba(168, 85, 247, 0.4);
-    }
-    .resource-card {
-      scroll-margin-top: 90px;
-    }
-    .student-portal-blink {
-      animation: portalPulse 1.8s infinite ease-in-out;
-    }
-    @keyframes portalPulse {
-      0% { box-shadow: 0 0 0px rgba(250,204,21,0.6); }
-      50% { box-shadow: 0 0 18px rgba(250,204,21,0.9); }
-      100% { box-shadow: 0 0 0px rgba(250,204,21,0.6); }
-    }
-    .back-to-top {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 50px;
-      height: 50px;
-      background: linear-gradient(135deg, #581c87, #9333ea);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      transition: all 0.3s ease;
-      z-index: 1000;
-    }
-    .back-to-top:hover {
-      transform: translateY(-3px);
-      background: linear-gradient(135deg, #581c87, #7e22ce);
-      box-shadow: 0 6px 25px rgba(147, 51, 234, 0.3);
-    }
-    .back-to-top.show {
-      display: flex;
-    }
-    .reading-progress-container {
-      position: fixed;
-      top: 80px;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: #e2e8f0;
-      z-index: 1001;
-    }
-    .reading-progress-bar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #9333ea, #c084fc);
-      transition: width 0.1s ease-out;
-    }
-    @media (max-width: 768px) {
-      .reading-progress-container { top: 64px; }
-    }
-    .card-text-justify {
-      text-align: justify;
-    }
-    .equation-bg {
-      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
-      border: 1px solid #e9d5ff;
-    }
-
-    .resource-card-top {
-      padding: 28px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      border-bottom: 1px solid #f0f0f0;
-    }
-    .card-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-      background: rgba(147, 51, 234, 0.15);
-      color: #9333ea;
-    }
-    .hero-syllabus-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 99px;
-      padding: 5px 18px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #d8b4fe;
-      margin-bottom: 20px;
-    }
-    .hero-badge-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #a855f7;
-      display: inline-block;
-    }
-    .hero-chapter-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: #d8b4fe;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .hero-divider {
-      width: 48px; height: 2px;
-      background: rgba(168, 85, 247, 0.4);
-      border-radius: 99px;
-      margin: 0 auto 24px;
-    }
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      margin-top: 36px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 28px;
-    }
-    .hero-stat {
-      flex: 1;
-      max-width: 140px;
-      text-align: center;
-      padding: 0 20px;
-    }
-    .hero-stat + .hero-stat {
-      border-left: 1px solid rgba(255,255,255,0.06);
-    }
-    .hero-stat-num {
-      display: block;
-      font-size: 26px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #ffffff, #d8b4fe);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-stat-lbl {
-      display: block;
-      font-size: 11px;
-      color: #d8b4fe;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-top: 3px;
-    }
-    .resource-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(147, 51, 234, 0.15);
-      transition: all 0.3s ease;
-    }
-    .resource-card:hover {
-      background: rgba(255, 255, 255, 0.95);
-      border-color: rgba(147, 51, 234, 0.4);
-      box-shadow: 0 20px 40px rgba(147, 51, 234, 0.15);
-    }
-    .resource-card .card-badge {
-      background: rgba(147, 51, 234, 0.12);
-      color: #9333ea;
-    }
-    .resource-card .icon-wrapper {
-      background: rgba(147, 51, 234, 0.08);
-      transition: all 0.3s ease;
-    }
-    .resource-card:hover .icon-wrapper {
-      background: rgba(147, 51, 234, 0.2);
-    }
-    .resource-card .icon-wrapper svg {
-      color: #9333ea;
-    }
-
-    /* ===== AdSense: label, right rail (desktop grid) and in-content units (mobile/tablet) ===== */
-    .ad-label{display:flex;align-items:center;gap:.6rem;margin:0 0 .45rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase;white-space:nowrap;color:#475569}
-    .ad-label::before,.ad-label::after{content:"";flex:1;height:1px;background:#cbd5e1}
-    .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
-    .ad-inline-holder:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label,
-    .rail-sticky:has(ins.adsbygoogle[data-ad-status="unfilled"]) .ad-label{display:none}
-    .page-grid{max-width:1500px;margin:0 auto}
-    .page-grid>main{min-width:0}
-    .rail-aside{display:none}
-    .rail-sticky{position:sticky;top:96px} /* clears 80px nav + 4px progress bar */
-    .rail-sticky .ad-label{font-size:.65rem;color:#9ca3af;letter-spacing:.1em;justify-content:center;margin-bottom:4px}
-    .rail-ad-box{width:300px;margin:0 auto;background:#f1f5f9;border-radius:8px;overflow:hidden}
-    .ad-inline-holder{display:block;clear:both;margin:2rem 0;padding:.5rem 0}
-    .ad-inline-holder .ad-box{display:block;width:100%;min-height:250px}
-    @media (min-width:1280px){
-      .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem;padding:0 2rem}
-      .rail-aside{display:block;margin-top:1.5rem;padding-bottom:1.5rem}
-      .ad-inline-holder{display:none}
-    }
-    @media print{.rail-aside,.ad-inline-holder{display:none !important}}
-    /* ===== Align breadcrumb with the content column when the ad rail is shown ===== */
-    @media (min-width:1280px){
-      .align-col{max-width:1500px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:2rem}
-      .align-col>*{min-width:0;width:100%}
-    }
-    /* hubs: keep the 3-column card grids at 2 columns while the ad rail narrows the content column (1280-1535px) */
-    @media (min-width:1280px) and (max-width:1535px){
-      .page-grid>main .lg\:grid-cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-  </style>
 
   <!-- Structured Data: CollectionPage -->
   <script type="application/ld+json">
@@ -521,586 +232,930 @@
     ]
   }
   </script>
+  <!-- v2 notes design (13 Dec 2026) -->
+  <link rel="stylesheet" href="/css/hira.css">
+  <link rel="stylesheet" href="/css/theme-deep.css">
+  <link rel="stylesheet" href="/css/theme-deep-tw.css">
+  <link rel="stylesheet" href="/css/blog-article.css">
+  <link rel="stylesheet" href="/css/blog-polish.css">
+  <style>
+/* Notes page parts (new). Everything else comes from the site's shared CSS files. */
+:root{--n-ink:#102a43;--n-ink2:#334155;--n-txt:#1e293b;--n-muted:#4b5a6e;--n-blue:#2563eb;--n-blue-d:#1d4ed8;--n-amber:#f59e0b;--n-line:#d5e0ee;--n-green:#15803d;--n-brown:#b45309;--n-teal:#0f766e;--n-mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+html{scroll-padding-top:calc(var(--header-h,64px) + 64px)}
+.n-preview{background:#102a43;color:#fff;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}
+.ico{flex:none;vertical-align:-.2em}
+.n-wrap{max-width:var(--art-max,1240px);margin:0 auto;padding:0 16px}
+@media(min-width:641px){.n-wrap{padding:0 24px}}
+.n-card{background:#fff;border:1px solid var(--n-line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -14px rgba(15,23,42,.18)}
+/* chapter tab bar: sticks under the site header, swipe on phones */
+.n-tabs{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:var(--header-h,64px);z-index:40}
+.n-tabs .n-wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.n-tabs .n-wrap::-webkit-scrollbar{display:none}
+.n-tabs .n-ch{flex:none;align-self:center;font:700 14px/1.2 Inter,system-ui,sans-serif;color:var(--n-ink);padding-right:12px;border-right:1px solid #e2e8f0;margin-right:4px;white-space:nowrap}
+.n-chm{display:none}
+@media(max-width:767px){.n-tabs .n-ch{display:none}.n-chm{display:block;padding:8px 16px 0;font:700 14px/1.3 Inter,system-ui,sans-serif;color:var(--n-ink)}}
+.n-tabs a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e2e8f0;font:600 14px/1 Inter,system-ui,sans-serif;color:var(--n-ink2) !important;text-decoration:none !important;background:#fff}
+.n-tabs a:hover{border-color:#93c5fd}
+.n-tabs a[aria-current]{background:var(--n-ink);border-color:var(--n-ink);color:#fff !important}
+/* PDF first */
+.n-pdfwrap{margin:0 0 4px}
+@media(min-width:1024px){.art-grid.art-keep{padding-top:24px !important}}
+.n-pdf{padding:14px}
+.n-lead{margin:2px 2px 14px !important;line-height:1.75;text-align:justify;color:var(--n-txt)}
+.n-inside{margin:0 0 12px}
+.n-inside b{display:block;color:var(--n-ink);font-size:16px;margin:2px 2px 8px}
+.n-inside ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.n-inside li{margin:0;padding:6px 11px;border-radius:999px;background:#fef3c7;border:1px solid #fde68a;color:#78350f;font-size:13.5px;line-height:1.3;text-align:left !important}
+.n-pdfbar{display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
+.n-pdfhead{display:flex;gap:12px;align-items:center;justify-content:center;min-width:0;text-align:center}
+.n-pdfhead>div{text-align:left}
+.n-pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.n-pdfhead b{display:block;color:var(--n-ink);font-size:16px}
+.n-pdfhead span{font-size:13.5px;color:var(--n-muted)}
+.n-pdfhead strong{color:var(--n-ink);font-weight:700}
+.art-stamp strong{font-weight:800}
+.n-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.n-acts .n-btn,.n-pdf .n-share a,.n-pdf .n-share button{width:100%;min-width:0;height:46px;min-height:46px;padding:0 10px;gap:8px;white-space:nowrap;font-size:15px;box-sizing:border-box;border-width:1px;border-style:solid}
+.n-pdf .n-share a,.n-pdf .n-share button{border-color:transparent}
+@media(max-width:400px){.n-acts .n-btn,.n-pdf .n-share a,.n-pdf .n-share button{font-size:14px;gap:6px}}
+
+.n-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px/1 Inter,system-ui,sans-serif;text-decoration:none !important;border:1px solid transparent;cursor:pointer}
+.n-btn-a{background:var(--n-amber);color:var(--n-ink) !important}
+.n-btn-a:hover{background:#d97706}
+.n-btn-o{background:#fff;color:var(--n-ink) !important;border-color:#cbd5e1}
+.n-btn-o:hover{border-color:var(--n-ink)}
+.n-frame{position:relative;height:78vh;min-height:460px;max-height:820px;border-radius:10px;overflow:hidden;background:#f1f5f9}
+.n-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:640px){.n-frame{height:70vh;min-height:420px}}
+/* ad placeholders (preview only: the real page keeps the real ad code) */
+.n-ad{margin:20px 0;text-align:center}
+.n-ad small{display:block;font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.n-ad>div{height:120px;border:1px dashed #cbd5e1;border-radius:10px;background:repeating-linear-gradient(45deg,#f8fafc 0 10px,#f1f5f9 10px 20px);display:grid;place-items:center;color:#64748b;font:500 13px/1.4 var(--n-mono)}
+.n-railstick{position:sticky;top:calc(var(--header-h,64px) + 72px);align-self:flex-start}
+@media(min-width:1024px) and (max-height:760px){.n-ad.n-rail-ad>div{height:250px !important}}
+.n-ad.n-rail-ad{margin:0}
+.n-ad.n-rail-ad>div{height:600px;width:300px;max-width:100%}
+/* intro */
+.n-intro{padding:18px}
+.n-intro p{margin:0;line-height:1.75;text-align:justify;color:var(--n-txt)}
+/* jump chips */
+.n-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.n-jump a{min-width:52px;min-height:40px;display:grid;place-items:center;padding:0 10px;border-radius:10px;background:#fff;border:1px solid var(--n-line);font:700 14px/1 var(--n-mono);color:var(--n-ink) !important;text-decoration:none !important}
+.n-jump a:hover{border-color:var(--n-brown);color:var(--n-brown) !important}
+.n-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.n-tools span{font-size:14px;color:var(--n-muted)}
+/* question cards: numericals amber-brown, examples teal */
+.n-q{border-top:4px solid var(--n-brown);padding:18px;margin-bottom:16px}
+.n-q.n-ex{border-top-color:var(--n-teal)}
+.n-qh{display:flex;gap:12px;align-items:flex-start}
+.n-badge{flex:none;font:700 13px/1 var(--n-mono);color:var(--n-brown);background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:7px 9px}
+.n-ex .n-badge{color:var(--n-teal);background:#ccfbf1;border-color:#5eead4}
+.n-qt{flex:1;min-width:0;overflow-x:auto;margin:0 !important;font-weight:600;color:var(--n-ink);line-height:1.7;text-align:justify}
+.n-show{margin-top:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink);font:700 14px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.n-show:hover{border-color:var(--n-ink)}
+.n-chev{transition:transform .2s}
+.n-sol{display:none;margin-top:14px;border-top:1px dashed #e2e8f0;padding-top:4px}
+.n-q.is-open .n-sol{display:block}
+.n-q.is-open .n-show .n-chev{transform:rotate(180deg)}
+.n-lbl{display:flex;align-items:center;gap:8px;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--n-muted);margin:16px 0 8px}
+.n-lbl::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.n-given{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:12px 14px;font-size:15px}
+.n-given span{min-width:0;overflow-x:auto}
+.n-given span:nth-child(odd){font-weight:700;color:var(--n-muted)}
+.n-find{margin:0 !important;font-size:15px}
+.n-formula{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;overflow-x:auto;color:var(--n-ink);font-size:15px}
+.n-step{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}
+.n-step mjx-container[display="true"]{text-align:left !important;margin:.4em 0 !important}
+@media(max-width:400px){.n-step mjx-container{font-size:90% !important}}
+.n-part{font-weight:700;color:var(--n-ink);margin:12px 0 2px !important}
+.n-sol p{margin:6px 0;font-size:15px}
+.n-ans{margin-top:16px;background:#ecfdf3;border:1px solid #86efac;border-radius:10px;padding:12px 14px;color:#14532d;font-weight:700;display:flex;gap:10px;align-items:flex-start;overflow-x:auto}
+.n-ans .ico{color:var(--n-green);margin-top:3px}
+/* formulas and tip */
+.n-flist{padding:4px 18px}
+.n-flist div{padding:12px 0;border-bottom:1px solid #eef2f7;overflow-x:auto}
+.n-flist div:last-child{border:0}
+.n-flist b{color:var(--n-ink)}
+.n-tip{padding:16px 18px;border-left:5px solid var(--n-amber);display:flex;gap:12px;margin-top:14px}
+.n-tip .ico{color:var(--n-brown);margin-top:2px}
+.n-tip p{margin:0 !important;line-height:1.75;text-align:justify}
+/* practise next */
+.n-pn{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.n-pn a{display:flex;gap:12px;align-items:center;padding:14px;text-decoration:none !important;color:var(--n-ink) !important;min-height:64px}
+.n-pn a:hover{border-color:var(--n-blue)}
+.n-pn b{display:block;font-size:15px}
+.n-pn small{color:var(--n-muted);font-size:13px}
+.c-blue{background:#dbeafe;color:var(--n-blue-d)}.c-green{background:#dcfce7;color:var(--n-green)}.c-brown{background:#fef3c7;color:var(--n-brown)}.c-teal{background:#ccfbf1;color:var(--n-teal)}.c-navy{background:#e2e8f0;color:var(--n-ink)}
+/* share */
+.n-sharebox{padding:18px;margin:24px 0}
+.n-sharebox h3{margin:0 0 4px;font-size:18px;color:var(--n-ink);display:flex;align-items:center;gap:8px}
+.n-sharebox p{margin:0 0 12px;color:var(--n-ink2);font-size:15px}
+.n-share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:768px){.n-share{grid-template-columns:repeat(4,1fr)}}
+.n-share a,.n-share button{min-height:44px;padding:0 12px;border-radius:999px;border:0;color:#fff !important;font:700 14px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none !important;cursor:pointer;white-space:nowrap}
+.n-s-wa{background:#16a34a}.n-s-fb{background:#1877f2}.n-s-x{background:#111827}.n-s-cp{background:#1d4ed8}
+.n-share a:hover,.n-share button:hover{filter:brightness(.92)}
+.n-sharelbl{display:flex;align-items:center;gap:10px;margin:14px 0 10px !important;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--n-muted);text-align:center !important}
+.n-sharelbl::before,.n-sharelbl::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.n-mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--n-muted)}
+.n-mini a,.n-mini button{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:#fff !important;border:0;cursor:pointer}
+/* previous / next */
+.n-pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.n-pv a{padding:16px;text-decoration:none !important;display:flex;gap:12px;align-items:center;color:var(--n-ink) !important;min-height:72px}
+.n-pv a:hover{border-color:var(--n-blue)}
+.n-pv small{display:block;color:var(--n-muted);font:600 12px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.n-pv b{display:block}
+.n-pv .n-nx{justify-content:flex-end;text-align:right}
+/* chapters */
+.n-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.n-chs a{padding:12px 14px;text-decoration:none !important;color:var(--n-ink) !important;display:flex;gap:10px;align-items:center;min-height:56px}
+.n-chs a:hover{border-color:var(--n-blue)}
+.n-chs a[aria-current]{border-color:var(--n-blue);background:#eff6ff}
+.n-chs .n-num{font:700 12px/1 var(--n-mono);color:var(--n-muted);flex:none;width:38px}
+.n-defs{display:flex;align-items:center;gap:14px;padding:16px;margin-top:16px;flex-wrap:wrap}
+.n-defs>div{flex:1 1 200px;min-width:0}
+.n-defs b{display:block;color:var(--n-ink);font-size:16px}
+.n-defs p{margin:2px 0 0 !important;color:var(--n-ink2);font-size:14px;text-align:left !important}
+.n-defs .n-btn{background:var(--n-ink);color:#fff !important}
+@media(max-width:640px){.n-defs .n-btn{width:100%}}
+/* rail card */
+.n-rc{padding:16px;font-size:14px}
+.n-rc b{display:block;color:var(--n-ink);margin-bottom:4px;font-size:15px}
+.n-rc p{margin:0 0 10px;color:var(--n-ink2)}
+.n-rc .n-btn{min-height:38px;font-size:14px;padding:0 14px;background:var(--n-ink);color:#fff !important}
+.art-hero .hero-p,.art-hero .art-stamp{text-align:start !important;text-align-last:auto !important}
+.art-body{background:transparent !important;border:0 !important;padding:0 !important}
+.art-body p,.art-body li{text-align:justify}
+/* v2: question cards */
+.n-q{padding:0;overflow:hidden;border-top:0;border-left:4px solid var(--n-brown)}
+.n-q.n-ex{border-left-color:var(--n-teal)}
+.n-qh{padding:16px 16px 4px}
+.n-qmain{flex:1;min-width:0}
+.n-kind{display:block;font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--n-muted);margin-bottom:4px}
+h3.n-qt{font-size:16.5px !important;line-height:1.65 !important;margin:0 !important;font-weight:600 !important;color:var(--n-ink) !important;text-align:left;overflow-x:auto}
+.n-q>.n-show{margin:10px 16px 16px}
+.n-sol{margin:0;padding:4px 16px 16px;border-top:1px solid #e2e8f0;background:#fbfdff}
+.n-gf{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.n-gf{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.n-box{border-radius:12px;padding:12px 14px;border:1px solid #e2e8f0;background:#fff;min-width:0;margin-top:10px}
+.n-gf .n-box{margin-top:0}
+.n-box .n-lbl{margin:0 0 8px !important;font-size:12px !important}
+.n-b-given{background:#f0f7ff;border-color:#cfe2fb}
+.n-b-find{background:#f0fdfa;border-color:#c7ece5}
+.n-b-formula{background:#eff6ff;border-color:#bfdbfe}
+.n-b-formula .n-formula{background:none;border:0;padding:0}
+.n-b-sol{border-left:3px solid var(--n-blue)}
+.n-given{background:none;border:0;padding:0}
+.n-box .n-find,.n-box .n-given,.n-box .n-formula{font-size:15px !important;line-height:1.6;text-align:left !important}
+.n-ans{align-items:center}
+.n-ans>div{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-x:auto}
+.n-anslbl{font:800 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#166534}
+.n-qnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:14px}
+.n-qnav a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink) !important;font:700 14px/1 var(--n-mono);text-decoration:none !important;justify-self:start}
+.n-qnav a:last-child{justify-self:end}
+.n-collapse{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:none;color:var(--n-blue-d);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+/* maths: scroll long lines inside their box, with a soft edge hint */
+.n-step{-webkit-overflow-scrolling:touch;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,0),#fff 70%) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(15,23,42,.12),transparent),radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.12),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+.n-step mjx-container{outline:none}
+@media(max-width:430px){.n-qh{padding:14px 14px 2px}.n-sol{padding:4px 12px 14px}.n-box{padding:10px 12px}.n-q>.n-show{margin:8px 14px 14px}h3.n-qt{font-size:15.5px !important}}
+/* focus rings */
+.n-show:focus-visible,.n-opt:focus-visible,.n-btn:focus-visible,.n-qnav a:focus-visible,.n-collapse:focus-visible,.n-tabs a:focus-visible,.n-jump a:focus-visible,.n-share a:focus-visible,.n-share button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.n-all[aria-pressed="true"]{background:var(--n-ink);color:#fff;border-color:var(--n-ink)}
+/* PDF */
+.n-load{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;font:600 14px/1 Inter,system-ui,sans-serif}
+.n-frame iframe{z-index:1}
+.n-pdfhelp{margin:8px 2px 0 !important;font-size:13px;color:var(--n-muted);text-align:center !important}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.n-chev{transition:none}*{animation:none !important;transition:none !important}}
+
+.n-pv a.n-nx{background:#102a43;border-color:#102a43;color:#fff !important}
+.n-pv a.n-nx small{color:#dbeafe}
+.n-pv a.n-nx svg{color:#fff;stroke:#fff}
+.n-pv a.n-nx:hover{background:#1e3a5f;border-color:#1e3a5f}
+.n-pv a.n-nx:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+/* real pages */
+.n-adw{margin:22px 0}
+.n-adph{min-height:120px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 10px,#e9eef5 10px,#e9eef5 20px);border:1px dashed #cbd5e1;border-radius:12px;color:#64748b;font:600 13px/1.4 ui-monospace,monospace}
+.n-railstick .n-adph{min-height:600px}
+.n-b-ans{border-left:3px solid var(--n-blue);font-size:15.5px;line-height:1.7;color:var(--n-ink2);overflow-x:auto}
+.n-b-ans .n-at{margin:0 0 8px;text-align:justify}
+.n-b-ans .n-at:last-child{margin-bottom:0}
+.n-b-ans ul,.n-b-ans ol{margin:6px 0 10px 20px}
+.n-b-ans ul{list-style:disc}.n-b-ans ol{list-style:decimal}
+.n-key{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:10px;background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;font-weight:600;font-size:15px;text-align:left}
+.n-key .ico{flex:none;margin-top:3px;color:#16a34a}
+.n-eq{margin:8px 0;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;overflow-x:auto;text-align:left}
+.n-fig{margin:12px 0;text-align:center}
+.n-fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0;margin:0 auto;background:#fff}
+.n-fig img{width:auto;max-width:100%;max-height:min(280px,42vh);object-fit:contain;padding:6px}
+@media(min-width:768px){.n-fig img{max-height:320px}}
+@media(min-width:1024px){.ad-inline-holder{display:none}}
+.n-fig figcaption{font-size:13.5px;color:var(--n-muted);margin-top:6px}
+.n-tw{overflow-x:auto;margin:10px 0}
+.n-tb{border-collapse:collapse;width:100%;min-width:420px;font-size:14.5px}
+.n-tb th,.n-tb td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;vertical-align:top}
+.n-tb th{background:#f1f5f9;color:var(--n-ink)}
+.n-flist .n-eq,.n-flist>div{margin:6px 0}
+/* MCQs: same look as the Physics 9th MCQs test page */
+.mq-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;box-shadow:0 6px 22px -14px rgba(15,23,42,.25);margin:1rem 0}
+@media(min-width:640px){.mq-card{padding:1.75rem}}
+.mq-head{text-align:center;margin-bottom:1rem}
+.mq-badge{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:999px;background:#dbeafe;color:#1d4ed8;margin-bottom:.5rem}
+.mq-title{font-family:Montserrat,Poppins,sans-serif;font-weight:800;font-size:1.3rem !important;color:#102a43;margin:.2rem 0 .4rem !important;text-align:center !important;justify-content:center}
+.mq-sub{color:#102a43;font-size:1.05rem;font-weight:700;margin:0 !important;text-align:center !important}
+.mq-q{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.1rem;box-shadow:0 6px 22px -14px rgba(15,23,42,.25);margin:0 0 1rem;scroll-margin-top:calc(var(--header-h,64px) + 70px)}
+@media(min-width:640px){.mq-q{padding:1.5rem}}
+.mq-q-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.mq-q-top h3{margin:0 !important;font-size:1.05rem !important;color:#102a43}
+.mq-src{font-size:.72rem;color:#4b5a6e;background:#f1f5f9;border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+.mq-stem{background:#f8fafc;border-left:4px solid #2563eb;border-radius:10px;padding:.85rem 1rem;margin-bottom:1rem;font-weight:600;color:#102a43;line-height:1.6;overflow-x:auto}
+.mcq-option{display:flex;align-items:center;gap:.75rem;width:100%;min-height:56px;padding:.7rem .9rem;margin-bottom:.6rem;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;transition:border-color .15s,background .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.mcq-option:hover:not([disabled]){border-color:#2563eb;background:#eff6ff}
+.mcq-option.selected{border-color:#1d4ed8;background:#dbeafe}
+.mcq-option .ol{flex:none;width:2rem;height:2rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#e2e8f0;color:#1e293b}
+.mcq-option.selected .ol{background:#1d4ed8;color:#fff}
+.mcq-option .ot{font-size:1rem;line-height:1.45;color:#1e293b;min-width:0}
+.mcq-option.is-right{border-color:#059669;background:#ecfdf5}.mcq-option.is-right .ol{background:#059669;color:#fff}
+.mcq-option.is-wrong{border-color:#dc2626;background:#fef2f2}.mcq-option.is-wrong .ol{background:#dc2626;color:#fff}
+.mcq-option[disabled]{cursor:default}
+.mcq-option:focus-visible,.mq-btn:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+.mq-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:.92rem;border:2px solid transparent;cursor:pointer;text-decoration:none !important}
+.mq-btn-amber{background:#f59e0b;color:#102a43 !important}.mq-btn-amber:hover{background:#fbbf24}
+.mq-btn-blue{background:#2563eb;color:#fff !important}.mq-btn-blue:hover{background:#1d4ed8}
+.mq-btn-ghost{background:#fff;color:#1e40af !important;border-color:#bfdbfe}.mq-btn-ghost:hover{background:#eff6ff}
+.mq-btn-red{background:#fff;color:#b91c1c !important;border-color:#fecaca}.mq-btn-red:hover{background:#fef2f2}
+.mq-exp{text-align:left !important;margin-top:.5rem;background:#eff6ff;border-left:3px solid #2563eb;border-radius:8px;padding:.6rem .8rem;font-size:.95rem;line-height:1.6;color:#1e293b;overflow-x:auto}
+.n-mcq .n-sol{background:none;border:0;padding:0}
+.n-mbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.n-prog{padding:.8rem 1rem !important}
+.n-progrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;color:#102a43}
+.n-progbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.n-progbtns .mq-btn{min-height:40px;padding:.35rem .9rem}
+.n-bar{height:6px;border-radius:999px;background:#e2e8f0;margin-top:.6rem;overflow:hidden}
+.n-bar i{display:block;height:100%;width:0;background:#2563eb;border-radius:999px;transition:width .2s}
+.n-result:focus{outline:none}
+.score-circle{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:1rem auto;font-weight:800;font-size:2.2rem;position:relative;background:conic-gradient(var(--score-color,#2563eb) calc(var(--percentage,0) * 3.6deg),#f1f5f9 0deg)}
+.score-circle::before{content:'';position:absolute;width:128px;height:128px;background:#fff;border-radius:50%}
+.score-circle span{position:relative;color:#102a43}
+.score-outstanding{--score-color:#047857}.score-excellent{--score-color:#10b981}.score-very-good{--score-color:#22c55e}.score-good{--score-color:#f59e0b}.score-average{--score-color:#f97316}.score-poor{--score-color:#ef4444}
+.mq-center{text-align:center !important;justify-content:center}
+.mq-level{display:inline-block;background:#102a43;color:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700;font-size:.92rem}
+.mq-scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
+@media(min-width:640px){.mq-scores{grid-template-columns:repeat(4,1fr)}}
+.mq-scores div{border-radius:12px;padding:.8rem;text-align:center;border:1px solid #e2e8f0}
+.mq-scores span{display:block;font-size:.78rem;color:#4b5a6e}.mq-scores b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.s-t{background:#eff6ff}.s-t b{color:#1e40af}.s-c{background:#ecfdf5}.s-c b{color:#047857}.s-w{background:#fef2f2}.s-w b{color:#b91c1c}.s-p{background:#fffbeb}.s-p b{color:#b45309}
+.n-revh{font-size:1.05rem !important;color:#102a43;margin:1rem 0 .6rem !important}
+.mq-wrong{border:1px solid #e2e8f0;border-radius:14px;padding:1rem;margin-bottom:.8rem;background:#fff}
+.mq-wrong h4{margin:0 0 .5rem !important;color:#b91c1c;display:flex;justify-content:space-between;gap:.5rem;font-size:.98rem !important}
+.mq-wrong h4 a{font-size:.85rem;color:#1d4ed8 !important}
+.n-rq{font-weight:600;color:#102a43;margin:0 0 .6rem !important;text-align:left !important}
+.mq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:.4rem;background:#f8fafc;overflow-x:auto}
+.mq-opt .ol{flex:none;width:1.8rem;height:1.8rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#e2e8f0;font-size:.85rem}
+.mq-opt.ok{background:#ecfdf5;border-color:#6ee7b7}.mq-opt.ok .ol{background:#059669;color:#fff}
+.mq-opt.no{background:#fef2f2;border-color:#fca5a5}.mq-opt.no .ol{background:#dc2626;color:#fff}
+.mq-opt .tag{margin-left:auto;font-size:.75rem;font-weight:700;color:#4b5a6e;white-space:nowrap}
+.n-allok{font-weight:700;color:#047857}
+.mq-actions{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0 0}
+@media(min-width:640px){.mq-actions{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+@media(max-width:639px){.mq-q{padding:.8rem;border-radius:14px}.mq-stem{padding:.6rem .75rem;margin-bottom:.6rem;font-size:.98rem;line-height:1.5}.mcq-option{min-height:48px;padding:.5rem .65rem;margin-bottom:.45rem;gap:.6rem}.mcq-option .ol{width:1.75rem;height:1.75rem;font-size:.85rem}.mcq-option .ot{font-size:.97rem;line-height:1.4}}
+.n-quiz.js .n-mcq{display:none}.n-quiz.js .n-mcq.is-cur{display:block}
+.n-quiz .mq-q{margin:0}
+.mq-top{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:.6rem .8rem .7rem;margin:0 0 .6rem;box-shadow:0 4px 16px -12px rgba(15,23,42,.3)}
+.mq-top-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.mq-test-title{font-family:Montserrat,Poppins,sans-serif;font-size:.98rem;font-weight:800;color:#102a43}
+.mq-top-sub{font-size:.85rem;color:#4b5a6e;margin:.3rem 0 .2rem}
+.mq-top-sub b{color:#102a43}
+.n-qctl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0}
+.n-qctl .mq-btn{min-height:50px}
+.n-qctl .mq-btn[disabled]{opacity:.45;cursor:default}
+.mq-jump{margin:.2rem 0 1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:.5rem .7rem}
+.mq-jump summary{cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;font-weight:700;color:#102a43;min-height:40px}
+.mq-jump[open] summary{margin-bottom:.5rem}
+.mq-legend{display:flex;gap:.7rem;font-size:.78rem;color:#4b5a6e;font-weight:500}.mq-legend span{display:inline-flex;align-items:center;gap:.3rem}
+.lg{width:.8rem;height:.8rem;border-radius:3px;display:inline-block}.lg-a{background:#1d4ed8}.lg-v{border:2px solid #93c5fd;background:#eff6ff}
+.mq-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+@media(min-width:480px){.mq-grid{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:768px){.mq-grid{grid-template-columns:repeat(11,1fr)}}
+.question-number-btn{aspect-ratio:1/1;min-height:40px;border-radius:8px;border:2px solid #e2e8f0;background:#fff;font-weight:700;font-size:.9rem;color:#1e293b;cursor:pointer}
+.question-number-btn.answered{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.question-number-btn.visited{background:#eff6ff;border-color:#93c5fd}
+.question-number-btn.current{box-shadow:0 0 0 3px rgba(29,78,216,.45)}
+.question-number-btn:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+.n-prog{margin:0 0 1rem}
+.n-progrow{justify-content:center}
+.mq-auto{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:#1e293b;cursor:pointer;min-height:40px}
+.mq-auto input{width:1.1rem;height:1.1rem;accent-color:#2563eb}
+.mcq-option mjx-container,.mq-opt mjx-container{display:inline-block !important;margin:0 !important}
+/* old MCQ card styles (unused) */
+.n-mcq .n-opts{display:grid;gap:8px;padding:10px 16px 0}
+@media(min-width:640px){.n-mcq .n-opts{grid-template-columns:1fr 1fr}}
+.n-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink);font:500 15px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;min-width:0;overflow-x:auto}
+.n-opt:hover:not([disabled]){border-color:var(--n-blue);background:#f0f7ff}
+.n-opt[aria-pressed="true"]{border-color:var(--n-blue);background:#eff6ff;box-shadow:inset 0 0 0 1px var(--n-blue)}
+.n-okey{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #cbd5e1;display:grid;place-items:center;font:700 12px/1 var(--n-mono);color:var(--n-muted)}
+.n-opt[aria-pressed="true"] .n-okey{background:var(--n-blue);border-color:var(--n-blue);color:#fff}
+.n-opt.is-right{border-color:#16a34a;background:#ecfdf3;box-shadow:none}
+.n-opt.is-right .n-okey{background:#16a34a;border-color:#16a34a;color:#fff}
+.n-opt.is-wrong{border-color:#dc2626;background:#fef2f2;box-shadow:none}
+.n-opt.is-wrong .n-okey{background:#dc2626;border-color:#dc2626;color:#fff}
+.n-opt[disabled]{cursor:default}
+.n-mbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px 16px}
+.n-check{background:var(--n-ink);color:#fff !important;min-height:42px}
+.n-reset{min-height:42px;padding:0 12px;border:0;background:none;color:var(--n-blue-d);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.n-fb{font-weight:700;font-size:15px}.n-fb.ok{color:#166534}.n-fb.no{color:#b91c1c}
+.n-scorebox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;margin:18px 0}
+.n-scorebox p{margin:0 !important;font-size:17px;color:var(--n-ink)}
+.n-scorebox>div{display:flex;gap:10px;flex-wrap:wrap}
+/* chapter hub */
+.n-lead2{font-size:16.5px;color:var(--n-ink)}
+.n-upd{font-size:13.5px !important;color:var(--n-muted);text-align:left !important}
+.n-resg{display:grid;gap:12px;margin:14px 0}
+@media(min-width:640px){.n-resg{grid-template-columns:1fr 1fr}}
+.n-res{display:flex;flex-direction:column;gap:10px;padding:16px;text-decoration:none !important;color:var(--n-ink) !important}
+.n-res:hover{border-color:var(--n-blue)}
+.n-reshd{display:flex;gap:12px;align-items:center}
+.n-reshd small{display:block;color:var(--n-muted);font:700 12px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.n-reshd b{display:block;font-size:16px;line-height:1.35}
+.n-resp{font-size:14.5px;line-height:1.6;color:var(--n-ink2);text-align:justify}
+.n-rescta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--n-blue-d);font-weight:700;font-size:14.5px}
+.n-author{display:flex;gap:14px;align-items:center;padding:16px;margin:16px 0}
+.n-av{flex:none;width:52px;height:52px;border-radius:999px;background:var(--n-ink);color:#fff;display:grid;place-items:center;font:800 17px/1 Inter,system-ui,sans-serif}
+.n-author a{color:var(--n-ink) !important;text-decoration:none !important}
+.n-author p{margin:2px 0 0 !important;font-size:14px;color:var(--n-ink2);text-align:left !important}
+.n-role{font-size:13px;color:var(--n-muted)}
+.n-kcg{display:grid;gap:12px}
+@media(min-width:640px){.n-kcg{grid-template-columns:1fr 1fr}}
+.n-kc{padding:14px 16px}
+.n-kcm{overflow-x:auto;color:var(--n-ink)}
+.n-kc b{display:block;color:var(--n-ink);font-size:15px;margin-top:4px}
+.n-kc p{margin:4px 0 0 !important;font-size:14.5px;color:var(--n-ink2)}
+/* explore */
+.n-more{margin-top:28px;padding:0}
+.n-more>summary{display:flex;align-items:center;gap:10px;padding:16px;cursor:pointer;font-weight:700;color:var(--n-ink);list-style:none}
+.n-more>summary::-webkit-details-marker{display:none}
+.n-more>summary>span{flex:1}
+.n-more[open]>summary .n-chev{transform:rotate(180deg)}
+.n-morein{padding:0 16px 16px}
+.n-moreh{font-size:19px !important;margin:4px 0 6px !important}
+.n-moreg{display:grid;gap:14px;margin-top:10px}
+@media(min-width:640px){.n-moreg{grid-template-columns:1fr 1fr 1fr}}
+.n-moreg h3{font-size:15px !important;margin:0 0 6px !important;color:var(--n-ink)}
+.n-moreg ul{margin:0;padding:0;list-style:none}
+.n-moreg li{margin:0 0 4px}
+.n-moreg a,.n-morehome a{color:var(--n-blue-d) !important;font-size:14.5px}
+</style>
 </head>
-<body class="text-gray-800">
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span>Hira Science Academy</span>
+    </a>
 
-  <!-- Reading Progress Bar -->
-  <div class="reading-progress-container">
-    <div class="reading-progress-bar" id="readingProgressBar"></div>
-  </div>
+    <!-- HIRA:NAV (shared header — same on every page; links start with / so they work from any folder) -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-classes">Classes &amp; Notes</button>
+          <div class="dropdown dropdown-wide" id="dd-classes">
+            <div>
+              <p class="dropdown-title">Class 9 · Current Syllabus</p>
+              <ul>
+                <li><a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a></li>
+                <li><a href="/Mathematics-9th.html">Mathematics</a></li>
+                <li><a href="/Physics-9th.html">Physics</a></li>
+                <li><a href="/Chemistry-9th.html">Chemistry</a></li>
+                <li><a href="/Biology-9th.html">Biology</a></li>
+                <li><a href="/Islamiat-9th.html">Islamiat</a></li>
+                <li><a href="/9th-class-english-notes/">English</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Class 10 · 2026 Syllabus</p>
+              <ul>
+                <li><a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a></li>
+                <li><a href="/math10/">Mathematics</a></li>
+                <li><a href="/Physics-10th-New-2026.html">Physics</a></li>
+                <li><a href="/Chemistry-10th.html">Chemistry</a></li>
+                <li><a href="/Biology-10th.html">Biology</a></li>
+                <li><a href="/PakistanStudies-10th.html">Pakistan Studies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Study Help</p>
+              <ul>
+                <li><a href="/Math-9th-Definitions.html">Math 9 Definitions</a></li>
+                <li><a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a></li>
+                <li><a href="/physics-formulas.html">Physics Formulas</a></li>
+                <li><a href="/mathematics-formulas.html">Mathematics Formulas</a></li>
+                <li><a href="/physics-numericals.html">Physics Numericals</a></li>
+                <li><a href="/math-mistakes.html">Common Math Mistakes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-exams">Exam Prep</button>
+          <div class="dropdown dropdown-wide" id="dd-exams">
+            <div>
+              <p class="dropdown-title">Papers &amp; Schemes</p>
+              <ul>
+                <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+                <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+                <li><a href="/model-papers/9th-class/">Class 9 Model Papers</a></li>
+                <li><a href="/model-papers/10th-class/">Class 10 Model Papers</a></li>
+                <li><a href="/exam-strategies.html">Exam Strategies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Smart Syllabus 2027</p>
+              <ul>
+                <li><a href="/smart-syllabus/">All Smart Syllabus Pages</a></li>
+                <li><a href="/smart-syllabus/9th-class/">Class 9</a></li>
+                <li><a href="/smart-syllabus/10th-class/">Class 10</a></li>
+                <li><a href="/smart-syllabus/11th-class/index.html">Class 11 (1st Year)</a></li>
+                <li><a href="/smart-syllabus/12th-class/index.html">Class 12 (2nd Year)</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Board Updates</p>
+              <ul>
+                <li><a href="/punjab-board-exam-schedule/">Exam Schedule</a></li>
+                <li><a href="/punjab-board-admission-schedule-2026-27/">Admission Schedule 2026–27</a></li>
+                <li><a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a></li>
+                <li><a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-tools">Free Tools</button>
+          <div class="dropdown" id="dd-tools">
+            <ul>
+              <li><a href="/tools/"><strong>All Tools &amp; Calculators</strong></a></li>
+              <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+              <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+              <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+              <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+              <li><a href="/tools/quadratic-solver.html">Quadratic Solver</a></li>
+              <li><a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a></li>
+              <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-about">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-about">
+            <ul>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/mission.html">Our Mission</a></li>
+              <li><a href="/courses-details.html">Courses &amp; Fees</a></li>
+              <li><a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a></li>
+              <li><a href="/events.html">Events &amp; Workshops</a></li>
+              <li><a href="/contact.html"><strong>Contact Us</strong></a></li>
+              <li><a href="/student-portal.html"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg> Student Portal</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-  <!-- Navigation Bar -->
-  <nav class="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between h-20 items-center">
-      <div class="flex-shrink-0 flex items-center">
-        <a href="https://hiraacademy.com.pk/" class="flex items-center gap-3 group transition duration-300">
-          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" fetchpriority="high" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition">
-          <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-700 to-violet-700 bg-clip-text text-transparent">Hira Science Academy</span>
-        </a>
-      </div>
-
-      <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-        <a href="https://hiraacademy.com.pk/#home" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Home</a>
-        <a href="https://hiraacademy.com.pk/#notes" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Notes</a>
-        <a href="https://hiraacademy.com.pk/#courses" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Courses</a>
-        <a href="https://hiraacademy.com.pk/#features" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Features</a>
-        <a href="https://hiraacademy.com.pk/#tools" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors whitespace-nowrap">Tools &amp; Calculators</a>
-        <a href="https://hiraacademy.com.pk/#blog-preview" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Blog</a>
-        <a href="https://hiraacademy.com.pk/#contact" class="text-gray-900 hover:text-purple-700 px-2 py-2 text-sm font-medium transition-colors">Contact</a>
-        <a href="https://hiraacademy.com.pk/student-portal.html" class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition-all transform hover:scale-105 whitespace-nowrap"><span aria-hidden="true">🎓</span> Student Portal</a>
-      </div>
-
-      <div class="flex items-center md:hidden">
-        <button type="button" id="mobile-menu-button" aria-label="Open navigation menu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-purple-700 hover:bg-gray-100 focus:outline-none">
-          <svg class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search all notes, tools and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/student-portal.html" class="btn btn-accent btn-sm portal-btn"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open main menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl">
-    <div class="px-4 pt-2 pb-6 space-y-1">
-      <a href="https://hiraacademy.com.pk/#home" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Home</a>
-      <a href="https://hiraacademy.com.pk/#notes" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Notes</a>
-      <a href="https://hiraacademy.com.pk/#courses" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Courses</a>
-      <a href="https://hiraacademy.com.pk/#features" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Features</a>
-      <a href="https://hiraacademy.com.pk/#tools" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50 whitespace-nowrap">Tools &amp; Calculators</a>
-      <a href="https://hiraacademy.com.pk/#blog-preview" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Blog</a>
-      <a href="https://hiraacademy.com.pk/#contact" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-purple-700 hover:bg-gray-50">Contact</a>
-      <div class="pt-4"><a href="https://hiraacademy.com.pk/student-portal.html" class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400"><span aria-hidden="true">🎓</span> Student Portal</a></div>
+  <!-- Mobile menu: same sections as the desktop dropdowns, as tap-to-open groups -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Main navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/" class="m-link">Home</a>
+      <details class="m-group">
+        <summary>Class 9 Notes</summary>
+        <a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a>
+        <a href="/Mathematics-9th.html">Mathematics</a>
+        <a href="/Physics-9th.html">Physics</a>
+        <a href="/Chemistry-9th.html">Chemistry</a>
+        <a href="/Biology-9th.html">Biology</a>
+        <a href="/Islamiat-9th.html">Islamiat</a>
+        <a href="/9th-class-english-notes/">English</a>
+      </details>
+      <details class="m-group">
+        <summary>Class 10 Notes</summary>
+        <a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a>
+        <a href="/math10/">Mathematics</a>
+        <a href="/Physics-10th-New-2026.html">Physics</a>
+        <a href="/Chemistry-10th.html">Chemistry</a>
+        <a href="/Biology-10th.html">Biology</a>
+        <a href="/PakistanStudies-10th.html">Pakistan Studies</a>
+      </details>
+      <details class="m-group">
+        <summary>Exam Prep</summary>
+        <a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a>
+        <a href="/pairing-scheme.html">Pairing Scheme 2027</a>
+        <a href="/model-papers/9th-class/">Class 9 Model Papers</a>
+        <a href="/model-papers/10th-class/">Class 10 Model Papers</a>
+        <a href="/smart-syllabus/">Smart Syllabus 2027</a>
+        <a href="/punjab-board-exam-schedule/">Exam Schedule</a>
+        <a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a>
+        <a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a>
+      </details>
+      <details class="m-group">
+        <summary>Study Help</summary>
+        <a href="/Math-9th-Definitions.html">Math 9 Definitions</a>
+        <a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a>
+        <a href="/physics-formulas.html">Physics Formulas</a>
+        <a href="/mathematics-formulas.html">Mathematics Formulas</a>
+        <a href="/physics-numericals.html">Physics Numericals</a>
+        <a href="/math-mistakes.html">Common Math Mistakes</a>
+      </details>
+      <details class="m-group">
+        <summary>Free Tools</summary>
+        <a href="/tools/"><strong>All Tools &amp; Calculators</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <a href="/blog.html" class="m-link">Blog</a>
+      <details class="m-group">
+        <summary>Academy</summary>
+        <a href="/about.html">About Us</a>
+        <a href="/mission.html">Our Mission</a>
+        <a href="/courses-details.html">Courses &amp; Fees</a>
+        <a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a>
+        <a href="/events.html">Events &amp; Workshops</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/student-portal.html" class="btn btn-accent"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
     </div>
-  </div>
+  </nav>
+  <!-- /HIRA:NAV -->
+</header>
+
+<main id="main">
+<section class="art-hero hd relative overflow-hidden" aria-labelledby="page-title">
+ <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+  <nav class="art-crumbs" aria-label="Breadcrumb"><ol>
+   <li><a href="https://hiraacademy.com.pk/">Home</a></li>
+   <li><a href="https://hiraacademy.com.pk/Physics-9th.html">Class 9 Physics Notes</a></li>
+   <li aria-current="page">Chapter 7: Thermal Properties of Matter</li></ol></nav>
+  <h1 id="page-title">Class 9 Physics Chapter 7: Thermal Properties of Matter</h1>
+  <p class="hero-p">Class 9 Physics Chapter 7 notes with short questions, numericals, MCQs and definitions on temperature, heat, and thermometers.</p>
+  <p class="art-stamp">By <a class="underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" rel="author"><strong>Muhammad Tayyab</strong></a> · Subject Specialist Physics, Govt Christian High School Daska · PECTAA 2026</p>
+ </div>
+</section>
+
+<nav class="n-tabs" aria-label="Chapter 7 sections">
+ <div class="n-chm">Thermal Properties of Matter</div>
+ <div class="n-wrap">
+  <span class="n-ch">Thermal Properties of Matter</span>
+  <a aria-current="page" href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/index.html">All Notes</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/multiple-choice-questions.html">MCQs</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/short-answer-questions.html">Short Q</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/exercise-short-answer-questions.html">Exercise</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/constructed-response-questions.html">Constructed</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/comprehensive-questions.html">Comprehensive</a>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/numerical-problems.html">Numericals</a>
+ </div>
 </nav>
 
-  <!-- Hero Section -->
-  <header class="bg-slate-950 text-white relative py-20 md:py-28 overflow-hidden text-center shadow-lg">
-    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950"></div>
-    <div class="absolute top-0 left-0 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-violet-500/15 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+<div class="art-grid art-keep" dir="ltr">
+ <article class="art-body min-w-0">
 
-    <div class="max-w-5xl mx-auto px-6 relative z-10">
-      <div class="inline-flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-purple-500/30 px-4 py-1.5 rounded-full mb-6 shadow-md">
-        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-        <span class="text-xs md:text-sm font-semibold tracking-wide text-purple-200 uppercase" title="Punjab Education, Curriculum, Training and Assessment Authority">PECTAA 2026 Syllabus</span>
-      </div>
-
-      <p class="text-sm md:text-base font-semibold text-purple-400 tracking-wider uppercase mb-2">
-        Notes · Questions · Numericals · MCQs
-      </p>
-
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight leading-tight">
-        <span class="text-white">Class 9 Physics Chapter 7: </span>
-        <span class="bg-gradient-to-r from-purple-300 via-violet-200 to-purple-300 bg-clip-text text-transparent">
-          Thermal Properties of Matter
-        </span>
-      </h1>
-      
-      <p class="text-lg md:text-xl text-purple-300/80 max-w-3xl mx-auto mb-6 leading-relaxed">
-        Class 9 Physics Chapter 7 notes with short questions, numericals, MCQs and definitions on temperature, heat, and thermometers.
-      </p>
-
-      <div class="inline-flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-purple-500/30 px-5 py-2.5 rounded-full mb-8 shadow-xl">
-        <span class="text-xl" aria-hidden="true">✍️</span>
-        <span class="font-semibold text-slate-100">Prepared by <a href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" rel="author" class="text-purple-300 font-bold text-lg hover:text-white underline decoration-purple-300/50 underline-offset-2 transition-colors">Muhammad Tayyab</a></span>
-        <span class="text-purple-300/70 text-sm border-l border-purple-500/30 pl-2 ml-1 hidden sm:inline">Subject Specialist Physics</span>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-2.5 mb-10">
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">🧪</span> Kinetic Molecular Theory</span>
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">🌡️</span> Temperature</span>
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">🔥</span> Heat vs Internal Energy</span>
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">🌡️</span> Mercury Thermometer</span>
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">📊</span> Temperature Scales</span>
-        <span class="bg-slate-900/60 backdrop-blur-sm border border-purple-500/20 px-3.5 py-1.5 rounded-lg text-sm text-purple-200 shadow-sm"><span aria-hidden="true">⚡</span> Plasma (4th State)</span>
-      </div>
-
-      <div class="grid grid-cols-3 gap-3 md:gap-6 max-w-2xl mx-auto">
-        <div class="bg-slate-900/70 backdrop-blur-md border border-purple-500/25 rounded-2xl p-3 md:p-4 shadow-lg">
-          <span class="block text-2xl md:text-3xl font-extrabold text-purple-300">6</span>
-          <span class="text-xs md:text-sm text-purple-200/80 font-medium">Resource Types</span>
-        </div>
-        <div class="bg-slate-900/70 backdrop-blur-md border border-purple-500/25 rounded-2xl p-3 md:p-4 shadow-lg">
-          <span class="block text-2xl md:text-3xl font-extrabold text-purple-300">35+</span>
-          <span class="text-xs md:text-sm text-purple-200/80 font-medium">Short Q&amp;As</span>
-        </div>
-        <div class="bg-slate-900/70 backdrop-blur-md border border-purple-500/25 rounded-2xl p-3 md:p-4 shadow-lg">
-          <span class="block text-2xl md:text-3xl font-extrabold text-purple-300">100%</span>
-          <span class="text-xs md:text-sm text-purple-200/80 font-medium">Exam-Focused</span>
-        </div>
-      </div>
-    </div>
-
-    <svg class="absolute bottom-0 left-0 w-full text-white" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0,32 C240,60 480,0 720,16 C960,32 1200,60 1440,24 L1440,60 L0,60 Z"></path>
-    </svg>
-  </header>
-
-  <!-- Breadcrumb Navigation -->
-  <div class="align-col">
-  <div class="max-w-7xl mx-auto px-4 pt-6 text-sm text-gray-500">
-    <nav class="flex flex-wrap items-center gap-1" aria-label="Breadcrumb">
-      <a href="https://hiraacademy.com.pk/" class="hover:text-purple-700 transition">Home</a>
-      <span class="mx-1">›</span>
-      <a href="https://hiraacademy.com.pk/Physics-9th.html" class="hover:text-purple-700 transition">Class 9 Physics Notes</a>
-      <span class="mx-1">›</span>
-      <span class="text-gray-700 font-medium">Chapter 7: Thermal Properties of Matter</span>
-    </nav>
-  </div>
-  </div>
-
-  <!-- ===== Page grid: content + right ad rail (desktop only) ===== -->
-  <div class="page-grid">
-  <!-- Main Content: Card Grid -->
-  <main class="max-w-7xl mx-auto px-4 py-12 md:py-16">
-    <!-- Chapter Overview Banner -->
-    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-purple-500/20 p-6 mb-12 border-l-8 border-purple-600">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h2 class="text-2xl md:text-3xl font-bold text-purple-700"><span aria-hidden="true">📚</span> Class 9 Physics Chapter 7: All Notes &amp; Resources</h2>
-          <p class="text-gray-600 mt-1">Choose a resource below for Chapter 7 Thermal Properties of Matter, from short questions to numericals and MCQs.</p>
-        </div>
-        <div class="flex gap-2">
-          <span class="bg-purple-100/80 text-purple-700 px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm">6 Resources</span>
-          <span class="bg-green-100/80 text-green-700 px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm">PDF Download</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Intro paragraph with internal links -->
-    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 p-6 mb-12">
-      <p class="text-gray-700 leading-relaxed card-text-justify">
-        Class 9 Physics Chapter 7 explores the thermal properties of matter: kinetic molecular theory, temperature, heat, thermometers, temperature scales, and plasma. This hub gathers every Chapter 7 resource in one place. Start with the <a href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter7.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics Chapter 7 definitions">Chapter 7 definitions</a> if you want quick revision, then move to the question pages below. For practice under exam timing, try the <a href="https://hiraacademy.com.pk/Physics-9th-MCQs.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics 200+ MCQs interactive test">200+ Physics MCQs interactive test</a>. You can also see paper weightings in the <a href="https://hiraacademy.com.pk/class9-physics-pairing-scheme.html" class="text-purple-700 font-semibold hover:underline" title="Grade 9 Physics pairing scheme 2027">Grade 9 physics pairing scheme for 2027</a>, and keep the <a href="https://hiraacademy.com.pk/physics-formulas.html" class="text-purple-700 font-semibold hover:underline" title="Physics formulas list">physics formulas list</a> open while solving numericals. When Chapter 7 is done, return to the <a href="https://hiraacademy.com.pk/Physics-9th.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics notes all chapters">Class 9 Physics notes</a> page for the next chapter.
-      </p>
-      <p class="text-sm text-gray-500 mt-4">Last updated: <time datetime="2026-12-01">1 December 2026</time></p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <!-- Card 1: Exercise Short Answer Questions -->
-      <a href="exercise-short-answer-questions.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 exercise short answer questions" aria-label="Class 9 Physics Chapter 7 exercise short answer questions">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-purple-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-          </div>
-          <span class="card-badge">Exercise</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-purple-600 transition-colors">Chapter 7 Exercise Short Questions</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 exercise answers on kinetic molecular theory, temperature, heat, thermometers, and temperature scales.</p>
-          <div class="mt-4 flex items-center text-purple-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 2: Short Answer Questions -->
-      <a href="short-answer-questions.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 short answer questions with answers" aria-label="Class 9 Physics Chapter 7 short answer questions with answers">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-violet-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-violet-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          </div>
-          <span class="card-badge">Q&amp;A</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-violet-600 transition-colors">Chapter 7 Short Answer Questions</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 short questions on kinetic molecular theory, temperature vs heat, thermometric properties, sensitivity, range, and linearity.</p>
-          <div class="mt-4 flex items-center text-violet-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 3: Comprehensive Questions -->
-      <a href="comprehensive-questions.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 comprehensive long questions" aria-label="Class 9 Physics Chapter 7 comprehensive long questions">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-fuchsia-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-fuchsia-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-          </div>
-          <span class="card-badge">In-Depth</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-fuchsia-600 transition-colors">Chapter 7 Comprehensive Questions</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 long answers on kinetic molecular theory, mercury-in-glass thermometer, temperature scales, and thermocouple thermometer.</p>
-          <div class="mt-4 flex items-center text-fuchsia-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 4: Numerical Problems -->
-      <a href="numerical-problems.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 numerical problems with solutions" aria-label="Class 9 Physics Chapter 7 numerical problems with solutions">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-orange-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-          </div>
-          <span class="card-badge">Numericals</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-orange-600 transition-colors">Chapter 7 Numerical Problems</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 numericals with step-by-step solutions: temperature scale conversions, thermometer readings, and temperature changes.</p>
-          <div class="mt-4 flex items-center text-orange-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 5: Multiple Choice Questions -->
-      <a href="multiple-choice-questions.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 MCQs with answers" aria-label="Class 9 Physics Chapter 7 MCQs with answers">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-pink-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-pink-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          </div>
-          <span class="card-badge">MCQs</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-pink-600 transition-colors">Chapter 7 Multiple Choice Questions</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 MCQs on kinetic molecular theory, temperature scales, thermometric properties, and thermometer choices.</p>
-          <div class="mt-4 flex items-center text-pink-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-      <!-- Card 6: Constructed Response Questions -->
-      <a href="constructed-response-questions.html" class="resource-card group block bg-white/85 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 card-hover overflow-hidden" title="Class 9 Physics Chapter 7 constructed response questions" aria-label="Class 9 Physics Chapter 7 constructed response questions">
-        <div class="resource-card-top">
-          <div class="icon-wrapper w-12 h-12 bg-indigo-100/40 rounded-xl flex items-center justify-center mb-4 group-hover:bg-indigo-100/70 transition-colors duration-300">
-            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-          </div>
-          <span class="card-badge">Exam Prep</span>
-          <h3 class="text-base font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">Chapter 7 Constructed Response Qs</h3>
-        </div>
-        <div class="p-5">
-          <p class="text-gray-500 text-sm card-text-justify">Class 9 Physics Chapter 7 open-ended questions: plasma state, mercury vs alcohol thermometers, temperature scales, and absolute zero.</p>
-          <div class="mt-4 flex items-center text-indigo-600 font-medium text-sm gap-1 group-hover:gap-2 transition-all">
-            <span>Access resource</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </div>
-        </div>
-      </a>
-
-    </div>
-
-    <!-- Author Box (E-E-A-T) -->
-    <div class="my-12 bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm border border-purple-500/10 p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 transition-all hover:shadow-md" itemscope itemtype="https://schema.org/Person">
-      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-purple-600 text-lg font-bold text-white shadow-inner" aria-hidden="true">
-        MT
-      </div>
-      <div class="space-y-1 text-sm text-gray-700">
-        <div class="flex flex-wrap items-baseline gap-x-2">
-          <a href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" rel="author" class="font-bold text-gray-900 text-base hover:text-purple-700 underline decoration-purple-300 underline-offset-2 transition-colors" itemprop="url">
-            <span itemprop="name">Muhammad Tayyab</span>
-          </a>
-          <span class="text-xs font-semibold text-purple-700 bg-purple-100/80 px-2.5 py-0.5 rounded-full" itemprop="jobTitle">Subject Specialist Physics</span>
-        </div>
-        <p class="text-gray-600 font-medium">MSc Mathematics · Govt Christian High School Daska, Sialkot, Punjab</p>
-        <p class="text-sm text-gray-500 mt-2"><span aria-hidden="true">✍️</span> Prepared by <strong class="text-purple-700">Muhammad Tayyab</strong>, Subject Specialist Physics, Govt Christian High School Daska</p>
-      </div>
-    </div>
-
-    <!-- Key Concepts Section with MathJax Equations -->
-    <div class="mt-16 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-purple-500/20 p-6">
-      <h2 class="text-2xl font-bold text-purple-700 mb-4 flex items-center gap-2"><span aria-hidden="true">⚡</span> Key Formulas – Temperature Scales</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ T_F = \frac{9}{5}T_C + 32 \]</span>
-          <br><span class="text-sm text-gray-500">Celsius → Fahrenheit</span>
-          <p class="text-sm text-gray-600 mt-2">Converts a temperature from the Celsius scale to the Fahrenheit scale.</p>
-        </div>
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ T_C = \frac{5}{9}(T_F - 32) \]</span>
-          <br><span class="text-sm text-gray-500">Fahrenheit → Celsius</span>
-          <p class="text-sm text-gray-600 mt-2">Converts a temperature from the Fahrenheit scale to the Celsius scale.</p>
-        </div>
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ T_K = T_C + 273 \]</span>
-          <br><span class="text-sm text-gray-500">Celsius → Kelvin</span>
-          <p class="text-sm text-gray-600 mt-2">Converts a temperature from the Celsius scale to the Kelvin scale.</p>
-        </div>
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ T_C = \frac{l}{l_{100}} \times 100 \]</span>
-          <br><span class="text-sm text-gray-500">Thermometer Scale Reading</span>
-          <p class="text-sm text-gray-600 mt-2">Calculates the temperature from a thermometer's linear scale reading.</p>
-        </div>
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ \text{Absolute Zero} = -273.15^\circ C \]</span>
-          <br><span class="text-sm text-gray-500">Lowest Possible Temperature</span>
-          <p class="text-sm text-gray-600 mt-2">The lowest temperature possible, where molecular motion is minimum.</p>
-        </div>
-        <div class="equation-bg p-4 rounded-xl text-center">
-          <span class="font-mono text-purple-600 text-lg">\[ 1^\circ C = 1.8^\circ F \]</span>
-          <br><span class="text-sm text-gray-500">Scale Comparison</span>
-          <p class="text-sm text-gray-600 mt-2">A temperature change of 1°C is equal to a change of 1.8°F.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- FAQ Section (visible) -->
-    <div class="mt-16 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg border border-purple-500/20 p-6">
-      <h2 class="text-2xl font-bold text-purple-700 mb-4"><span aria-hidden="true">❓</span> Chapter 7 Frequently Asked Questions</h2>
-      <div class="space-y-3">
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">What is temperature in Class 9 Physics?</summary>
-          <p class="mt-2 text-gray-600 text-sm">Temperature is the degree of hotness or coldness of a body. It determines the direction of heat flow from a hot body to a cold body.</p>
-        </details>
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">What is the difference between heat and internal energy?</summary>
-          <p class="mt-2 text-gray-600 text-sm">Heat is energy in transit due to a temperature difference, while internal energy is the sum of kinetic and potential energies of the molecules of an object.</p>
-        </details>
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">What is the kinetic molecular theory of matter?</summary>
-          <p class="mt-2 text-gray-600 text-sm">It states that matter is made of tiny particles (molecules) that are always in motion and attract each other with intermolecular forces.</p>
-        </details>
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">What are the three temperature scales?</summary>
-          <p class="mt-2 text-gray-600 text-sm">The three scales are Celsius (centigrade), Fahrenheit, and Kelvin (absolute). The SI unit of temperature is the Kelvin.</p>
-        </details>
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">What is absolute zero?</summary>
-          <p class="mt-2 text-gray-600 text-sm">Absolute zero is the lowest possible temperature at which molecular motion ceases, equal to 0 K or -273.15 °C.</p>
-        </details>
-        <details class="bg-purple-50/60 rounded-xl border border-purple-500/20 p-4">
-          <summary class="font-semibold text-purple-800 cursor-pointer">Why is mercury used in thermometers?</summary>
-          <p class="mt-2 text-gray-600 text-sm">Mercury is used because it is opaque, visible, a good conductor of heat, expands uniformly, and has a low freezing point and high boiling point.</p>
-        </details>
-      </div>
-    </div>
-
-    <!-- Other Chapters Dropdown -->
-    <div class="text-center mt-10 mb-16">
-      <button id="toggleChapters" class="px-8 py-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl shadow-lg hover:from-slate-800 hover:to-purple-800 transition-all duration-300 font-bold text-lg transform hover:-translate-y-1 border border-purple-500/30">
-        <span aria-hidden="true">📚</span> Explore Other Physics Chapters (1–9)
-      </button>
-      <div id="chaptersList" class="hidden mt-6 space-y-3 max-w-2xl mx-auto text-left">
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-1-Physical-Quantities-and-Measurements/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-blue-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-blue-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-blue-500/20 backdrop-blur-sm">
-          <span>Chapter 1</span><span>Physical Quantities and Measurements</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-2-Kinematics/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-emerald-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-emerald-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-emerald-500/20 backdrop-blur-sm">
-          <span>Chapter 2</span><span>Kinematics</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-amber-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-amber-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-amber-500/20 backdrop-blur-sm">
-          <span>Chapter 3</span><span>Dynamics</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-4-Turning-Effect-of-Forces/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-red-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-red-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-red-500/20 backdrop-blur-sm">
-          <span>Chapter 4</span><span>Turning Effect of Forces</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-5-Work-and-Energy/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-indigo-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-indigo-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-indigo-500/20 backdrop-blur-sm">
-          <span>Chapter 5</span><span>Work, Energy and Power</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-6-Mechanical-Properties-of-Matter/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-teal-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-teal-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-teal-500/20 backdrop-blur-sm">
-          <span>Chapter 6</span><span>Mechanical Properties of Matter</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/90 to-purple-900/80 text-white rounded-xl shadow-lg ring-2 ring-purple-400/50 font-semibold border border-purple-500/30 backdrop-blur-sm">
-          <span>Chapter 7</span><span><span aria-hidden="true">✨</span> Thermal Properties of Matter</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-8-Magnetism/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-blue-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-blue-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-blue-500/20 backdrop-blur-sm">
-          <span>Chapter 8</span><span>Magnetism</span>
-        </a>
-
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-9-Nature-of-Science/index.html" class="flex justify-between items-center px-6 py-4 bg-gradient-to-r from-slate-900/80 to-blue-900/60 text-white rounded-xl shadow-lg hover:from-slate-800/90 hover:to-blue-800/80 transition-all duration-300 font-semibold transform hover:-translate-y-1 border border-blue-500/20 backdrop-blur-sm">
-          <span>Chapter 9</span><span>Nature of Science</span>
-        </a>
-
-      </div>
-      <p class="text-xs text-gray-500 mt-3"><span aria-hidden="true">📖</span> Complete syllabus coverage for Class 9 Physics (PECTAA 2026) – Chapters 1 to 9</p>
-    </div>
-
-    <!-- Navigation -->
-    <div class="mt-12 text-center text-gray-600">
-      <p class="mb-2">Created by <strong class="text-purple-700">Hira Science Academy</strong> | Aligned with <strong class="text-purple-700">PECTAA 2026 Syllabus</strong></p>
-      <div class="mt-4 flex flex-wrap justify-center gap-3">
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-6-Mechanical-Properties-of-Matter/index.html" class="inline-block px-5 py-3 bg-gradient-to-r from-teal-700 to-teal-600 text-white font-semibold rounded-full shadow-lg hover:from-teal-800 hover:to-teal-700 transition-all duration-300 transform hover:-translate-y-1">← Previous: Chapter 6</a>
-        <a href="https://hiraacademy.com.pk/Physics-9th.html" class="inline-block px-6 py-3 bg-gradient-to-r from-slate-900 to-purple-800 text-white font-semibold rounded-full shadow-lg hover:from-slate-800 hover:to-purple-700 transition-all duration-300 transform hover:-translate-y-1 border border-purple-500/30"><span aria-hidden="true">📚</span> Back to Physics 9th</a>
-        <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-8-Magnetism/index.html" class="inline-block px-5 py-3 bg-gradient-to-r from-cyan-700 to-cyan-600 text-white font-semibold rounded-full shadow-lg hover:from-cyan-800 hover:to-cyan-700 transition-all duration-300 transform hover:-translate-y-1">Next: Chapter 8 →</a>
-      </div>
-    </div>
-  </main>
-
-  <!-- ===== RIGHT SIDE RAIL AD (sticky, desktop only, never overlapped) ===== -->
-  <aside class="rail-aside no-print" aria-label="Advertisement">
-    <div class="rail-sticky">
-      <p class="ad-label">Advertisement</p>
-      <div class="rail-ad-box">
-        <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="6500856282"></ins>
-      </div>
-      <script>
-        (function () {
-          var ins = document.getElementById('railAd');
-          if (!ins || !window.matchMedia('(min-width:1280px)').matches) return; // rail is hidden below 1280px
-          if (window.innerHeight < 740) { ins.style.height = '250px'; }          // short screens: keep the whole ad in view
-          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
-        })();
-      </script>
-    </div>
-  </aside>
-</div><!-- /page-grid -->
-
-  <!-- Internal Linking Section -->
-  <section class="max-w-7xl mx-auto px-6 pb-14">
-    <details class="bg-gradient-to-br from-slate-900/5 via-slate-800/5 to-purple-950/10 backdrop-blur-sm border border-purple-500/20 rounded-3xl shadow-xl p-6 transition-all">
-      <summary class="text-2xl md:text-3xl font-bold text-purple-800 cursor-pointer hover:text-purple-600 list-none flex items-center justify-center gap-3 text-center">
-        <span class="text-3xl" aria-hidden="true">📚</span> Explore Complete Learning Resources (Class 9, 10 &amp; More)
-      </summary>
-      <div class="mt-8">
-        <h2 class="text-2xl font-bold text-center text-purple-800 mb-3 tracking-wide">Explore Learning Resources Across All Grades</h2>
-        <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">From structured grade notes to exam preparation material, find everything you need to progress academically—all organized for your ease.</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Class 9 Resources -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-purple-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">📘</span> Class 9 Resources</h3>
-            <nav><ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/Mathematics-9th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🔢</span>Mathematics Notes</a></li><li><a href="https://hiraacademy.com.pk/Physics-9th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">⚛️</span>Physics Notes</a></li><li><a href="https://hiraacademy.com.pk/Chemistry-9th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🧪</span>Chemistry Notes</a></li><li><a href="https://hiraacademy.com.pk/Biology-9th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🧬</span>Biology Notes</a></li><li><a href="https://hiraacademy.com.pk/Islamiat-9th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📿</span>Islamiat Notes</a></li><li><a href="https://hiraacademy.com.pk/smart-reduced-syllabus-grade9-mathematics-2026.html" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center mt-2"><span class="mr-2" aria-hidden="true">📋</span>Smart Reduced Syllabus</a></li></ul></nav>
-          </article>
-          <!-- Class 10 Resources -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-violet-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">📗</span> Class 10 Resources</h3>
-            <nav><ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/Mathematics-10th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🔢</span>Mathematics Notes</a></li><li><a href="https://hiraacademy.com.pk/Physics-10th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">⚛️</span>Physics Notes</a></li><li><a href="https://hiraacademy.com.pk/Chemistry-10th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🧪</span>Chemistry Notes</a></li><li><a href="https://hiraacademy.com.pk/Biology-10th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🧬</span>Biology Notes</a></li><li><a href="https://hiraacademy.com.pk/PakistanStudies-10th.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🇵🇰</span>Pakistan Studies</a></li></ul></nav>
-          </article>
-          <!-- Special Resources -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-yellow-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">⭐</span> Special Resources</h3>
-            <ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🎯</span>FSC Entry Test Prep</a></li><li><a href="https://hiraacademy.com.pk/physics-numericals.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📊</span>Physics Numericals</a></li><li><a href="https://hiraacademy.com.pk/math-mistakes.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">⚠️</span>Common Math Mistakes</a></li><li><a href="https://hiraacademy.com.pk/physics-formulas.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📝</span>Physics Formulas</a></li><li><a href="https://hiraacademy.com.pk/blog.html" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center mt-2"><span class="mr-2" aria-hidden="true">📚</span>Study Blog</a></li></ul>
-          </article>
-          <!-- Quick Links -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-purple-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">🔗</span> Quick Links</h3>
-            <ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/courses-details.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🎓</span>Courses Overview</a></li><li><a href="https://hiraacademy.com.pk/contact.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📞</span>Contact Us</a></li><li><a href="https://hiraacademy.com.pk/about.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">ℹ️</span>About Us</a></li><li><a href="https://hiraacademy.com.pk/career-services.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">💼</span>Career Services</a></li><li><a href="https://hiraacademy.com.pk/student-portal.html" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center mt-2"><span class="mr-2" aria-hidden="true">🚪</span>Student Portal</a></li></ul>
-          </article>
-          <!-- Definitions & Key Resources -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-purple-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">📖</span> Definitions &amp; Key Resources</h3>
-            <ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/Math-9th-Definitions.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📘</span>Math 9 Definitions</a></li><li><a href="https://hiraacademy.com.pk/Physics-9th-Definitions.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">⚛️</span>Physics 9 Definitions</a></li><li><a href="https://hiraacademy.com.pk/grade9-math-pairing-scheme-2026.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📋</span>Math Pairing Scheme</a></li><li><a href="https://hiraacademy.com.pk/class9-physics-pairing-scheme.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📋</span>Physics Pairing Scheme</a></li><li><a href="https://hiraacademy.com.pk/grade9-mathematics-model-paper-2026.html" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center mt-2"><span class="mr-2" aria-hidden="true">📄</span>Model Paper 2026</a></li></ul>
-          </article>
-          <!-- Support & Policies -->
-          <article class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-500 border border-purple-500/10">
-            <h3 class="text-xl font-bold text-purple-700 mb-6 flex items-center"><span class="bg-red-100/40 p-3 rounded-xl text-2xl mr-3" aria-hidden="true">🛡️</span> Support &amp; Policies</h3>
-            <ul class="space-y-4 text-sm"><li><a href="https://hiraacademy.com.pk/terms.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">📜</span>Terms of Service</a></li><li><a href="https://hiraacademy.com.pk/privacy-policy.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">🔒</span>Privacy Policy</a></li><li><a href="https://hiraacademy.com.pk/refund-policy.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">💳</span>Refund Policy</a></li><li><a href="https://hiraacademy.com.pk/accessibility.html" class="hover:text-purple-600 transition inline-flex items-center"><span class="mr-2" aria-hidden="true">♿</span>Accessibility</a></li><li><a href="https://hiraacademy.com.pk/mission.html" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center mt-2"><span class="mr-2" aria-hidden="true">🎯</span>Our Mission</a></li></ul>
-          </article>
-        </div>
-        <div class="mt-10 text-center"><a href="https://hiraacademy.com.pk/index.html" class="inline-flex items-center bg-gradient-to-r from-purple-700 to-violet-700 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:from-purple-800 hover:to-violet-800 hover:shadow-xl transition-all"><span class="mr-3" aria-hidden="true">🏠</span>Return to Homepage</a></div>
-      </div>
-    </details>
+  <section aria-labelledby="resources">
+  <h2 id="resources">Class 9 Physics Chapter 7: All Notes &amp; Resources</h2>
+  <p class="n-lead2">Choose a resource below for Chapter 7 Thermal Properties of Matter, from short questions to numericals and MCQs.</p>
+  <p>Class 9 Physics Chapter 7 explores the thermal properties of matter: kinetic molecular theory, temperature, heat, thermometers, temperature scales, and plasma. This hub gathers every Chapter 7 resource in one place. Start with the <a href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter7.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics Chapter 7 definitions">Chapter 7 definitions</a> if you want quick revision, then move to the question pages below. For practice under exam timing, try the <a href="https://hiraacademy.com.pk/Physics-9th-MCQs.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics 200+ MCQs interactive test">200+ Physics MCQs interactive test</a>. You can also see paper weightings in the <a href="https://hiraacademy.com.pk/class9-physics-pairing-scheme.html" class="text-purple-700 font-semibold hover:underline" title="Grade 9 Physics pairing scheme 2027">Grade 9 physics pairing scheme for 2027</a>, and keep the <a href="https://hiraacademy.com.pk/physics-formulas.html" class="text-purple-700 font-semibold hover:underline" title="Physics formulas list">physics formulas list</a> open while solving numericals. When Chapter 7 is done, return to the <a href="https://hiraacademy.com.pk/Physics-9th.html" class="text-purple-700 font-semibold hover:underline" title="Class 9 Physics notes all chapters">Class 9 Physics notes</a> page for the next chapter.</p>
+  <p class="n-upd">Last updated: 1 December 2026</p>
+  <div class="n-resg"><a class="n-card n-res" href="exercise-short-answer-questions.html" title="Class 9 Physics Chapter 7 exercise short answer questions" aria-label="Class 9 Physics Chapter 7 exercise short answer questions"><span class="n-reshd"><span class="n-pi c-blue"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><small>Exercise</small><b>Chapter 7 Exercise Short Questions</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 exercise answers on kinetic molecular theory, temperature, heat, thermometers, and temperature scales.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a>
+  <a class="n-card n-res" href="short-answer-questions.html" title="Class 9 Physics Chapter 7 short answer questions with answers" aria-label="Class 9 Physics Chapter 7 short answer questions with answers"><span class="n-reshd"><span class="n-pi c-teal"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><small>Q&amp;A</small><b>Chapter 7 Short Answer Questions</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 short questions on kinetic molecular theory, temperature vs heat, thermometric properties, sensitivity, range, and linearity.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a>
+  <a class="n-card n-res" href="comprehensive-questions.html" title="Class 9 Physics Chapter 7 comprehensive long questions" aria-label="Class 9 Physics Chapter 7 comprehensive long questions"><span class="n-reshd"><span class="n-pi c-navy"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><small>In-Depth</small><b>Chapter 7 Comprehensive Questions</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 long answers on kinetic molecular theory, mercury-in-glass thermometer, temperature scales, and thermocouple thermometer.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a>
+  <a class="n-card n-res" href="numerical-problems.html" title="Class 9 Physics Chapter 7 numerical problems with solutions" aria-label="Class 9 Physics Chapter 7 numerical problems with solutions"><span class="n-reshd"><span class="n-pi c-brown"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span><small>Numericals</small><b>Chapter 7 Numerical Problems</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 numericals with step-by-step solutions: temperature scale conversions, thermometer readings, and temperature changes.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a>
+  <a class="n-card n-res" href="multiple-choice-questions.html" title="Class 9 Physics Chapter 7 MCQs with answers" aria-label="Class 9 Physics Chapter 7 MCQs with answers"><span class="n-reshd"><span class="n-pi c-green"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span><small>MCQs</small><b>Chapter 7 Multiple Choice Questions</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 MCQs on kinetic molecular theory, temperature scales, thermometric properties, and thermometer choices.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a>
+  <a class="n-card n-res" href="constructed-response-questions.html" title="Class 9 Physics Chapter 7 constructed response questions" aria-label="Class 9 Physics Chapter 7 constructed response questions"><span class="n-reshd"><span class="n-pi c-blue"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h6M8 4v9a3 3 0 0 1-3 3M13 11l6 7M19 11l-6 7"/></svg></span><span><small>Exam Prep</small><b>Chapter 7 Constructed Response Qs</b></span></span><span class="n-resp">Class 9 Physics Chapter 7 open-ended questions: plasma state, mercury vs alcohol thermometers, temperature scales, and absolute zero.</span><span class="n-rescta">Access resource<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></span></a></div>
+  <div class="n-card n-author" itemscope itemtype="https://schema.org/Person"><span class="n-av" aria-hidden="true">MT</span><div><a href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" itemprop="url"><strong itemprop="name">Muhammad Tayyab</strong></a> <span class="n-role" itemprop="jobTitle">Subject Specialist Physics</span><p>MSc Mathematics · Govt Christian High School Daska, Sialkot, Punjab</p><p class="n-upd">Last updated: 1 December 2026</p></div></div>
+  
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-slate-950 text-gray-100 shadow-xl relative z-10">
-    <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-      
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 text-center md:text-left">
-        
-        <!-- Column 1: Brand & Bio -->
-        <div class="flex flex-col items-center md:items-start">
-          <a href="https://hiraacademy.com.pk/" class="flex flex-col md:flex-row items-center md:items-start gap-3">
-            <img src="https://hiraacademy.com.pk/images/logo.webp" width="40" height="40" loading="lazy" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20" alt="Hira Science Academy Logo">
-            <span class="text-xl font-bold bg-gradient-to-r from-purple-300 to-violet-300 bg-clip-text text-transparent">Hira Science Academy</span>
-          </a>
-          <p class="mt-4 text-sm text-gray-200 max-w-sm mx-auto md:mx-0">
-            Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 9 BISE Punjab boards.
-          </p>
-        </div>
+  <h2 id="concepts">Key Formulas – Temperature Scales</h2>
+  <div class="n-kcg"><div class="n-card n-kc"><div class="n-kcm">\[ T_F = \frac{9}{5}T_C + 32 \]</div><b>Celsius → Fahrenheit</b><p>Converts a temperature from the Celsius scale to the Fahrenheit scale.</p></div>
+  <div class="n-card n-kc"><div class="n-kcm">\[ T_C = \frac{5}{9}(T_F - 32) \]</div><b>Fahrenheit → Celsius</b><p>Converts a temperature from the Fahrenheit scale to the Celsius scale.</p></div>
+  <div class="n-card n-kc"><div class="n-kcm">\[ T_K = T_C + 273 \]</div><b>Celsius → Kelvin</b><p>Converts a temperature from the Celsius scale to the Kelvin scale.</p></div>
+  <div class="n-card n-kc"><div class="n-kcm">\[ T_C = \frac{l}{l_{100}} \times 100 \]</div><b>Thermometer Scale Reading</b><p>Calculates the temperature from a thermometer's linear scale reading.</p></div>
+  <div class="n-card n-kc"><div class="n-kcm">\[ \text{Absolute Zero} = -273.15^\circ C \]</div><b>Lowest Possible Temperature</b><p>The lowest temperature possible, where molecular motion is minimum.</p></div>
+  <div class="n-card n-kc"><div class="n-kcm">\[ 1^\circ C = 1.8^\circ F \]</div><b>Scale Comparison</b><p>A temperature change of 1°C is equal to a change of 1.8°F.</p></div></div>
+  
 
-        <!-- Column 2: Programs -->
-        <div>
-          <h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Programs</h3>
-          <ul class="space-y-2">
-            <li><a href="https://hiraacademy.com.pk/courses-details.html#class9" class="hover:text-purple-300 transition">9th Class</a></li>
-            <li><a href="https://hiraacademy.com.pk/courses-details.html#class10" class="hover:text-purple-300 transition">10th Class</a></li>
-            <li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="hover:text-purple-300 transition">F.Sc (Pre-Medical/Pre-Engineering)</a></li>
-            <li><a href="https://hiraacademy.com.pk/fsc-entry-test.html" class="hover:text-purple-300 transition">Entry Test Preparation</a></li>
-          </ul>
-        </div>
+  <h2>Practise Next</h2>
+  <div class="n-pn"><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-MCQs.html"><span class="n-pi c-blue"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span><b>Physics 9th MCQs Online Test</b><small>Timer, result and certificate</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter7.html"><span class="n-pi c-teal"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span><b>Chapter 7 Definitions</b><small>Every key term of this chapter</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/tools/force-calculator.html"><span class="n-pi c-brown"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span><b>Force Calculator</b><small>Check F = ma answers</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/tools/acceleration-calculator.html"><span class="n-pi c-brown"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span><span><b>Acceleration Calculator</b><small>Find a from v and t</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/physics-formulas.html"><span class="n-pi c-navy"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h6M8 4v9a3 3 0 0 1-3 3M13 11l6 7M19 11l-6 7"/></svg></span><span><b>Physics Formulas Sheet</b><small>All Class 9 formulas in one place</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/smart-syllabus/9th-class/physics.html"><span class="n-pi c-green"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>9th Physics Smart Syllabus</b><small>Topics in and out this session</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/class9-physics-pairing-scheme.html"><span class="n-pi c-green"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/></svg></span><span><b>9th Physics Pairing Scheme 2027</b><small>Marks of each chapter in the paper</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/model-papers/9th-class/physics.html"><span class="n-pi c-navy"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span><b>9th Physics Model Paper 2027</b><small>Practise the full paper</small></span></a></div>
+  <div class="n-card n-defs"><span class="n-pi c-teal"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><div><b>Chapter 7 Definitions</b><p>All key terms of this chapter in one list.</p></div><a class="n-btn" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter7.html">Open definitions</a></div>
 
-        <!-- Column 3: Resources -->
-        <div>
-          <h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Resources</h3>
-          <ul class="space-y-2">
-            <li><a href="https://hiraacademy.com.pk/blog.html" class="hover:text-purple-300 transition">Study Tips &amp; Blog</a></li>
-            <li><a href="https://hiraacademy.com.pk/career-services.html" class="hover:text-purple-300 transition">Career Guidance</a></li>
-            <li><a href="https://hiraacademy.com.pk/student-portal.html" class="hover:text-purple-300 transition">Student Portal</a></li>
-            <li><a href="https://hiraacademy.com.pk/alumni-network.html" class="hover:text-purple-300 transition">Alumni Network</a></li>
-            <li><a href="https://hiraacademy.com.pk/events.html" class="hover:text-purple-300 transition">Events &amp; Workshops</a></li>
-          </ul>
-        </div>
+  <h2 id="faq">Chapter 7 Frequently Asked Questions</h2>
+  <div class="fx-list">
+  <details class="fx-item" open><summary><span class="fx-n" aria-hidden="true">1</span><span class="fx-q">What is temperature in Class 9 Physics?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Temperature is the degree of hotness or coldness of a body. It determines the direction of heat flow from a hot body to a cold body.</p></div></details>
+  <details class="fx-item"><summary><span class="fx-n" aria-hidden="true">2</span><span class="fx-q">What is the difference between heat and internal energy?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Heat is energy in transit due to a temperature difference, while internal energy is the sum of kinetic and potential energies of the molecules of an object.</p></div></details>
+  <details class="fx-item"><summary><span class="fx-n" aria-hidden="true">3</span><span class="fx-q">What is the kinetic molecular theory of matter?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>It states that matter is made of tiny particles (molecules) that are always in motion and attract each other with intermolecular forces.</p></div></details>
+  <details class="fx-item"><summary><span class="fx-n" aria-hidden="true">4</span><span class="fx-q">What are the three temperature scales?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>The three scales are Celsius (centigrade), Fahrenheit, and Kelvin (absolute). The SI unit of temperature is the Kelvin.</p></div></details>
+  <details class="fx-item"><summary><span class="fx-n" aria-hidden="true">5</span><span class="fx-q">What is absolute zero?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Absolute zero is the lowest possible temperature at which molecular motion ceases, equal to 0 K or -273.15 °C.</p></div></details>
+  <details class="fx-item"><summary><span class="fx-n" aria-hidden="true">6</span><span class="fx-q">Why is mercury used in thermometers?</span><span class="fx-ic" aria-hidden="true"></span></summary><div class="fx-a"><p>Mercury is used because it is opaque, visible, a good conductor of heat, expands uniformly, and has a low freezing point and high boiling point.</p></div></details>
+  </div>
+  
 
-        <!-- Column 4: Legal -->
-        <div>
-          <h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">Legal</h3>
-          <ul class="space-y-2">
-            <li><a href="https://hiraacademy.com.pk/terms.html" class="hover:text-purple-300 transition">Terms of Service</a></li>
-            <li><a href="https://hiraacademy.com.pk/privacy-policy.html" class="hover:text-purple-300 transition">Privacy Policy</a></li>
-            <li><a href="https://hiraacademy.com.pk/refund-policy.html" class="hover:text-purple-300 transition">Refund Policy</a></li>
-            <li><a href="https://hiraacademy.com.pk/accessibility.html" class="hover:text-purple-300 transition">Accessibility</a></li>
-          </ul>
-        </div>
+  <h2>Previous and Next</h2>
+  <nav class="n-pv" aria-label="Previous and next">
+   <a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-6-Mechanical-Properties-of-Matter/numerical-problems.html"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg><span><small>Previous chapter</small><b>Ch 6 · Numericals</b></span></a>
+   <a class="n-card n-nx" href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/multiple-choice-questions.html"><span><small>Next</small><b>Ch 7 · MCQs</b></span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+  </nav>
 
-        <!-- Column 5: About -->
-        <div>
-          <h3 class="text-sm font-semibold tracking-wider uppercase mb-4 text-white">About</h3>
-          <ul class="space-y-2">
-            <li><a href="https://hiraacademy.com.pk/about.html" class="hover:text-purple-300 transition">About Hira Academy</a></li>
-            <li><a href="https://hiraacademy.com.pk/mission.html" class="hover:text-purple-300 transition">Our Mission</a></li>
-            <li><a href="https://hiraacademy.com.pk/contact.html" class="hover:text-purple-300 transition">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
+  <h2>All Physics 9th Chapters</h2>
+  <div class="n-chs"><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-1-Physical-Quantities-and-Measurements/index.html"><span class="n-num">CH 1</span><span>Physical Quantities and Measurements</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-2-Kinematics/index.html"><span class="n-num">CH 2</span><span>Kinematics</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/index.html"><span class="n-num">CH 3</span><span>Dynamics</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-4-Turning-Effect-of-Forces/index.html"><span class="n-num">CH 4</span><span>Turning Effect of Forces</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-5-Work-and-Energy/index.html"><span class="n-num">CH 5</span><span>Work and Energy</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-6-Mechanical-Properties-of-Matter/index.html"><span class="n-num">CH 6</span><span>Mechanical Properties of Matter</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-7-Thermal-Properties-of-Matter/index.html" aria-current="page"><span class="n-num">CH 7</span><span>Thermal Properties of Matter</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-8-Magnetism/index.html"><span class="n-num">CH 8</span><span>Magnetism</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-9-Nature-of-Science/index.html"><span class="n-num">CH 9</span><span>Nature of Science</span></a></div>
+  <details class="n-card n-more">
+   <summary><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Explore Complete Learning Resources (Class 9, 10 and More)</span><svg class="ico n-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="n-morein">
+    <h2 class="n-moreh">Explore Learning Resources Across All Grades</h2>
+    <p>From structured grade notes to exam preparation material, find everything you need to progress academically—all organized for your ease.</p>
+    <div class="n-moreg"><div><h3>Class 9 Resources</h3><ul><li><a href="https://hiraacademy.com.pk/Mathematics-9th.html">Mathematics Notes</a></li><li><a href="https://hiraacademy.com.pk/Physics-9th.html">Physics Notes</a></li><li><a href="https://hiraacademy.com.pk/Chemistry-9th.html">Chemistry Notes</a></li><li><a href="https://hiraacademy.com.pk/Biology-9th.html">Biology Notes</a></li><li><a href="https://hiraacademy.com.pk/Islamiat-9th.html">Islamiat Notes</a></li><li><a href="https://hiraacademy.com.pk/smart-reduced-syllabus-grade9-mathematics-2026.html">Smart Reduced Syllabus</a></li></ul></div><div><h3>Class 10 Resources</h3><ul><li><a href="https://hiraacademy.com.pk/Mathematics-10th.html">Mathematics Notes</a></li><li><a href="https://hiraacademy.com.pk/Physics-10th.html">Physics Notes</a></li><li><a href="https://hiraacademy.com.pk/Chemistry-10th.html">Chemistry Notes</a></li><li><a href="https://hiraacademy.com.pk/Biology-10th.html">Biology Notes</a></li><li><a href="https://hiraacademy.com.pk/PakistanStudies-10th.html">Pakistan Studies</a></li></ul></div><div><h3>Special Resources</h3><ul><li><a href="https://hiraacademy.com.pk/fsc-entry-test.html">FSC Entry Test Prep</a></li><li><a href="https://hiraacademy.com.pk/physics-numericals.html">Physics Numericals</a></li><li><a href="https://hiraacademy.com.pk/math-mistakes.html">Common Math Mistakes</a></li><li><a href="https://hiraacademy.com.pk/physics-formulas.html">Physics Formulas</a></li><li><a href="https://hiraacademy.com.pk/blog.html">Study Blog</a></li></ul></div><div><h3>Quick Links</h3><ul><li><a href="https://hiraacademy.com.pk/courses-details.html">Courses Overview</a></li><li><a href="https://hiraacademy.com.pk/contact.html">Contact Us</a></li><li><a href="https://hiraacademy.com.pk/about.html">ℹ About Us</a></li><li><a href="https://hiraacademy.com.pk/career-services.html">Career Services</a></li><li><a href="https://hiraacademy.com.pk/student-portal.html">Student Portal</a></li></ul></div><div><h3>Definitions &amp; Key Resources</h3><ul><li><a href="https://hiraacademy.com.pk/Math-9th-Definitions.html">Math 9 Definitions</a></li><li><a href="https://hiraacademy.com.pk/Physics-9th-Definitions.html">Physics 9 Definitions</a></li><li><a href="https://hiraacademy.com.pk/grade9-math-pairing-scheme-2026.html">Math Pairing Scheme</a></li><li><a href="https://hiraacademy.com.pk/class9-physics-pairing-scheme.html">Physics Pairing Scheme</a></li><li><a href="https://hiraacademy.com.pk/grade9-mathematics-model-paper-2026.html">Model Paper 2026</a></li></ul></div><div><h3>Support &amp; Policies</h3><ul><li><a href="https://hiraacademy.com.pk/terms.html">Terms of Service</a></li><li><a href="https://hiraacademy.com.pk/privacy-policy.html">Privacy Policy</a></li><li><a href="https://hiraacademy.com.pk/refund-policy.html">Refund Policy</a></li><li><a href="https://hiraacademy.com.pk/accessibility.html">Accessibility</a></li><li><a href="https://hiraacademy.com.pk/mission.html">Our Mission</a></li></ul></div></div>
+    <p class="n-morehome"><a href="https://hiraacademy.com.pk/">Return to Homepage</a></p>
+   </div>
+  </details>
+ </article>
 
-      <!-- Bottom Copyright & Credits Section -->
-      <div class="mt-12 border-t border-purple-800/50 pt-6 text-center">
-        <p class="text-base text-gray-200">&copy; 2026-2027 Hira Science Academy. All rights reserved. | Class 9 Physics Notes 2026 PECTAA Syllabus</p>
-        <p class="text-sm text-gray-300 mt-2"><span aria-hidden="true">✍️</span> Prepared by <a href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" rel="author" class="text-purple-300 hover:text-white underline decoration-purple-300/50 underline-offset-2 transition-colors"><strong>Muhammad Tayyab</strong></a>, Subject Specialist Physics, Govt Christian High School Daska</p>
-      </div>
-
+ <aside class="art-rail art-keep-rail min-w-0" aria-label="Sidebar" dir="ltr">
+  <nav class="art-toc" aria-label="On this page" hidden></nav>
+  <div class="hidden lg:block n-railstick no-print">
+    <div class="rail-sticky bg-white border border-slate-200 rounded-2xl p-2 text-center">
+     <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-2">Advertisement</p>
+     <ins id="railAd" class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-4029002473204443" data-ad-slot="6500856282"></ins>
+     <script>(function(){var ins=document.getElementById('railAd');if(!ins||!window.matchMedia('(min-width:1024px)').matches)return;if(window.innerHeight<740){ins.style.height='250px';}try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}})();</script>
     </div>
-  </footer>
+   </div>
+ </aside>
+</div>
+</main>
 
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Science Academy</span>
+        </a>
+        <p>Quality subject-specialist teaching by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry), supporting students across all nine BISE boards of Punjab.</p>
+        <ul class="footer-contact">
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><a href="https://maps.app.goo.gl/A5hUiSMdjnsyn3CV8" target="_blank" rel="noopener noreferrer">Near Masjid Usman Ghani, Model Town, Daska</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer">0300-7242631 (WhatsApp chat only)</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span>Mon–Sat, 3:00–7:00 PM</span></li>
+        </ul>
+        <div class="socials">
+          <a href="https://web.facebook.com/HiraScienceAcademy.Daska" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.87v-6.99h-2.1v-2.88h2.1V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.3v1.57h2.3l-.37 2.88h-1.93v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/hira.scienceacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.25 1.13 1.13 0 0 1 0-2.25Z"/></svg>
+          </a>
+          <a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
+          </a>
+        </div>
+      </div>
 
-  <script>
-    (function(){
-      const menuButton = document.getElementById('mobile-menu-button');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if(menuButton && mobileMenu) {
-        menuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      }
-      const backToTopButton = document.getElementById('backToTop');
-      window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) backToTopButton.classList.add('show');
-        else backToTopButton.classList.remove('show');
+      <div class="footer-links">
+        <div>
+          <h2>Study</h2>
+          <ul>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+            <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Programs</h2>
+          <ul>
+            <li><a href="/courses-details.html#class9">9th Class</a></li>
+            <li><a href="/courses-details.html#class10">10th Class</a></li>
+            <li><a href="/fsc-entry-test.html">F.Sc (Pre-Medical/Pre-Engineering)</a></li>
+            <li><a href="/fsc-entry-test.html">Entry Test Preparation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/career-services.html">Career Guidance</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
+            <li><a href="/alumni-network.html">Alumni Network</a></li>
+            <li><a href="/events.html">Events &amp; Workshops</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Hira Academy</a></li>
+            <li><a href="/mission.html">Our Mission</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/refund-policy.html">Refund Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Serving students across all 9 BISE Punjab Boards (Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal).</p>
+  </div>
+</footer>
+
+<script src="/site-search.js" defer></script>
+<script src="/js/hira.js" defer></script>
+<script src="/js/blog-article.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var qs = [].slice.call(document.querySelectorAll('.n-q'));
+  var all = document.getElementById('n-all'), count = document.getElementById('n-count');
+  var base = count ? count.textContent : '';
+  function isMcq(q) { return q.classList.contains('n-mcq'); }
+  function openCount() { return qs.filter(function (q) { return q.classList.contains('is-open'); }).length; }
+  function sync() {
+    var n = openCount(), full = n === qs.length;
+    if (all) { all.setAttribute('aria-pressed', full ? 'true' : 'false'); all.firstChild.textContent = all.getAttribute(full ? 'data-on' : 'data-off'); }
+    if (count) count.textContent = n ? n + ' of ' + qs.length + ' answers open' : base;
+  }
+  function toggle(q, open) {
+    q.classList.toggle('is-open', open);
+    var b = q.querySelector('.n-show');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); var t = b.firstChild; if (t) t.textContent = (open ? 'Hide ' : 'Show ') + (b.textContent.indexOf('solution') > -1 ? 'solution' : 'answer'); }
+  }
+  qs.forEach(function (q) {
+    var b = q.querySelector('.n-show');
+    if (b && !isMcq(q)) b.addEventListener('click', function () { toggle(q, !q.classList.contains('is-open')); sync(); });
+    var c = q.querySelector('.n-collapse');
+    if (c) c.addEventListener('click', function () {
+      toggle(q, false); sync();
+      if (q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'start' });
+      var f = q.querySelector(isMcq(q) ? '.n-check' : '.n-show'); if (f) f.focus({ preventScroll: true });
+    });
+  });
+  if (all) all.addEventListener('click', function () { var on = openCount() !== qs.length; qs.forEach(function (q) { toggle(q, on); }); sync(); });
+  function openId(id) { var q = document.getElementById(id); if (q && q.classList.contains('n-q')) { toggle(q, true); sync(); } }
+  document.querySelectorAll('.n-jump a, [data-open]').forEach(function (a) { a.addEventListener('click', function () { openId(a.getAttribute('href').slice(1)); }); });
+  if (location.hash) openId(location.hash.slice(1));
+  window.addEventListener('hashchange', function () { openId(location.hash.slice(1)); });
+  if (qs[0] && !isMcq(qs[0])) toggle(qs[0], true);
+  sync();
+
+  /* MCQs: one question at a time, like the Physics 9th MCQs test */
+  var mcqs = qs.filter(isMcq);
+  var res = document.getElementById('n-result'), quiz = document.getElementById('n-quiz');
+  var qcur = 0, timer;
+  var auto = document.getElementById('autoNext'), AKEY = 'hira_mcq_autonext';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (auto) {
+    try { var sv = localStorage.getItem(AKEY); if (sv !== null) auto.checked = sv === '1'; } catch (e) {}
+    auto.addEventListener('change', function () { try { localStorage.setItem(AKEY, auto.checked ? '1' : '0'); } catch (e) {} });
+  }
+  function picked(q) { var p = q.querySelector('.mcq-option[aria-pressed="true"]'); return p ? p.getAttribute('data-o') : ''; }
+  function optText(q, k) { var o = q.querySelector('.mcq-option[data-o="' + k + '"] .ot'); return o ? o.innerHTML : ''; }
+  var top = document.getElementById('n-qtop'), prevB = document.getElementById('n-prev'), nextB = document.getElementById('n-next');
+  var grid = [].slice.call(document.querySelectorAll('.question-number-btn'));
+  function progress() {
+    var d = 0, r = 0;
+    mcqs.forEach(function (q, i) {
+      var done = q.hasAttribute('data-done'); if (done) { d++; if (picked(q) === q.getAttribute('data-ans')) r++; }
+      if (grid[i]) { grid[i].classList.toggle('answered', done); grid[i].classList.toggle('current', i === qcur); grid[i].classList.toggle('visited', !done && i !== qcur); }
+    });
+    document.getElementById('n-done').textContent = d; 
+    document.getElementById('n-barfill').style.width = (d * 100 / mcqs.length) + '%';
+    return d;
+  }
+  function show(i, focus) {
+    if (i < 0 || i >= mcqs.length) return;
+    clearTimeout(timer); qcur = i;
+    mcqs.forEach(function (q, k) { q.classList.toggle('is-cur', k === i); });
+    document.getElementById('n-cur').textContent = i + 1;
+    prevB.disabled = i === 0;
+    nextB.firstChild.textContent = i === mcqs.length - 1 ? 'See result' : 'Next';
+    progress();
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    if (focus) { var f = mcqs[i].querySelector('.mcq-option:not([disabled])') || mcqs[i].querySelector('h3'); if (f) f.focus({ preventScroll: true }); }
+  }
+  function showResult(scroll) {
+    if (!res) return;
+    var ok = 0, no = 0, skip = 0, rev = '';
+    mcqs.forEach(function (q) {
+      var a = q.getAttribute('data-ans'), p = q.hasAttribute('data-done') ? picked(q) : '';
+      if (!p) { skip++; return; }
+      if (p === a) { ok++; return; }
+      no++;
+      rev += '<div class="mq-wrong"><h4><span>' + q.querySelector('h3').textContent + '</span><a href="#' + q.id + '">See question</a></h4>' +
+        '<p class="n-rq">' + q.querySelector('.mq-stem').innerHTML + '</p>' +
+        '<div class="mq-opt no"><span class="ol">' + p + '</span><span>' + optText(q, p) + '</span><span class="tag">Your answer</span></div>' +
+        '<div class="mq-opt ok"><span class="ol">' + a + '</span><span>' + optText(q, a) + '</span><span class="tag">Correct</span></div>' +
+        (q.querySelector('.mq-exp') ? '<div class="mq-exp">' + q.querySelector('.mq-exp').innerHTML + '</div>' : '') + '</div>';
+    });
+    var n = mcqs.length, pct = Math.round(ok * 100 / n);
+    var lv = pct >= 90 ? ['Outstanding', 'outstanding'] : pct >= 80 ? ['Excellent', 'excellent'] : pct >= 70 ? ['Very good', 'very-good'] : pct >= 60 ? ['Good', 'good'] : pct >= 40 ? ['Keep practising', 'average'] : ['Revise the chapter and try again', 'poor'];
+    document.getElementById('n-rline').textContent = 'Your score: ' + ok + ' / ' + n + ' (' + pct + '%)';
+    document.getElementById('n-pct').textContent = pct + '%';
+    var c = document.getElementById('n-circle'); c.className = 'score-circle score-' + lv[1]; c.style.setProperty('--percentage', pct);
+    document.getElementById('n-level').textContent = lv[0];
+    document.getElementById('n-ok').textContent = ok; document.getElementById('n-no').textContent = no; document.getElementById('n-skip').textContent = skip;
+    document.getElementById('n-review').innerHTML = no ? '<h4 class="n-revh">Review your wrong answers</h4>' + rev : (skip ? '' : '<p class="mq-center n-allok">All answers are correct. Well done!</p>');
+    res.hidden = false;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([res]).catch(function () {});
+    if (scroll) { res.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); res.focus({ preventScroll: true }); }
+  }
+  function nextOpen(from) { for (var k = from + 1; k < mcqs.length; k++) if (!mcqs[k].hasAttribute('data-done')) return k; for (k = 0; k < from; k++) if (!mcqs[k].hasAttribute('data-done')) return k; return -1; }
+  function resetQ(q) {
+    q.querySelectorAll('.mcq-option').forEach(function (o) { o.disabled = false; o.setAttribute('aria-pressed', 'false'); o.classList.remove('is-right', 'is-wrong', 'selected'); });
+    var fb = q.querySelector('.n-fb'); fb.textContent = ''; fb.className = 'n-fb';
+    q.removeAttribute('data-done'); toggle(q, false);
+  }
+  var locked = false;            /* after the result: answers are shown and cannot change */
+  function reveal(on) {
+    mcqs.forEach(function (q) {
+      var ans = q.getAttribute('data-ans'), p = picked(q), fb = q.querySelector('.n-fb');
+      q.querySelectorAll('.mcq-option').forEach(function (x) {
+        var k = x.getAttribute('data-o');
+        x.classList.toggle('is-right', on && k === ans); x.classList.toggle('is-wrong', on && !!p && k === p && p !== ans); x.disabled = on;
       });
-      backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      const toggleBtn = document.getElementById('toggleChapters');
-      const chaptersList = document.getElementById('chaptersList');
-      if(toggleBtn && chaptersList){
-        toggleBtn.addEventListener('click', () => chaptersList.classList.toggle('hidden'));
-      }
-      const progressBar = document.getElementById('readingProgressBar');
-      function updateProgressBar() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const winHeight = window.innerHeight;
-        const docHeight = document.documentElement.scrollHeight;
-        const maxScroll = docHeight - winHeight;
-        const scrollPercent = (scrollTop / maxScroll) * 100;
-        if (progressBar) progressBar.style.width = scrollPercent + '%';
-      }
-      window.addEventListener('scroll', updateProgressBar);
-      window.addEventListener('resize', updateProgressBar);
-      updateProgressBar();
-    })();
-  </script>
+      fb.className = 'n-fb' + (on ? (p === ans ? ' ok' : ' no') : '');
+      fb.textContent = !on ? '' : !p ? 'Not tried. The correct answer is ' + ans + '.' : p === ans ? 'Correct.' : 'Your answer ' + p + ' is wrong. The correct answer is ' + ans + '.';
+      toggle(q, on);
+    });
+  }
+  mcqs.forEach(function (q, idx) {
+    var opts = [].slice.call(q.querySelectorAll('.mcq-option'));
+    opts.forEach(function (o) { o.addEventListener('click', function () {
+      if (locked) return;
+      opts.forEach(function (x) { var on = x === o; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('selected', on); });
+      q.setAttribute('data-done', '');
+      var d = progress();
+      clearTimeout(timer);
+      if (d === mcqs.length) { timer = setTimeout(function () { finish(); }, 600); return; }
+      if (auto && auto.checked) { var nx = nextOpen(idx); timer = setTimeout(function () { if (qcur === idx && nx > -1) show(nx, true); }, 450); }
+    }); });
+  });
+  function finish() { locked = true; reveal(true); showResult(true); }
+  if (prevB) prevB.addEventListener('click', function () { show(qcur - 1, true); });
+  if (nextB) nextB.addEventListener('click', function () { if (qcur === mcqs.length - 1) finish(); else show(qcur + 1, true); });
+  grid.forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-i'), true); }); });
+  if (quiz) {
+    quiz.classList.add('js');
+    quiz.addEventListener('keydown', function (e) {
+      if (e.target.closest('input,textarea')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(qcur + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(qcur - 1, true); }
+    });
+    /* swipe left or right on a phone */
+    var sx = 0, sy = 0;
+    quiz.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    quiz.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(qcur + (dx < 0 ? 1 : -1), false); }, { passive: true });
+  }
+  function hashQ() { var h = location.hash.slice(1), k = mcqs.findIndex(function (q) { return q.id === h; }); if (k > -1) show(k, false); }
+  window.addEventListener('hashchange', hashQ);
+  var calc = document.getElementById('n-calc'), ra = document.getElementById('n-resetall'), again = document.getElementById('n-again');
+  if (calc) calc.addEventListener('click', finish);
+  function resetAll() { locked = false; reveal(false); mcqs.forEach(resetQ); if (res) res.hidden = true; show(0, true); if (top) top.scrollIntoView({ block: 'start' }); }
+  if (ra) ra.addEventListener('click', resetAll);
+  if (again) again.addEventListener('click', resetAll);
+  if (mcqs.length) { show(0, false); hashQ(); }
+
+  /* copy link, with a fallback */
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); ok ? res() : rej();
+    });
+  }
+  document.querySelectorAll('.n-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var b = btn.querySelector('span');
+      var done = function (t) { if (b) b.textContent = t; setTimeout(function () { if (b) b.textContent = 'Copy link'; }, 2500); };
+      try { copyText(btn.getAttribute('data-url') || location.href).then(function () { done('Copied'); }, function () { done('Copy failed'); }); } catch (e) { done('Copy failed'); }
+    });
+  });
+  var tw = document.querySelector('.n-tabs .n-wrap'), cur = tw && tw.querySelector('[aria-current]');
+  if (cur && cur.offsetLeft + cur.offsetWidth > tw.clientWidth) tw.scrollLeft = cur.offsetLeft - 16;
+})();
+</script>
 </body>
 </html>
