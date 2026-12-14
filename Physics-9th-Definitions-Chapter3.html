@@ -48,7 +48,6 @@
   <meta name="twitter:site" content="@HiraScienceAcademy" />
 
   <!-- MathJax -->
-  <script src="https://polyfill-fastly.io/v3/polyfill.min.js?features=es6"></script>
   <script>
     window.MathJax = {
       tex: {
@@ -63,568 +62,970 @@
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              200: '#bae6fd',
-              300: '#7dd3fc',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              800: '#075985',
-              900: '#0c4a6e'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/hira.css">
+  <link rel="stylesheet" href="/css/theme-deep.css">
+  <link rel="stylesheet" href="/css/theme-deep-tw.css">
+  <link rel="stylesheet" href="/css/blog-article.css">
+  <link rel="stylesheet" href="/css/blog-polish.css">
   <style>
-    .nav-link { position: relative; transition: color 0.2s; }
-    .nav-link.active { color: #0284c7; font-weight: 600; }
-    .student-portal-blink {
-      animation: portalPulse 1.8s infinite ease-in-out;
-      position: relative;
-    }
-    .student-portal-blink:after {
-      content: "";
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 10px;
-      height: 10px;
-      background: #22c55e;
-      border-radius: 50%;
-      animation: portalPulse 1.8s infinite;
-    }
-    @keyframes portalPulse {
-      0% { box-shadow: 0 0 0 #fac815; transform: scale(1); }
-      50% { box-shadow: 0 0 18px #fac815; }
-      100% { box-shadow: 0 0 0 #fac815; transform: scale(1); }
-    }
-    .chapter-link {
-      transition: all 0.15s;
-    }
-    .chapter-link:hover {
-      transform: translateX(4px);
-    }
-    .definition-card {
-      transition: all 0.2s ease;
-    }
-    .definition-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
-    }
-    .math-block {
-      background: #f1f5f9;
-      padding: 0.75rem 1rem;
-      border-radius: 0.75rem;
-      border-left: 4px solid #0284c7;
-      margin-top: 0.5rem;
-      font-family: 'Courier New', monospace;
-      overflow-x: auto;
-    }
-  </style>
+/* Notes page parts (new). Everything else comes from the site's shared CSS files. */
+:root{--n-ink:#102a43;--n-ink2:#334155;--n-txt:#1e293b;--n-muted:#4b5a6e;--n-blue:#2563eb;--n-blue-d:#1d4ed8;--n-amber:#f59e0b;--n-line:#d5e0ee;--n-green:#15803d;--n-brown:#b45309;--n-teal:#0f766e;--n-mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+html{scroll-padding-top:calc(var(--header-h,64px) + 64px)}
+.n-preview{background:#102a43;color:#fff;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}
+.ico{flex:none;vertical-align:-.2em}
+.n-wrap{max-width:var(--art-max,1240px);margin:0 auto;padding:0 16px}
+@media(min-width:641px){.n-wrap{padding:0 24px}}
+.n-card{background:#fff;border:1px solid var(--n-line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -14px rgba(15,23,42,.18)}
+/* chapter tab bar: sticks under the site header, swipe on phones */
+.n-tabs{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:var(--header-h,64px);z-index:40}
+.n-tabs .n-wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.n-tabs .n-wrap::-webkit-scrollbar{display:none}
+.n-tabs .n-ch{flex:none;align-self:center;font:700 14px/1.2 Inter,system-ui,sans-serif;color:var(--n-ink);padding-right:12px;border-right:1px solid #e2e8f0;margin-right:4px;white-space:nowrap}
+.n-chm{display:none}
+@media(max-width:767px){.n-tabs .n-ch{display:none}.n-chm{display:block;padding:8px 16px 0;font:700 14px/1.3 Inter,system-ui,sans-serif;color:var(--n-ink)}}
+.n-tabs a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #e2e8f0;font:600 14px/1 Inter,system-ui,sans-serif;color:var(--n-ink2) !important;text-decoration:none !important;background:#fff}
+.n-tabs a:hover{border-color:#93c5fd}
+.n-tabs a[aria-current]{background:var(--n-ink);border-color:var(--n-ink);color:#fff !important}
+/* PDF first */
+.n-pdfwrap{margin:0 0 4px}
+@media(min-width:1024px){.art-grid.art-keep{padding-top:24px !important}}
+.n-pdf{padding:14px}
+.n-lead{margin:2px 2px 14px !important;line-height:1.75;text-align:justify;color:var(--n-txt)}
+.n-inside{margin:0 0 12px}
+.n-inside b{display:block;color:var(--n-ink);font-size:16px;margin:2px 2px 8px}
+.n-inside ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.n-inside li{margin:0;padding:6px 11px;border-radius:999px;background:#fef3c7;border:1px solid #fde68a;color:#78350f;font-size:13.5px;line-height:1.3;text-align:left !important}
+.n-pdfbar{display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #e2e8f0}
+.n-pdfhead{display:flex;gap:12px;align-items:center;justify-content:center;min-width:0;text-align:center}
+.n-pdfhead>div{text-align:left}
+.n-pi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.n-pdfhead b{display:block;color:var(--n-ink);font-size:16px}
+.n-pdfhead span{font-size:13.5px;color:var(--n-muted)}
+.n-pdfhead strong{color:var(--n-ink);font-weight:700}
+.art-stamp strong{font-weight:800}
+.n-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.n-acts .n-btn,.n-pdf .n-share a,.n-pdf .n-share button{width:100%;min-width:0;height:46px;min-height:46px;padding:0 10px;gap:8px;white-space:nowrap;font-size:15px;box-sizing:border-box;border-width:1px;border-style:solid}
+.n-pdf .n-share a,.n-pdf .n-share button{border-color:transparent}
+@media(max-width:400px){.n-acts .n-btn,.n-pdf .n-share a,.n-pdf .n-share button{font-size:14px;gap:6px}}
+
+.n-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:700 15px/1 Inter,system-ui,sans-serif;text-decoration:none !important;border:1px solid transparent;cursor:pointer}
+.n-btn-a{background:var(--n-amber);color:var(--n-ink) !important}
+.n-btn-a:hover{background:#d97706}
+.n-btn-o{background:#fff;color:var(--n-ink) !important;border-color:#cbd5e1}
+.n-btn-o:hover{border-color:var(--n-ink)}
+.n-frame{position:relative;height:78vh;min-height:460px;max-height:820px;border-radius:10px;overflow:hidden;background:#f1f5f9}
+.n-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:640px){.n-frame{height:70vh;min-height:420px}}
+/* ad placeholders (preview only: the real page keeps the real ad code) */
+.n-ad{margin:20px 0;text-align:center}
+.n-ad small{display:block;font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.n-ad>div{height:120px;border:1px dashed #cbd5e1;border-radius:10px;background:repeating-linear-gradient(45deg,#f8fafc 0 10px,#f1f5f9 10px 20px);display:grid;place-items:center;color:#64748b;font:500 13px/1.4 var(--n-mono)}
+.n-railstick{position:sticky;top:calc(var(--header-h,64px) + 72px);align-self:flex-start}
+@media(min-width:1024px) and (max-height:760px){.n-ad.n-rail-ad>div{height:250px !important}}
+.n-ad.n-rail-ad{margin:0}
+.n-ad.n-rail-ad>div{height:600px;width:300px;max-width:100%}
+/* intro */
+.n-intro{padding:18px}
+.n-intro p{margin:0;line-height:1.75;text-align:justify;color:var(--n-txt)}
+/* jump chips */
+.n-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.n-jump a{min-width:52px;min-height:40px;display:grid;place-items:center;padding:0 10px;border-radius:10px;background:#fff;border:1px solid var(--n-line);font:700 14px/1 var(--n-mono);color:var(--n-ink) !important;text-decoration:none !important}
+.n-jump a:hover{border-color:var(--n-brown);color:var(--n-brown) !important}
+.n-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.n-tools span{font-size:14px;color:var(--n-muted)}
+/* question cards: numericals amber-brown, examples teal */
+.n-q{border-top:4px solid var(--n-brown);padding:18px;margin-bottom:16px}
+.n-q.n-ex{border-top-color:var(--n-teal)}
+.n-qh{display:flex;gap:12px;align-items:flex-start}
+.n-badge{flex:none;font:700 13px/1 var(--n-mono);color:var(--n-brown);background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:7px 9px}
+.n-ex .n-badge{color:var(--n-teal);background:#ccfbf1;border-color:#5eead4}
+.n-qt{flex:1;min-width:0;overflow-x:auto;margin:0 !important;font-weight:600;color:var(--n-ink);line-height:1.7;text-align:justify}
+.n-show{margin-top:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink);font:700 14px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.n-show:hover{border-color:var(--n-ink)}
+.n-chev{transition:transform .2s}
+.n-sol{display:none;margin-top:14px;border-top:1px dashed #e2e8f0;padding-top:4px}
+.n-q.is-open .n-sol{display:block}
+.n-q.is-open .n-show .n-chev{transform:rotate(180deg)}
+.n-lbl{display:flex;align-items:center;gap:8px;font:800 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--n-muted);margin:16px 0 8px}
+.n-lbl::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.n-given{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:12px 14px;font-size:15px}
+.n-given span{min-width:0;overflow-x:auto}
+.n-given span:nth-child(odd){font-weight:700;color:var(--n-muted)}
+.n-find{margin:0 !important;font-size:15px}
+.n-formula{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;overflow-x:auto;color:var(--n-ink);font-size:15px}
+.n-step{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left}
+.n-step mjx-container[display="true"]{text-align:left !important;margin:.4em 0 !important}
+@media(max-width:400px){.n-step mjx-container{font-size:90% !important}}
+.n-part{font-weight:700;color:var(--n-ink);margin:12px 0 2px !important}
+.n-sol p{margin:6px 0;font-size:15px}
+.n-ans{margin-top:16px;background:#ecfdf3;border:1px solid #86efac;border-radius:10px;padding:12px 14px;color:#14532d;font-weight:700;display:flex;gap:10px;align-items:flex-start;overflow-x:auto}
+.n-ans .ico{color:var(--n-green);margin-top:3px}
+/* formulas and tip */
+.n-flist{padding:4px 18px}
+.n-flist div{padding:12px 0;border-bottom:1px solid #eef2f7;overflow-x:auto}
+.n-flist div:last-child{border:0}
+.n-flist b{color:var(--n-ink)}
+.n-tip{padding:16px 18px;border-left:5px solid var(--n-amber);display:flex;gap:12px;margin-top:14px}
+.n-tip .ico{color:var(--n-brown);margin-top:2px}
+.n-tip p{margin:0 !important;line-height:1.75;text-align:justify}
+/* practise next */
+.n-pn{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.n-pn a{display:flex;gap:12px;align-items:center;padding:14px;text-decoration:none !important;color:var(--n-ink) !important;min-height:64px}
+.n-pn a:hover{border-color:var(--n-blue)}
+.n-pn b{display:block;font-size:15px}
+.n-pn small{color:var(--n-muted);font-size:13px}
+.c-blue{background:#dbeafe;color:var(--n-blue-d)}.c-green{background:#dcfce7;color:var(--n-green)}.c-brown{background:#fef3c7;color:var(--n-brown)}.c-teal{background:#ccfbf1;color:var(--n-teal)}.c-navy{background:#e2e8f0;color:var(--n-ink)}
+/* share */
+.n-sharebox{padding:18px;margin:24px 0}
+.n-sharebox h3{margin:0 0 4px;font-size:18px;color:var(--n-ink);display:flex;align-items:center;gap:8px}
+.n-sharebox p{margin:0 0 12px;color:var(--n-ink2);font-size:15px}
+.n-share{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:768px){.n-share{grid-template-columns:repeat(4,1fr)}}
+.n-share a,.n-share button{min-height:44px;padding:0 12px;border-radius:999px;border:0;color:#fff !important;font:700 14px/1 Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none !important;cursor:pointer;white-space:nowrap}
+.n-s-wa{background:#16a34a}.n-s-fb{background:#1877f2}.n-s-x{background:#111827}.n-s-cp{background:#1d4ed8}
+.n-share a:hover,.n-share button:hover{filter:brightness(.92)}
+.n-sharelbl{display:flex;align-items:center;gap:10px;margin:14px 0 10px !important;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--n-muted);text-align:center !important}
+.n-sharelbl::before,.n-sharelbl::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.n-mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--n-muted)}
+.n-mini a,.n-mini button{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:#fff !important;border:0;cursor:pointer}
+/* previous / next */
+.n-pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:8px}
+.n-pv a{padding:16px;text-decoration:none !important;display:flex;gap:12px;align-items:center;color:var(--n-ink) !important;min-height:72px}
+.n-pv a:hover{border-color:var(--n-blue)}
+.n-pv small{display:block;color:var(--n-muted);font:600 12px/1.4 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.n-pv b{display:block}
+.n-pv .n-nx{justify-content:flex-end;text-align:right}
+/* chapters */
+.n-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.n-chs a{padding:12px 14px;text-decoration:none !important;color:var(--n-ink) !important;display:flex;gap:10px;align-items:center;min-height:56px}
+.n-chs a:hover{border-color:var(--n-blue)}
+.n-chs a[aria-current]{border-color:var(--n-blue);background:#eff6ff}
+.n-chs .n-num{font:700 12px/1 var(--n-mono);color:var(--n-muted);flex:none;width:38px}
+.n-defs{display:flex;align-items:center;gap:14px;padding:16px;margin-top:16px;flex-wrap:wrap}
+.n-defs>div{flex:1 1 200px;min-width:0}
+.n-defs b{display:block;color:var(--n-ink);font-size:16px}
+.n-defs p{margin:2px 0 0 !important;color:var(--n-ink2);font-size:14px;text-align:left !important}
+.n-defs .n-btn{background:var(--n-ink);color:#fff !important}
+@media(max-width:640px){.n-defs .n-btn{width:100%}}
+/* rail card */
+.n-rc{padding:16px;font-size:14px}
+.n-rc b{display:block;color:var(--n-ink);margin-bottom:4px;font-size:15px}
+.n-rc p{margin:0 0 10px;color:var(--n-ink2)}
+.n-rc .n-btn{min-height:38px;font-size:14px;padding:0 14px;background:var(--n-ink);color:#fff !important}
+.art-hero .hero-p,.art-hero .art-stamp{text-align:start !important;text-align-last:auto !important}
+.art-body{background:transparent !important;border:0 !important;padding:0 !important}
+.art-body p,.art-body li{text-align:justify}
+/* v2: question cards */
+.n-q{padding:0;overflow:hidden;border-top:0;border-left:4px solid var(--n-brown)}
+.n-q.n-ex{border-left-color:var(--n-teal)}
+.n-qh{padding:16px 16px 4px}
+.n-qmain{flex:1;min-width:0}
+.n-kind{display:block;font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--n-muted);margin-bottom:4px}
+h3.n-qt{font-size:16.5px !important;line-height:1.65 !important;margin:0 !important;font-weight:600 !important;color:var(--n-ink) !important;text-align:left;overflow-x:auto}
+.n-q>.n-show{margin:10px 16px 16px}
+.n-sol{margin:0;padding:4px 16px 16px;border-top:1px solid #e2e8f0;background:#fbfdff}
+.n-gf{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.n-gf{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.n-box{border-radius:12px;padding:12px 14px;border:1px solid #e2e8f0;background:#fff;min-width:0;margin-top:10px}
+.n-gf .n-box{margin-top:0}
+.n-box .n-lbl{margin:0 0 8px !important;font-size:12px !important}
+.n-b-given{background:#f0f7ff;border-color:#cfe2fb}
+.n-b-find{background:#f0fdfa;border-color:#c7ece5}
+.n-b-formula{background:#eff6ff;border-color:#bfdbfe}
+.n-b-formula .n-formula{background:none;border:0;padding:0}
+.n-b-sol{border-left:3px solid var(--n-blue)}
+.n-given{background:none;border:0;padding:0}
+.n-box .n-find,.n-box .n-given,.n-box .n-formula{font-size:15px !important;line-height:1.6;text-align:left !important}
+.n-ans{align-items:center}
+.n-ans>div{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-x:auto}
+.n-anslbl{font:800 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#166534}
+.n-qnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:14px}
+.n-qnav a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink) !important;font:700 14px/1 var(--n-mono);text-decoration:none !important;justify-self:start}
+.n-qnav a:last-child{justify-self:end}
+.n-collapse{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:none;color:var(--n-blue-d);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+/* maths: scroll long lines inside their box, with a soft edge hint */
+.n-step{-webkit-overflow-scrolling:touch;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,0),#fff 70%) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(15,23,42,.12),transparent),radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.12),transparent) 100% 0;background-repeat:no-repeat;background-size:40px 100%,40px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+.n-step mjx-container{outline:none}
+@media(max-width:430px){.n-qh{padding:14px 14px 2px}.n-sol{padding:4px 12px 14px}.n-box{padding:10px 12px}.n-q>.n-show{margin:8px 14px 14px}h3.n-qt{font-size:15.5px !important}}
+/* focus rings */
+.n-show:focus-visible,.n-opt:focus-visible,.n-btn:focus-visible,.n-qnav a:focus-visible,.n-collapse:focus-visible,.n-tabs a:focus-visible,.n-jump a:focus-visible,.n-share a:focus-visible,.n-share button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.n-all[aria-pressed="true"]{background:var(--n-ink);color:#fff;border-color:var(--n-ink)}
+/* PDF */
+.n-load{position:absolute;inset:0;display:grid;place-items:center;color:#64748b;font:600 14px/1 Inter,system-ui,sans-serif}
+.n-frame iframe{z-index:1}
+.n-pdfhelp{margin:8px 2px 0 !important;font-size:13px;color:var(--n-muted);text-align:center !important}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.n-chev{transition:none}*{animation:none !important;transition:none !important}}
+
+.n-pv a.n-nx{background:#102a43;border-color:#102a43;color:#fff !important}
+.n-pv a.n-nx small{color:#dbeafe}
+.n-pv a.n-nx svg{color:#fff;stroke:#fff}
+.n-pv a.n-nx:hover{background:#1e3a5f;border-color:#1e3a5f}
+.n-pv a.n-nx:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+/* real pages */
+.n-adw{margin:22px 0}
+.n-adph{min-height:120px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 10px,#e9eef5 10px,#e9eef5 20px);border:1px dashed #cbd5e1;border-radius:12px;color:#64748b;font:600 13px/1.4 ui-monospace,monospace}
+.n-railstick .n-adph{min-height:600px}
+.n-b-ans{border-left:3px solid var(--n-blue);font-size:15.5px;line-height:1.7;color:var(--n-ink2);overflow-x:auto}
+.n-b-ans .n-at{margin:0 0 8px;text-align:justify}
+.n-b-ans .n-at:last-child{margin-bottom:0}
+.n-b-ans ul,.n-b-ans ol{margin:6px 0 10px 20px}
+.n-b-ans ul{list-style:disc}.n-b-ans ol{list-style:decimal}
+.n-key{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:10px;background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;font-weight:600;font-size:15px;text-align:left}
+.n-key .ico{flex:none;margin-top:3px;color:#16a34a}
+.n-eq{margin:8px 0;padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;overflow-x:auto;text-align:left}
+.n-fig{margin:12px 0;text-align:center}
+.n-fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid #e2e8f0;margin:0 auto;background:#fff}
+.n-fig img{width:auto;max-width:100%;max-height:min(280px,42vh);object-fit:contain;padding:6px}
+@media(min-width:768px){.n-fig img{max-height:320px}}
+@media(min-width:1024px){.ad-inline-holder{display:none}}
+.n-fig figcaption{font-size:13.5px;color:var(--n-muted);margin-top:6px}
+.n-tw{overflow-x:auto;margin:10px 0}
+.n-tb{border-collapse:collapse;width:100%;min-width:420px;font-size:14.5px}
+.n-tb th,.n-tb td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;vertical-align:top}
+.n-tb th{background:#f1f5f9;color:var(--n-ink)}
+.n-flist .n-eq,.n-flist>div{margin:6px 0}
+/* MCQs: same look as the Physics 9th MCQs test page */
+.mq-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.25rem;box-shadow:0 6px 22px -14px rgba(15,23,42,.25);margin:1rem 0}
+@media(min-width:640px){.mq-card{padding:1.75rem}}
+.mq-head{text-align:center;margin-bottom:1rem}
+.mq-badge{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;border-radius:999px;background:#dbeafe;color:#1d4ed8;margin-bottom:.5rem}
+.mq-title{font-family:Montserrat,Poppins,sans-serif;font-weight:800;font-size:1.3rem !important;color:#102a43;margin:.2rem 0 .4rem !important;text-align:center !important;justify-content:center}
+.mq-sub{color:#102a43;font-size:1.05rem;font-weight:700;margin:0 !important;text-align:center !important}
+.mq-q{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1.1rem;box-shadow:0 6px 22px -14px rgba(15,23,42,.25);margin:0 0 1rem;scroll-margin-top:calc(var(--header-h,64px) + 70px)}
+@media(min-width:640px){.mq-q{padding:1.5rem}}
+.mq-q-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.mq-q-top h3{margin:0 !important;font-size:1.05rem !important;color:#102a43}
+.mq-src{font-size:.72rem;color:#4b5a6e;background:#f1f5f9;border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+.mq-stem{background:#f8fafc;border-left:4px solid #2563eb;border-radius:10px;padding:.85rem 1rem;margin-bottom:1rem;font-weight:600;color:#102a43;line-height:1.6;overflow-x:auto}
+.mcq-option{display:flex;align-items:center;gap:.75rem;width:100%;min-height:56px;padding:.7rem .9rem;margin-bottom:.6rem;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;background:#fff;text-align:left;font:inherit;transition:border-color .15s,background .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.mcq-option:hover:not([disabled]){border-color:#2563eb;background:#eff6ff}
+.mcq-option.selected{border-color:#1d4ed8;background:#dbeafe}
+.mcq-option .ol{flex:none;width:2rem;height:2rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#e2e8f0;color:#1e293b}
+.mcq-option.selected .ol{background:#1d4ed8;color:#fff}
+.mcq-option .ot{font-size:1rem;line-height:1.45;color:#1e293b;min-width:0}
+.mcq-option.is-right{border-color:#059669;background:#ecfdf5}.mcq-option.is-right .ol{background:#059669;color:#fff}
+.mcq-option.is-wrong{border-color:#dc2626;background:#fef2f2}.mcq-option.is-wrong .ol{background:#dc2626;color:#fff}
+.mcq-option[disabled]{cursor:default}
+.mcq-option:focus-visible,.mq-btn:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+.mq-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:.92rem;border:2px solid transparent;cursor:pointer;text-decoration:none !important}
+.mq-btn-amber{background:#f59e0b;color:#102a43 !important}.mq-btn-amber:hover{background:#fbbf24}
+.mq-btn-blue{background:#2563eb;color:#fff !important}.mq-btn-blue:hover{background:#1d4ed8}
+.mq-btn-ghost{background:#fff;color:#1e40af !important;border-color:#bfdbfe}.mq-btn-ghost:hover{background:#eff6ff}
+.mq-btn-red{background:#fff;color:#b91c1c !important;border-color:#fecaca}.mq-btn-red:hover{background:#fef2f2}
+.mq-exp{text-align:left !important;margin-top:.5rem;background:#eff6ff;border-left:3px solid #2563eb;border-radius:8px;padding:.6rem .8rem;font-size:.95rem;line-height:1.6;color:#1e293b;overflow-x:auto}
+.n-mcq .n-sol{background:none;border:0;padding:0}
+.n-mbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.n-prog{padding:.8rem 1rem !important}
+.n-progrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;color:#102a43}
+.n-progbtns{display:flex;gap:.5rem;flex-wrap:wrap}
+.n-progbtns .mq-btn{min-height:40px;padding:.35rem .9rem}
+.n-bar{height:6px;border-radius:999px;background:#e2e8f0;margin-top:.6rem;overflow:hidden}
+.n-bar i{display:block;height:100%;width:0;background:#2563eb;border-radius:999px;transition:width .2s}
+.n-result:focus{outline:none}
+.score-circle{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:1rem auto;font-weight:800;font-size:2.2rem;position:relative;background:conic-gradient(var(--score-color,#2563eb) calc(var(--percentage,0) * 3.6deg),#f1f5f9 0deg)}
+.score-circle::before{content:'';position:absolute;width:128px;height:128px;background:#fff;border-radius:50%}
+.score-circle span{position:relative;color:#102a43}
+.score-outstanding{--score-color:#047857}.score-excellent{--score-color:#10b981}.score-very-good{--score-color:#22c55e}.score-good{--score-color:#f59e0b}.score-average{--score-color:#f97316}.score-poor{--score-color:#ef4444}
+.mq-center{text-align:center !important;justify-content:center}
+.mq-level{display:inline-block;background:#102a43;color:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:700;font-size:.92rem}
+.mq-scores{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
+@media(min-width:640px){.mq-scores{grid-template-columns:repeat(4,1fr)}}
+.mq-scores div{border-radius:12px;padding:.8rem;text-align:center;border:1px solid #e2e8f0}
+.mq-scores span{display:block;font-size:.78rem;color:#4b5a6e}.mq-scores b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+.s-t{background:#eff6ff}.s-t b{color:#1e40af}.s-c{background:#ecfdf5}.s-c b{color:#047857}.s-w{background:#fef2f2}.s-w b{color:#b91c1c}.s-p{background:#fffbeb}.s-p b{color:#b45309}
+.n-revh{font-size:1.05rem !important;color:#102a43;margin:1rem 0 .6rem !important}
+.mq-wrong{border:1px solid #e2e8f0;border-radius:14px;padding:1rem;margin-bottom:.8rem;background:#fff}
+.mq-wrong h4{margin:0 0 .5rem !important;color:#b91c1c;display:flex;justify-content:space-between;gap:.5rem;font-size:.98rem !important}
+.mq-wrong h4 a{font-size:.85rem;color:#1d4ed8 !important}
+.n-rq{font-weight:600;color:#102a43;margin:0 0 .6rem !important;text-align:left !important}
+.mq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:.4rem;background:#f8fafc;overflow-x:auto}
+.mq-opt .ol{flex:none;width:1.8rem;height:1.8rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;background:#e2e8f0;font-size:.85rem}
+.mq-opt.ok{background:#ecfdf5;border-color:#6ee7b7}.mq-opt.ok .ol{background:#059669;color:#fff}
+.mq-opt.no{background:#fef2f2;border-color:#fca5a5}.mq-opt.no .ol{background:#dc2626;color:#fff}
+.mq-opt .tag{margin-left:auto;font-size:.75rem;font-weight:700;color:#4b5a6e;white-space:nowrap}
+.n-allok{font-weight:700;color:#047857}
+.mq-actions{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0 0}
+@media(min-width:640px){.mq-actions{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+@media(max-width:639px){.mq-q{padding:.8rem;border-radius:14px}.mq-stem{padding:.6rem .75rem;margin-bottom:.6rem;font-size:.98rem;line-height:1.5}.mcq-option{min-height:48px;padding:.5rem .65rem;margin-bottom:.45rem;gap:.6rem}.mcq-option .ol{width:1.75rem;height:1.75rem;font-size:.85rem}.mcq-option .ot{font-size:.97rem;line-height:1.4}}
+.n-quiz.js .n-mcq{display:none}.n-quiz.js .n-mcq.is-cur{display:block}
+.n-quiz .mq-q{margin:0}
+.mq-top{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:.6rem .8rem .7rem;margin:0 0 .6rem;box-shadow:0 4px 16px -12px rgba(15,23,42,.3)}
+.mq-top-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.mq-test-title{font-family:Montserrat,Poppins,sans-serif;font-size:.98rem;font-weight:800;color:#102a43}
+.mq-top-sub{font-size:.85rem;color:#4b5a6e;margin:.3rem 0 .2rem}
+.mq-top-sub b{color:#102a43}
+.n-qctl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.8rem 0}
+.n-qctl .mq-btn{min-height:50px}
+.n-qctl .mq-btn[disabled]{opacity:.45;cursor:default}
+.mq-jump{margin:.2rem 0 1rem;border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:.5rem .7rem}
+.mq-jump summary{cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;font-weight:700;color:#102a43;min-height:40px}
+.mq-jump[open] summary{margin-bottom:.5rem}
+.mq-legend{display:flex;gap:.7rem;font-size:.78rem;color:#4b5a6e;font-weight:500}.mq-legend span{display:inline-flex;align-items:center;gap:.3rem}
+.lg{width:.8rem;height:.8rem;border-radius:3px;display:inline-block}.lg-a{background:#1d4ed8}.lg-v{border:2px solid #93c5fd;background:#eff6ff}
+.mq-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+@media(min-width:480px){.mq-grid{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:768px){.mq-grid{grid-template-columns:repeat(11,1fr)}}
+.question-number-btn{aspect-ratio:1/1;min-height:40px;border-radius:8px;border:2px solid #e2e8f0;background:#fff;font-weight:700;font-size:.9rem;color:#1e293b;cursor:pointer}
+.question-number-btn.answered{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.question-number-btn.visited{background:#eff6ff;border-color:#93c5fd}
+.question-number-btn.current{box-shadow:0 0 0 3px rgba(29,78,216,.45)}
+.question-number-btn:focus-visible{outline:3px solid #0ea5e9;outline-offset:2px}
+.n-prog{margin:0 0 1rem}
+.n-progrow{justify-content:center}
+.mq-auto{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;color:#1e293b;cursor:pointer;min-height:40px}
+.mq-auto input{width:1.1rem;height:1.1rem;accent-color:#2563eb}
+.mcq-option mjx-container,.mq-opt mjx-container{display:inline-block !important;margin:0 !important}
+/* old MCQ card styles (unused) */
+.n-mcq .n-opts{display:grid;gap:8px;padding:10px 16px 0}
+@media(min-width:640px){.n-mcq .n-opts{grid-template-columns:1fr 1fr}}
+.n-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--n-ink);font:500 15px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;min-width:0;overflow-x:auto}
+.n-opt:hover:not([disabled]){border-color:var(--n-blue);background:#f0f7ff}
+.n-opt[aria-pressed="true"]{border-color:var(--n-blue);background:#eff6ff;box-shadow:inset 0 0 0 1px var(--n-blue)}
+.n-okey{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #cbd5e1;display:grid;place-items:center;font:700 12px/1 var(--n-mono);color:var(--n-muted)}
+.n-opt[aria-pressed="true"] .n-okey{background:var(--n-blue);border-color:var(--n-blue);color:#fff}
+.n-opt.is-right{border-color:#16a34a;background:#ecfdf3;box-shadow:none}
+.n-opt.is-right .n-okey{background:#16a34a;border-color:#16a34a;color:#fff}
+.n-opt.is-wrong{border-color:#dc2626;background:#fef2f2;box-shadow:none}
+.n-opt.is-wrong .n-okey{background:#dc2626;border-color:#dc2626;color:#fff}
+.n-opt[disabled]{cursor:default}
+.n-mbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px 16px}
+.n-check{background:var(--n-ink);color:#fff !important;min-height:42px}
+.n-reset{min-height:42px;padding:0 12px;border:0;background:none;color:var(--n-blue-d);font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.n-fb{font-weight:700;font-size:15px}.n-fb.ok{color:#166534}.n-fb.no{color:#b91c1c}
+.n-scorebox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px;margin:18px 0}
+.n-scorebox p{margin:0 !important;font-size:17px;color:var(--n-ink)}
+.n-scorebox>div{display:flex;gap:10px;flex-wrap:wrap}
+/* chapter hub */
+.n-lead2{font-size:16.5px;color:var(--n-ink)}
+.n-upd{font-size:13.5px !important;color:var(--n-muted);text-align:left !important}
+.n-resg{display:grid;gap:12px;margin:14px 0}
+@media(min-width:640px){.n-resg{grid-template-columns:1fr 1fr}}
+.n-res{display:flex;flex-direction:column;gap:10px;padding:16px;text-decoration:none !important;color:var(--n-ink) !important}
+.n-res:hover{border-color:var(--n-blue)}
+.n-reshd{display:flex;gap:12px;align-items:center}
+.n-reshd small{display:block;color:var(--n-muted);font:700 12px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.n-reshd b{display:block;font-size:16px;line-height:1.35}
+.n-resp{font-size:14.5px;line-height:1.6;color:var(--n-ink2);text-align:justify}
+.n-rescta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--n-blue-d);font-weight:700;font-size:14.5px}
+.n-author{display:flex;gap:14px;align-items:center;padding:16px;margin:16px 0}
+.n-av{flex:none;width:52px;height:52px;border-radius:999px;background:var(--n-ink);color:#fff;display:grid;place-items:center;font:800 17px/1 Inter,system-ui,sans-serif}
+.n-author a{color:var(--n-ink) !important;text-decoration:none !important}
+.n-author p{margin:2px 0 0 !important;font-size:14px;color:var(--n-ink2);text-align:left !important}
+.n-role{font-size:13px;color:var(--n-muted)}
+.n-kcg{display:grid;gap:12px}
+@media(min-width:640px){.n-kcg{grid-template-columns:1fr 1fr}}
+.n-kc{padding:14px 16px}
+.n-kcm{overflow-x:auto;color:var(--n-ink)}
+.n-kc b{display:block;color:var(--n-ink);font-size:15px;margin-top:4px}
+.n-kc p{margin:4px 0 0 !important;font-size:14.5px;color:var(--n-ink2)}
+/* explore */
+.n-more{margin-top:28px;padding:0}
+.n-more>summary{display:flex;align-items:center;gap:10px;padding:16px;cursor:pointer;font-weight:700;color:var(--n-ink);list-style:none}
+.n-more>summary::-webkit-details-marker{display:none}
+.n-more>summary>span{flex:1}
+.n-more[open]>summary .n-chev{transform:rotate(180deg)}
+.n-morein{padding:0 16px 16px}
+.n-moreh{font-size:19px !important;margin:4px 0 6px !important}
+.n-moreg{display:grid;gap:14px;margin-top:10px}
+@media(min-width:640px){.n-moreg{grid-template-columns:1fr 1fr 1fr}}
+.n-moreg h3{font-size:15px !important;margin:0 0 6px !important;color:var(--n-ink)}
+.n-moreg ul{margin:0;padding:0;list-style:none}
+.n-moreg li{margin:0 0 4px}
+.n-moreg a,.n-morehome a{color:var(--n-blue-d) !important;font-size:14.5px}
+</style>
+<style>
+.df-search{position:relative;margin:6px 0 14px}.df-search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#64748b}
+.df-search input{width:100%;padding:13px 14px 13px 42px;border:1.5px solid #cbd5e1;border-radius:12px;font:500 15px Inter,sans-serif;background:#fff;color:#102a43}
+.df-search input:focus{outline:2px solid #2563eb;outline-offset:1px;border-color:#2563eb}
+.df-list{display:grid;gap:10px}
+.df{padding:14px 16px;scroll-margin-top:80px}
+.df-h{display:flex;align-items:flex-start;gap:12px;margin:0 0 6px}
+.df-n{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.df h3{margin:5px 0 0 !important;font:700 17px/1.3 Inter,sans-serif !important;color:#102a43}
+.df p,.df li{margin:6px 0 0}.df>*:last-child,.df p:last-child{margin-bottom:0 !important}.df.n-card{padding:14px 16px !important}.df ul{margin:6px 0 0 !important}
+.df-m{margin-top:10px;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #2563eb;border-radius:10px;overflow-x:auto}
+.df-empty{display:none;color:#64748b;font-size:14px}
+.df-az{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.df-az a{font:600 12.5px/1 Inter,sans-serif;padding:8px 10px;border:1px solid #dbe3ee;border-radius:999px;background:#fff;color:#102a43 !important;text-decoration:none !important}
+.df-az a:hover{border-color:#2563eb;background:#eff6ff}
+.df-cnt{font-size:13.5px;color:#475569}
+.df-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.df-top h2{margin:0 !important}
+.df-printbtn{cursor:pointer;font:600 14px/1 Inter,sans-serif}
+@media print{
+ body *{visibility:hidden !important}
+ .df-print,.df-print *{visibility:visible !important}
+ .df-print{position:absolute;left:0;top:0;width:100%;margin:0;padding:0}
+ .df-print .df-az,.df-print .df-search,.df-print #dfCount,.df-print .df-printbtn,.df-print #dfEmpty,.df-print .df-top p{display:none !important}
+ .df-print .df{box-shadow:none !important;border:1px solid #cbd5e1 !important;break-inside:avoid}
+ .df-print .df-top{display:block}
+ .df-print .df-m{break-inside:avoid}
+}
+</style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" width="40" height="40">
+      <span>Hira Science Academy</span>
+    </a>
 
-<nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between h-20 items-center">
-      <div class="flex-shrink-0 flex items-center">
-        <a href="index.html" class="flex items-center gap-3 group transition duration-300">
-          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy Logo" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition" width="40" height="40" loading="eager">
-          <span class="text-xl md:text-2xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent group-hover:scale-105 transition">Hira Science Academy</span>
-        </a>
-      </div>
-      <div class="hidden md:flex items-center md:ml-auto md:space-x-3 lg:space-x-5">
-        <a href="index.html#home" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Home</a>
-        <a href="index.html#notes" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Notes</a>
-        <a href="index.html#courses" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Courses</a>
-        <a href="index.html#features" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Features</a>
-        <a href="index.html#tools" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium whitespace-nowrap">Tools &amp; Calculators</a>
-        <a href="index.html#blog-preview" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Blog</a>
-        <a href="index.html#contact" class="nav-link text-gray-900 hover:text-primary-600 px-2 py-2 text-sm font-medium">Contact</a>
-        <a href="student-portal.html" class="student-portal-blink ml-2 flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-3 py-2 rounded-full text-xs lg:text-sm font-bold shadow-md transition transform-gpu hover:scale-105"><span>🎓</span> Student Portal</a>
-      </div>
-      <div class="flex items-center md:hidden">
-        <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-label="Toggle menu">
-          <span class="sr-only">Open main menu</span>
-          <svg class="block h-6 w-6" id="menu-icon-open" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg class="hidden h-6 w-6" id="menu-icon-close" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl">
-    <div class="px-4 pt-2 pb-6 space-y-1">
-      <a href="index.html#home" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Home</a>
-      <a href="index.html#notes" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Notes</a>
-      <a href="index.html#courses" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Courses</a>
-      <a href="index.html#features" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Features</a>
-      <a href="index.html#tools" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 whitespace-nowrap">Tools &amp; Calculators</a>
-      <a href="index.html#blog-preview" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Blog</a>
-      <a href="index.html#contact" class="nav-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Contact</a>
-      <div class="pt-4"><a href="student-portal.html" class="flex items-center justify-center gap-2 w-full px-3 py-4 rounded-xl text-base font-bold text-gray-900 bg-yellow-400 transform-gpu hover:scale-105 transition">🎓 Student Portal</a></div>
-    </div>
-  </div>
-</nav>
+    <!-- HIRA:NAV (shared header — same on every page; links start with / so they work from any folder) -->
+    <nav class="nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-classes">Classes &amp; Notes</button>
+          <div class="dropdown dropdown-wide" id="dd-classes">
+            <div>
+              <p class="dropdown-title">Class 9 · Current Syllabus</p>
+              <ul>
+                <li><a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a></li>
+                <li><a href="/Mathematics-9th.html">Mathematics</a></li>
+                <li><a href="/Physics-9th.html">Physics</a></li>
+                <li><a href="/Chemistry-9th.html">Chemistry</a></li>
+                <li><a href="/Biology-9th.html">Biology</a></li>
+                <li><a href="/Islamiat-9th.html">Islamiat</a></li>
+                <li><a href="/9th-class-english-notes/">English</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Class 10 · 2026 Syllabus</p>
+              <ul>
+                <li><a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a></li>
+                <li><a href="/math10/">Mathematics</a></li>
+                <li><a href="/Physics-10th-New-2026.html">Physics</a></li>
+                <li><a href="/Chemistry-10th.html">Chemistry</a></li>
+                <li><a href="/Biology-10th.html">Biology</a></li>
+                <li><a href="/PakistanStudies-10th.html">Pakistan Studies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Study Help</p>
+              <ul>
+                <li><a href="/Math-9th-Definitions.html">Math 9 Definitions</a></li>
+                <li><a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a></li>
+                <li><a href="/physics-formulas.html">Physics Formulas</a></li>
+                <li><a href="/mathematics-formulas.html">Mathematics Formulas</a></li>
+                <li><a href="/physics-numericals.html">Physics Numericals</a></li>
+                <li><a href="/math-mistakes.html">Common Math Mistakes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-exams">Exam Prep</button>
+          <div class="dropdown dropdown-wide" id="dd-exams">
+            <div>
+              <p class="dropdown-title">Papers &amp; Schemes</p>
+              <ul>
+                <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+                <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+                <li><a href="/model-papers/9th-class/">Class 9 Model Papers</a></li>
+                <li><a href="/model-papers/10th-class/">Class 10 Model Papers</a></li>
+                <li><a href="/exam-strategies.html">Exam Strategies</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Smart Syllabus 2027</p>
+              <ul>
+                <li><a href="/smart-syllabus/">All Smart Syllabus Pages</a></li>
+                <li><a href="/smart-syllabus/9th-class/">Class 9</a></li>
+                <li><a href="/smart-syllabus/10th-class/">Class 10</a></li>
+                <li><a href="/smart-syllabus/11th-class/index.html">Class 11 (1st Year)</a></li>
+                <li><a href="/smart-syllabus/12th-class/index.html">Class 12 (2nd Year)</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="dropdown-title">Board Updates</p>
+              <ul>
+                <li><a href="/punjab-board-exam-schedule/">Exam Schedule</a></li>
+                <li><a href="/punjab-board-admission-schedule-2026-27/">Admission Schedule 2026–27</a></li>
+                <li><a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a></li>
+                <li><a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-tools">Free Tools</button>
+          <div class="dropdown" id="dd-tools">
+            <ul>
+              <li><a href="/tools/"><strong>All Tools &amp; Calculators</strong></a></li>
+              <li><a href="/tools/scientific-calculator.html">Scientific Calculator</a></li>
+              <li><a href="/tools/percentage-calculator.html">Percentage Calculator</a></li>
+              <li><a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a></li>
+              <li><a href="/tools/gpa-calculator.html">GPA Calculator</a></li>
+              <li><a href="/tools/quadratic-solver.html">Quadratic Solver</a></li>
+              <li><a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a></li>
+              <li><a href="/e-sheet-maker/">E-Sheet Maker</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/blog.html">Blog</a></li>
+        <li class="nav-item">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-about">Academy</button>
+          <div class="dropdown dropdown-right" id="dd-about">
+            <ul>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/mission.html">Our Mission</a></li>
+              <li><a href="/courses-details.html">Courses &amp; Fees</a></li>
+              <li><a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a></li>
+              <li><a href="/events.html">Events &amp; Workshops</a></li>
+              <li><a href="/contact.html"><strong>Contact Us</strong></a></li>
+              <li><a href="/student-portal.html"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg> Student Portal</a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
 
-<section class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white relative py-20 md:py-28 overflow-hidden text-center shadow-2xl" aria-labelledby="page-heading">
-  <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 40px 40px;"></div>
-  
-  <div class="max-w-5xl mx-auto px-6 relative z-10">
-    <h1 id="page-heading" class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-md">Unit 3: Dynamics</h1>
-    <p class="text-xl text-blue-200 mb-2 font-medium">Class 9 Physics | PECTAA 2026 Syllabus</p>
-    <p class="text-lg text-slate-300 mb-6">Complete definitions, formulas &amp; key concepts</p>
-    
-    <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm md:text-base">
-      <a href="Physics-9th.html" class="bg-white text-slate-900 px-6 py-3 rounded-full font-semibold hover:bg-slate-100 shadow-md transition transform-gpu hover:scale-105">⬅ Back to Physics Main</a>
-      <a href="Physics-9th-Definitions-Chapter4.html" class="bg-amber-400 text-amber-950 px-6 py-3 rounded-full font-semibold hover:bg-amber-300 shadow-md transition transform-gpu hover:scale-105">Next Chapter ➡</a>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-search-open aria-haspopup="dialog" aria-label="Search all notes, tools and guides">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      </button>
+      <a href="/student-portal.html" class="btn btn-accent btn-sm portal-btn"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open main menu">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
   </div>
-  
-  <svg class="absolute bottom-0 left-0 w-full text-gray-50" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,32 C240,60 480,0 720,16 C960,32 1200,60 1440,24 L1440,60 L0,60 Z"></path></svg>
+
+  <!-- Mobile menu: same sections as the desktop dropdowns, as tap-to-open groups -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Main navigation (mobile)" hidden>
+    <div class="container">
+      <a href="/" class="m-link">Home</a>
+      <details class="m-group">
+        <summary>Class 9 Notes</summary>
+        <a href="/9th-class-notes.html"><strong>All Class 9 Notes</strong></a>
+        <a href="/Mathematics-9th.html">Mathematics</a>
+        <a href="/Physics-9th.html">Physics</a>
+        <a href="/Chemistry-9th.html">Chemistry</a>
+        <a href="/Biology-9th.html">Biology</a>
+        <a href="/Islamiat-9th.html">Islamiat</a>
+        <a href="/9th-class-english-notes/">English</a>
+      </details>
+      <details class="m-group">
+        <summary>Class 10 Notes</summary>
+        <a href="/10th-class-notes.html"><strong>All Class 10 Notes</strong></a>
+        <a href="/math10/">Mathematics</a>
+        <a href="/Physics-10th-New-2026.html">Physics</a>
+        <a href="/Chemistry-10th.html">Chemistry</a>
+        <a href="/Biology-10th.html">Biology</a>
+        <a href="/PakistanStudies-10th.html">Pakistan Studies</a>
+      </details>
+      <details class="m-group">
+        <summary>Exam Prep</summary>
+        <a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a>
+        <a href="/pairing-scheme.html">Pairing Scheme 2027</a>
+        <a href="/model-papers/9th-class/">Class 9 Model Papers</a>
+        <a href="/model-papers/10th-class/">Class 10 Model Papers</a>
+        <a href="/smart-syllabus/">Smart Syllabus 2027</a>
+        <a href="/punjab-board-exam-schedule/">Exam Schedule</a>
+        <a href="/osm-system-punjab-boards-2027/">OSM Marking Guide 2027</a>
+        <a href="/how-to-fill-e-sheet-punjab-board-exams/">How to Fill the E-Sheet</a>
+      </details>
+      <details class="m-group">
+        <summary>Study Help</summary>
+        <a href="/Math-9th-Definitions.html">Math 9 Definitions</a>
+        <a href="/Physics-9th-Definitions.html">Physics 9 Definitions</a>
+        <a href="/physics-formulas.html">Physics Formulas</a>
+        <a href="/mathematics-formulas.html">Mathematics Formulas</a>
+        <a href="/physics-numericals.html">Physics Numericals</a>
+        <a href="/math-mistakes.html">Common Math Mistakes</a>
+      </details>
+      <details class="m-group">
+        <summary>Free Tools</summary>
+        <a href="/tools/"><strong>All Tools &amp; Calculators</strong></a>
+        <a href="/tools/scientific-calculator.html">Scientific Calculator</a>
+        <a href="/tools/percentage-calculator.html">Percentage Calculator</a>
+        <a href="/tools/exam-percentage-calculator.html">Exam Percentage Calculator</a>
+        <a href="/tools/gpa-calculator.html">GPA Calculator</a>
+        <a href="/tools/picture-resizer-bise.html">BISE Picture Resizer</a>
+        <a href="/e-sheet-maker/">E-Sheet Maker</a>
+      </details>
+      <a href="/blog.html" class="m-link">Blog</a>
+      <details class="m-group">
+        <summary>Academy</summary>
+        <a href="/about.html">About Us</a>
+        <a href="/mission.html">Our Mission</a>
+        <a href="/courses-details.html">Courses &amp; Fees</a>
+        <a href="/fsc-entry-test.html">F.Sc &amp; Entry Test</a>
+        <a href="/events.html">Events &amp; Workshops</a>
+        <a href="/contact.html">Contact Us</a>
+      </details>
+      <a href="/student-portal.html" class="btn btn-accent"><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> Student Portal</a>
+    </div>
+  </nav>
+  <!-- /HIRA:NAV -->
+</header>
+
+<main id="main">
+<section class="art-hero hd relative overflow-hidden" aria-labelledby="page-title">
+ <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+  <nav class="art-crumbs" aria-label="Breadcrumb"><ol>
+   <li><a href="https://hiraacademy.com.pk/">Home</a></li>
+   <li><a href="https://hiraacademy.com.pk/Physics-9th.html">Class 9 Physics Notes</a></li>
+   <li><a href="https://hiraacademy.com.pk/Physics-9th-Definitions.html">Definitions</a></li>
+   <li aria-current="page">Chapter 3: Dynamics</li></ol></nav>
+  <h1 id="page-title">Class 9 Physics Chapter 3 Definitions: Dynamics</h1>
+  <p class="hero-p">All 37 key definitions of Unit 3 in simple words, with formulas, for the new Punjab Board book (PECTAA 2026).</p>
+  <p class="art-stamp">By <a class="underline" href="https://hiraacademy.com.pk/about.html#muhammad-tayyab" rel="author"><strong>Muhammad Tayyab</strong></a> · Subject Specialist Physics, Govt Christian High School Daska · PECTAA 2026</p>
+ </div>
 </section>
-<!-- ========== BREADCRUMB ========== -->
-<nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 text-sm">
-  <ol class="flex flex-wrap items-center gap-2 text-gray-500">
-    <li><a href="index.html" class="hover:text-primary-600 transition">Home</a></li>
-    <li aria-hidden="true">/</li>
-    <li><a href="Physics-9th.html" class="hover:text-primary-600 transition">Physics 9th</a></li>
-    <li aria-hidden="true">/</li>
-    <li><a href="Physics-9th-Definitions.html" class="hover:text-primary-600 transition">Definitions</a></li>
-    <li aria-hidden="true">/</li>
-    <li class="text-gray-800 font-medium" aria-current="page">Chapter 3: Dynamics</li>
-  </ol>
+<nav class="n-tabs" aria-label="Chapter 3 sections">
+ <div class="n-chm">Dynamics</div>
+ <div class="n-wrap">
+  <span class="n-ch">Dynamics</span>
+  <a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/index.html">All Notes</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/multiple-choice-questions.html">MCQs</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/short-answer-questions.html">Short Q</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/exercise-short-answer-questions.html">Exercise</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/constructed-response-questions.html">Constructed</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/comprehensive-questions.html">Comprehensive</a><a href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/numerical-problems.html">Numericals</a><a aria-current="page" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter3.html">Definitions</a>
+ </div>
 </nav>
-
-<!-- ========== MAIN CONTENT: DEFINITIONS CARDS ========== -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-  <div class="grid grid-cols-1 gap-6 md:gap-8">
-    
-    <!-- Definition 1 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">1</span>
-        Dynamics
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">Dynamics deals with the forces that produce changes in the motion of bodies.</p>
-    </div>
-
-    <!-- Definition 2 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">2</span>
-        Force
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A force is a push or pull that can start, stop, or change the magnitude and direction of a body's velocity.</p>
-    </div>
-
-    <!-- Definition 3 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">3</span>
-        Contact Forces
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A contact force is a force that is exerted by one object on the other at the point of contact. Examples: Friction, drag, thrust, normal force, air resistance, tension force, elastic force.</p>
-    </div>
-
-    <!-- Definition 4 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">4</span>
-        Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is the force that resists motion when the surface of one object comes in contact with the surface of another.</p>
-    </div>
-
-    <!-- Definition 5 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">5</span>
-        Drag
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The drag force is the resistant force caused by the motion of a body through a fluid. It acts opposite to the relative motion of any object moving with respect to surrounding fluid.</p>
-    </div>
-
-    <!-- Definition 6 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">6</span>
-        Thrust
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is an upward force exerted by a liquid on an object immersed in it. For example, when we try to immerse an object in water, we feel an upward force exerted on the object.</p>
-    </div>
-
-    <!-- Definition 7 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">7</span>
-        Normal Force
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is the force of reaction exerted by the surface on an object lying on it. This force acts outward and perpendicular to the surface.</p>
-    </div>
-
-    <!-- Definition 8 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">8</span>
-        Air Resistance
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is the resistance (opposition) offered by air when an object falls through it.</p>
-    </div>
-
-    <!-- Definition 9 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">9</span>
-        Tension Force
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is the force experienced by a rope when a person or load pulls it.</p>
-    </div>
-
-    <!-- Definition 10 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">10</span>
-        Elastic Force
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">It is a force that brings certain materials back to their original shape after being deformed. Examples include rubber bands, springs, and trampolines.</p>
-    </div>
-
-    <!-- Definition 11 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">11</span>
-        Non-contact Forces
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A non-contact force is defined as the force between two objects which are not in physical contact. Examples: Gravitational force, electrostatic force, magnetic force, strong and weak nuclear forces.</p>
-    </div>
-
-    <!-- Definition 12 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">12</span>
-        Four Fundamental Forces
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">
+<div class="art-grid art-keep" dir="ltr">
+ <article class="art-body min-w-0">
+  <div class="df-print">
+  <div class="df-top"><h2 id="definitions">All 37 Definitions of Chapter 3</h2><button type="button" class="n-btn n-btn-o df-printbtn" onclick="window.print()">Print definitions</button></div>
+  <p>Learn each term in exam-ready words. Tap a term below to jump to it, or search.</p>
+  <div class="df-az" aria-label="Jump to a term"><a href="#dynamics">Dynamics</a><a href="#force">Force</a><a href="#contact-forces">Contact Forces</a><a href="#friction">Friction</a><a href="#drag">Drag</a><a href="#thrust">Thrust</a><a href="#normal-force">Normal Force</a><a href="#air-resistance">Air Resistance</a><a href="#tension-force">Tension Force</a><a href="#elastic-force">Elastic Force</a><a href="#non-contact-forces">Non-contact Forces</a><a href="#four-fundamental-forces">Four Fundamental Forces</a><a href="#free-body-diagram">Free-Body Diagram</a><a href="#newton-s-first-law-of-motion">Newton's First Law of Motion</a><a href="#inertia">Inertia</a><a href="#newton-s-second-law-of-motion">Newton's Second Law of Motion</a><a href="#newton-s-third-law-of-motion">Newton's Third Law of Motion</a><a href="#action-and-reaction">Action and Reaction</a><a href="#limitations-of-newton-s-laws">Limitations of Newton's Laws</a><a href="#unit-of-force-newton">Unit of Force (Newton)</a><a href="#mass">Mass</a><a href="#weight">Weight</a><a href="#gravitational-field">Gravitational Field</a><a href="#gravitational-field-strength">Gravitational Field Strength</a><a href="#mechanical-balance">Mechanical Balance</a><a href="#electronic-balance">Electronic Balance</a><a href="#force-meter-newton-meter">Force Meter (Newton Meter)</a><a href="#friction">Friction</a><a href="#static-friction">Static Friction</a><a href="#kinetic-friction">Kinetic Friction</a><a href="#limiting-friction">Limiting Friction</a><a href="#terminal-velocity">Terminal Velocity</a><a href="#rolling-friction">Rolling Friction</a><a href="#methods-to-reduce-friction">Methods to Reduce Friction</a><a href="#momentum">Momentum</a><a href="#impulse">Impulse</a><a href="#principle-of-conservation-of-momentum">Principle of Conservation of Momentum</a></div>
+  <div class="df-search"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="dfSearch" type="search" placeholder="Search a term, e.g. Drag" aria-label="Search definitions"></div>
+  <p class="df-cnt" id="dfCount" aria-live="polite">Showing all 37 definitions.</p>
+  <div class="df-list">
+<article class="n-card df" id="dynamics"><div class="df-h"><span class="df-n">1</span><h3>Dynamics</h3></div><p>Dynamics deals with the forces that produce changes in the motion of bodies.</p></article>
+<article class="n-card df" id="force"><div class="df-h"><span class="df-n">2</span><h3>Force</h3></div><p>A force is a push or pull that can start, stop, or change the magnitude and direction of a body's velocity.</p></article>
+<article class="n-card df" id="contact-forces"><div class="df-h"><span class="df-n">3</span><h3>Contact Forces</h3></div><p>A contact force is a force that is exerted by one object on the other at the point of contact. Examples: Friction, drag, thrust, normal force, air resistance, tension force, elastic force.</p></article>
+<article class="n-card df" id="friction"><div class="df-h"><span class="df-n">4</span><h3>Friction</h3></div><p>It is the force that resists motion when the surface of one object comes in contact with the surface of another.</p></article>
+<article class="n-card df" id="drag"><div class="df-h"><span class="df-n">5</span><h3>Drag</h3></div><p>The drag force is the resistant force caused by the motion of a body through a fluid. It acts opposite to the relative motion of any object moving with respect to surrounding fluid.</p></article>
+<article class="n-card df" id="thrust"><div class="df-h"><span class="df-n">6</span><h3>Thrust</h3></div><p>It is an upward force exerted by a liquid on an object immersed in it. For example, when we try to immerse an object in water, we feel an upward force exerted on the object.</p></article>
+<article class="n-card df" id="normal-force"><div class="df-h"><span class="df-n">7</span><h3>Normal Force</h3></div><p>It is the force of reaction exerted by the surface on an object lying on it. This force acts outward and perpendicular to the surface.</p></article>
+<article class="n-card df" id="air-resistance"><div class="df-h"><span class="df-n">8</span><h3>Air Resistance</h3></div><p>It is the resistance (opposition) offered by air when an object falls through it.</p></article>
+<article class="n-card df" id="tension-force"><div class="df-h"><span class="df-n">9</span><h3>Tension Force</h3></div><p>It is the force experienced by a rope when a person or load pulls it.</p></article>
+<article class="n-card df" id="elastic-force"><div class="df-h"><span class="df-n">10</span><h3>Elastic Force</h3></div><p>It is a force that brings certain materials back to their original shape after being deformed. Examples include rubber bands, springs, and trampolines.</p></article>
+<article class="n-card df" id="non-contact-forces"><div class="df-h"><span class="df-n">11</span><h3>Non-contact Forces</h3></div><p>A non-contact force is defined as the force between two objects which are not in physical contact. Examples: Gravitational force, electrostatic force, magnetic force, strong and weak nuclear forces.</p></article>
+<article class="n-card df" id="four-fundamental-forces"><div class="df-h"><span class="df-n">12</span><h3>Four Fundamental Forces</h3></div><p>
         Gravitational Force: An attractive force between masses.<br>
         Electromagnetic Force: Interaction between charged particles.<br>
         Strong Nuclear Force: Binds protons and neutrons in a nucleus.<br>
         Weak Nuclear Force: Responsible for beta decay.
-      </p>
-    </div>
-
-    <!-- Definition 13 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">13</span>
-        Free-Body Diagram
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A diagram showing all external forces acting on an object, represented by arrows indicating magnitude and direction.</p>
-    </div>
-
-    <!-- Definition 14 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">14</span>
-        Newton's First Law of Motion
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A body continues its state of rest or of uniform motion in a straight line unless acted upon by some external force.</p>
-    </div>
-
-    <!-- Definition 15 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">15</span>
-        Inertia
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The property of a body to maintain its state of rest or of uniform motion in a straight line. For example, when a tablecloth is pulled abruptly from under dishes, the objects remain in their original positions due to inertia.</p>
-    </div>
-
-    <!-- Definition 16 (with formula) -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">16</span>
-        Newton's Second Law of Motion
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">If a net external force acts upon a body, it accelerates the body in the direction of force. Mathematically:</p>
-      <div class="math-block mt-2 text-sm md:text-base">
-        \[ F = ma \]
-      </div>
-    </div>
-
-    <!-- Definition 17 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">17</span>
-        Newton's Third Law of Motion
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">For every action, there is always an equal and opposite reaction.</p>
-    </div>
-
-    <!-- Definition 18 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">18</span>
-        Action and Reaction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">When two bodies interact, if body A exerts a force on body B (action), then body B exerts an equal and opposite force on body A (reaction).</p>
-    </div>
-
-    <!-- Definition 19 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">19</span>
-        Limitations of Newton's Laws
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">Newton's laws of motion have limitations in certain conditions:<br>
+      </p></article>
+<article class="n-card df" id="free-body-diagram"><div class="df-h"><span class="df-n">13</span><h3>Free-Body Diagram</h3></div><p>A diagram showing all external forces acting on an object, represented by arrows indicating magnitude and direction.</p></article>
+<article class="n-card df" id="newton-s-first-law-of-motion"><div class="df-h"><span class="df-n">14</span><h3>Newton's First Law of Motion</h3></div><p>A body continues its state of rest or of uniform motion in a straight line unless acted upon by some external force.</p></article>
+<article class="n-card df" id="inertia"><div class="df-h"><span class="df-n">15</span><h3>Inertia</h3></div><p>The property of a body to maintain its state of rest or of uniform motion in a straight line. For example, when a tablecloth is pulled abruptly from under dishes, the objects remain in their original positions due to inertia.</p></article>
+<article class="n-card df" id="newton-s-second-law-of-motion"><div class="df-h"><span class="df-n">16</span><h3>Newton's Second Law of Motion</h3></div><p>If a net external force acts upon a body, it accelerates the body in the direction of force. Mathematically:</p>
+      <div class="df-m">
+        \[ F = ma \]</article>
+<article class="n-card df" id="newton-s-third-law-of-motion"><div class="df-h"><span class="df-n">17</span><h3>Newton's Third Law of Motion</h3></div><p>For every action, there is always an equal and opposite reaction.</p></article>
+<article class="n-card df" id="action-and-reaction"><div class="df-h"><span class="df-n">18</span><h3>Action and Reaction</h3></div><p>When two bodies interact, if body A exerts a force on body B (action), then body B exerts an equal and opposite force on body A (reaction).</p></article>
+<article class="n-card df" id="limitations-of-newton-s-laws"><div class="df-h"><span class="df-n">19</span><h3>Limitations of Newton's Laws</h3></div><p>Newton's laws of motion have limitations in certain conditions:<br>
       High Velocities: When dealing with objects moving at speeds close to the speed of light, Newton's laws fail to provide accurate results. In such cases, relativistic mechanics developed by Albert Einstein is used.<br>
-      Elementary Particles: Newton's laws are not suitable for describing the motion of elementary particles at atomic or subatomic scales.</p>
-    </div>
-
-    <!-- Definition 20 (with formula) -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">20</span>
-        Unit of Force (Newton)
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">One newton is the force which produces an acceleration of 1 ms^(-2) in a body of mass 1 kg. From equation F=ma:</p>
-      <div class="math-block mt-2 text-sm md:text-base">
-        \[ 1N = 1 kg \times 1 ms^{-2} \]
-      </div>
-    </div>
-
-    <!-- Definition 21 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">21</span>
-        Mass
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">Mass of a body is the quantity of matter in it. It determines the magnitude of acceleration produced when a force acts on it. Mass of a body does not vary. It is a scalar quantity and its unit is kilogram (kg).</p>
-    </div>
-
-    <!-- Definition 22 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">22</span>
-        Weight
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The weight of an object is equal to the force with which the Earth attracts the body towards its centre. (SI unit: N).</p>
-    </div>
-
-    <!-- Definition 23 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">23</span>
-        Gravitational Field
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The gravitational field is the space around a mass where another mass experiences a force due to gravitational attraction.</p>
-    </div>
-
-    <!-- Definition 24 (with formula) -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">24</span>
-        Gravitational Field Strength
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The gravitational field strength is defined as the gravitational force acting on a unit mass. For a mass m on the surface of the Earth, the force it experiences (its weight) is given by:</p>
-      <div class="math-block mt-2 text-sm md:text-base">
+      Elementary Particles: Newton's laws are not suitable for describing the motion of elementary particles at atomic or subatomic scales.</p></article>
+<article class="n-card df" id="unit-of-force-newton"><div class="df-h"><span class="df-n">20</span><h3>Unit of Force (Newton)</h3></div><p>One newton is the force which produces an acceleration of 1 ms^(-2) in a body of mass 1 kg. From equation F=ma:</p>
+      <div class="df-m">
+        \[ 1N = 1 kg \times 1 ms^{-2} \]</article>
+<article class="n-card df" id="mass"><div class="df-h"><span class="df-n">21</span><h3>Mass</h3></div><p>Mass of a body is the quantity of matter in it. It determines the magnitude of acceleration produced when a force acts on it. Mass of a body does not vary. It is a scalar quantity and its unit is kilogram (kg).</p></article>
+<article class="n-card df" id="weight"><div class="df-h"><span class="df-n">22</span><h3>Weight</h3></div><p>The weight of an object is equal to the force with which the Earth attracts the body towards its centre. (SI unit: N).</p></article>
+<article class="n-card df" id="gravitational-field"><div class="df-h"><span class="df-n">23</span><h3>Gravitational Field</h3></div><p>The gravitational field is the space around a mass where another mass experiences a force due to gravitational attraction.</p></article>
+<article class="n-card df" id="gravitational-field-strength"><div class="df-h"><span class="df-n">24</span><h3>Gravitational Field Strength</h3></div><p>The gravitational field strength is defined as the gravitational force acting on a unit mass. For a mass m on the surface of the Earth, the force it experiences (its weight) is given by:</p>
+      <div class="df-m">
         \[ w = mg \]
       </div>
-      <p class="text-gray-700 leading-relaxed text-base mt-2 pl-0">where g is the gravitational field strength, with a standard value of 10 N kg⁻¹.</p>
-    </div>
-
-    <!-- Definition 25 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">25</span>
-        Mechanical Balance
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A device with a rigid beam and pans to compare masses using standard weights.</p>
-    </div>
-
-    <!-- Definition 26 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">26</span>
-        Electronic Balance
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A precise instrument displaying mass digitally without standard weights.</p>
-    </div>
-
-    <!-- Definition 27 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">27</span>
-        Force Meter (Newton Meter)
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">A force meter is a scientific instrument used to measure force. It is also called a newton meter or a spring balance. A digital force meter measures the weight of an object directly in newtons.</p>
-    </div>
-
-    <!-- Definition 28 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">28</span>
-        Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">Friction is a dissipative force that opposes motion, causing energy to be wasted as work is done against it. The lost energy appears in the form of heat.</p>
-    </div>
-
-    <!-- Definition 29 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">29</span>
-        Static Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The resisting force between the two surfaces before the motion starts is called the static friction.</p>
-    </div>
-
-    <!-- Definition 30 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">30</span>
-        Kinetic Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The friction during motion is called kinetic friction.</p>
-    </div>
-
-    <!-- Definition 31 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">31</span>
-        Limiting Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The maximum value of the static friction is called a limiting friction.</p>
-    </div>
-
-    <!-- Definition 32 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">32</span>
-        Terminal Velocity
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The constant velocity attained when air resistance balances gravity.</p>
-    </div>
-
-    <!-- Definition 33 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">33</span>
-        Rolling Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">Friction when an object rolls over a surface (lesser than sliding friction).</p>
-    </div>
-
-    <!-- Definition 34 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">34</span>
-        Methods to Reduce Friction
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The following methods are used to reduce friction:<br>
+      <p>where g is the gravitational field strength, with a standard value of 10 N kg⁻¹.</p></article>
+<article class="n-card df" id="mechanical-balance"><div class="df-h"><span class="df-n">25</span><h3>Mechanical Balance</h3></div><p>A device with a rigid beam and pans to compare masses using standard weights.</p></article>
+<article class="n-card df" id="electronic-balance"><div class="df-h"><span class="df-n">26</span><h3>Electronic Balance</h3></div><p>A precise instrument displaying mass digitally without standard weights.</p></article>
+<article class="n-card df" id="force-meter-newton-meter"><div class="df-h"><span class="df-n">27</span><h3>Force Meter (Newton Meter)</h3></div><p>A force meter is a scientific instrument used to measure force. It is also called a newton meter or a spring balance. A digital force meter measures the weight of an object directly in newtons.</p></article>
+<article class="n-card df" id="friction"><div class="df-h"><span class="df-n">28</span><h3>Friction</h3></div><p>Friction is a dissipative force that opposes motion, causing energy to be wasted as work is done against it. The lost energy appears in the form of heat.</p></article>
+<article class="n-card df" id="static-friction"><div class="df-h"><span class="df-n">29</span><h3>Static Friction</h3></div><p>The resisting force between the two surfaces before the motion starts is called the static friction.</p></article>
+<article class="n-card df" id="kinetic-friction"><div class="df-h"><span class="df-n">30</span><h3>Kinetic Friction</h3></div><p>The friction during motion is called kinetic friction.</p></article>
+<article class="n-card df" id="limiting-friction"><div class="df-h"><span class="df-n">31</span><h3>Limiting Friction</h3></div><p>The maximum value of the static friction is called a limiting friction.</p></article>
+<article class="n-card df" id="terminal-velocity"><div class="df-h"><span class="df-n">32</span><h3>Terminal Velocity</h3></div><p>The constant velocity attained when air resistance balances gravity.</p></article>
+<article class="n-card df" id="rolling-friction"><div class="df-h"><span class="df-n">33</span><h3>Rolling Friction</h3></div><p>Friction when an object rolls over a surface (lesser than sliding friction).</p></article>
+<article class="n-card df" id="methods-to-reduce-friction"><div class="df-h"><span class="df-n">34</span><h3>Methods to Reduce Friction</h3></div><p>The following methods are used to reduce friction:<br>
       The parts which slide against each other are highly polished.<br>
       Since the friction of liquids is less than that of solid surfaces, oil or grease is applied between the moving parts of the machinery.<br>
       As rolling friction is much less than the sliding friction, sliding friction is converted into rolling friction by the use of ball bearings in the machines and wheels under heavy objects.<br>
-      High-speed vehicles, airplanes, and ships face friction from air or water. Their bodies are made streamlined (pointed front) to allow smooth airflow and reduce resistance.</p>
-    </div>
-
-    <!-- Definition 35 (with formula) -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">35</span>
-        Momentum
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">The momentum of a moving body is the product of its mass and velocity. Mathematically:</p>
-      <div class="math-block mt-2 text-sm md:text-base">
-        \[ p = mv \quad \text{(SI unit } kg\,ms^{-1} = Ns\text{)} \]
-      </div>
-    </div>
-
-    <!-- Definition 36 (with formula) -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">36</span>
-        Impulse
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">When a large force F acts on an object for a short time △t, the product F×△t is called Impulse, which is equal to the total change in momentum of the object. Mathematically:</p>
-      <div class="math-block mt-2 text-sm md:text-base">
-        \[ \text{Impulse} = F \times \triangle t \]
-      </div>
-    </div>
-
-    <!-- Definition 37 -->
-    <div class="definition-card bg-white rounded-2xl shadow-md hover:shadow-xl transition border border-gray-200 p-6 md:p-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 flex items-start gap-3">
-        <span class="inline-flex items-center justify-center bg-primary-100 text-primary-700 rounded-full w-8 h-8 text-sm font-bold shrink-0 mt-0.5">37</span>
-        Principle of Conservation of Momentum
-      </h2>
-      <p class="text-gray-700 leading-relaxed text-base mt-3 pl-11">If no external force acts on an isolated system, the final total momentum of the system is equal to the initial total momentum of the system.</p>
-    </div>
-
+      High-speed vehicles, airplanes, and ships face friction from air or water. Their bodies are made streamlined (pointed front) to allow smooth airflow and reduce resistance.</p></article>
+<article class="n-card df" id="momentum"><div class="df-h"><span class="df-n">35</span><h3>Momentum</h3></div><p>The momentum of a moving body is the product of its mass and velocity. Mathematically:</p>
+      <div class="df-m">
+        \[ p = mv \quad \text{(SI unit } kg\,ms^{-1} = Ns\text{)} \]</article>
+<article class="n-card df" id="impulse"><div class="df-h"><span class="df-n">36</span><h3>Impulse</h3></div><p>When a large force F acts on an object for a short time △t, the product F×△t is called Impulse, which is equal to the total change in momentum of the object. Mathematically:</p>
+      <div class="df-m">
+        \[ \text{Impulse} = F \times \triangle t \]</article>
+<article class="n-card df" id="principle-of-conservation-of-momentum"><div class="df-h"><span class="df-n">37</span><h3>Principle of Conservation of Momentum</h3></div><p>If no external force acts on an isolated system, the final total momentum of the system is equal to the initial total momentum of the system.</p></article>
   </div>
-</div>
+  <p class="df-empty" id="dfEmpty">No definition matches your search.</p>
+  </div>
 
-<!-- ========== FOOTER (exact from A.txt) ========== -->
-<footer class="bg-gradient-to-b from-blue-800 via-slate-900 to-black text-gray-100 shadow-2xl relative z-10" role="contentinfo">
-  <div class="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6 lg:px-8 rounded-t-3xl">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-6">
-      <div class="lg:col-span-1">
-        <div class="flex flex-col items-center lg:items-start">
-          <a href="/" class="flex flex-col items-center lg:flex-row lg:items-start gap-3 group transition duration-300" aria-label="Hira Science Academy - Home">
-            <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy logo" class="h-10 w-auto rounded-xl shadow-2xl ring-4 ring-white/20 group-hover:scale-105 transition duration-300" />
-            <span class="text-xl font-bold bg-gradient-to-r from-cyan-300 to-white bg-clip-text text-transparent mt-2 lg:mt-0 text-center lg:text-left">Hira Science Academy</span>
+  <h2 id="practise">Practise Next</h2>
+  <div class="n-pn"><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/multiple-choice-questions.html"><span class="n-pi c-blue"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><span><b>Chapter 3 MCQs</b><small>Test yourself on these terms</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th/Chapter-3-Dynamics/short-answer-questions.html"><span class="n-pi c-teal"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span><b>Chapter 3 Short Questions</b><small>Use the definitions in answers</small></span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-MCQs.html"><span class="n-pi c-brown"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span><span><b>Physics 9th MCQs Online Test</b><small>Timer, result and certificate</small></span></a></div>
+
+  <h2 id="prev-next">Previous and Next</h2>
+  <nav class="n-pv" aria-label="Previous and next"><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter2.html"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg><span><small>Previous chapter</small><b>Ch 2 · Definitions</b></span></a><a class="n-card n-nx" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter4.html"><span><small>Next chapter</small><b>Ch 4 · Definitions</b></span><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a></nav>
+
+  <h2 id="all-chapters">Definitions of All Chapters</h2>
+  <div class="n-chs"><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter1.html"><span class="n-num">CH 1</span><span>Physical Quantities and Measurements</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter2.html"><span class="n-num">CH 2</span><span>Kinematics</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter3.html" aria-current="page"><span class="n-num">CH 3</span><span>Dynamics</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter4.html"><span class="n-num">CH 4</span><span>Turning Effect of Forces</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter5.html"><span class="n-num">CH 5</span><span>Work, Energy and Power</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter6.html"><span class="n-num">CH 6</span><span>Mechanical Properties of Matter</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter7.html"><span class="n-num">CH 7</span><span>Thermal Properties of Matter</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter8.html"><span class="n-num">CH 8</span><span>Magnetism</span></a><a class="n-card" href="https://hiraacademy.com.pk/Physics-9th-Definitions-Chapter9.html"><span class="n-num">CH 9</span><span>Nature of Science</span></a></div>
+ </article>
+ <aside class="art-rail art-keep-rail min-w-0" aria-label="Sidebar" dir="ltr">
+  <nav class="art-toc" aria-label="On this page" hidden></nav>
+ </aside>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <img src="https://hiraacademy.com.pk/images/logo.webp" alt="Hira Science Academy" width="40" height="40" loading="lazy" decoding="async">
+          <span>Hira Science Academy</span>
+        </a>
+        <p>Quality subject-specialist teaching by Muhammad Tayyab (MSc Mathematics) and Mirza Abid Shabbir Mughal (M.Phil Chemistry), supporting students across all nine BISE boards of Punjab.</p>
+        <ul class="footer-contact">
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><a href="https://maps.app.goo.gl/A5hUiSMdjnsyn3CV8" target="_blank" rel="noopener noreferrer">Near Masjid Usman Ghani, Model Town, Daska</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer">0300-7242631 (WhatsApp chat only)</a></li>
+          <li><span aria-hidden="true"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-block;vertical-align:-0.2em;flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span>Mon–Sat, 3:00–7:00 PM</span></li>
+        </ul>
+        <div class="socials">
+          <a href="https://web.facebook.com/HiraScienceAcademy.Daska" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.87v-6.99h-2.1v-2.88h2.1V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.3v1.57h2.3l-.37 2.88h-1.93v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/hira.scienceacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.25 1.13 1.13 0 0 1 0-2.25Z"/></svg>
+          </a>
+          <a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg>
           </a>
         </div>
-        <p class="mt-4 text-sm text-blue-100 leading-relaxed text-center lg:text-left max-w-xs mx-auto lg:mx-0">Subject specialist education by Muhammad Tayyab (MSc Math) and Mirza Abid Shabbir Mughal (M.Phil Chemistry) – serving students of all 9 BISE Punjab boards.</p>
-        <div class="mt-5 flex justify-center lg:justify-start space-x-6 text-blue-100">
-          <a href="https://web.facebook.com/HiraScienceAcademy.Daska" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-white transition duration-300 hover:scale-110"><svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.87v-6.99h-2.1v-2.88h2.1V9.41c0-2.07 1.23-3.22 3.11-3.22.9 0 1.84.16 1.84.16v2.03h-1.04c-1.03 0-1.35.64-1.35 1.3v1.57h2.3l-.37 2.88h-1.93v6.99A10 10 0 0 0 22 12z"/></svg></a>
-          <a href="https://www.instagram.com/hira.scienceacademy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-pink-300 transition duration-300 hover:scale-110"><svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.25 1.13 1.13 0 0 1 0-2.25Z"/></svg></a>
-          <a href="https://wa.me/923007242631" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="hover:text-green-300 transition duration-300 hover:scale-110"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 2.4c-7.51 0-13.6 6.09-13.6 13.6 0 2.39.63 4.71 1.83 6.76L2 30l7.45-2.31c1.92 1.05 4.09 1.61 6.3 1.61h.01c7.51 0 13.6-6.09 13.6-13.6S23.51 2.4 16 2.4zm0 24.6c-1.89 0-3.75-.5-5.39-1.46l-.39-.23-4.42 1.37 1.43-4.29-.26-.41a11.17 11.17 0 01-1.73-6.01c0-6.2 5.04-11.24 11.24-11.24S27.24 9.8 27.24 16 22.2 27 16 27zm6.13-8.67c-.34-.17-2.01-.99-2.32-1.1-.31-.11-.54-.17-.76.17-.22.34-.88 1.1-1.08 1.32-.2.22-.4.25-.74.08-.34-.17-1.44-.53-2.75-1.69-1.02-.91-1.71-2.02-1.91-2.36-.2-.34-.02-.52.15-.69.16-.16.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.08-.17-.76-1.84-1.04-2.53-.27-.64-.54-.55-.76-.56l-.65-.01c-.23 0-.6.08-.91.4-.31.31-1.19 1.16-1.19 2.83s1.22 3.29 1.39 3.51c.17.22 2.39 3.65 5.8 5.12.81.35 1.44.56 1.93.71.81.26 1.54.22 2.12.14.65-.1 2.01-.82 2.3-1.61.28-.79.28-1.46.2-1.61-.08-.14-.31-.23-.65-.4z"/></svg></a>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h2>Study</h2>
+          <ul>
+            <li><a href="/9th-class-notes.html">Class 9 Notes</a></li>
+            <li><a href="/10th-class-notes.html">Class 10 Notes</a></li>
+            <li><a href="/mock-papers/10th-class/">10th Class Mock Papers 2026</a></li>
+            <li><a href="/pairing-scheme.html">Pairing Scheme 2027</a></li>
+            <li><a href="/smart-syllabus/">Smart Syllabus</a></li>
+            <li><a href="/tools/">Free Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Programs</h2>
+          <ul>
+            <li><a href="/courses-details.html#class9">9th Class</a></li>
+            <li><a href="/courses-details.html#class10">10th Class</a></li>
+            <li><a href="/fsc-entry-test.html">F.Sc (Pre-Medical/Pre-Engineering)</a></li>
+            <li><a href="/fsc-entry-test.html">Entry Test Preparation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/blog.html">Study Tips &amp; Blog</a></li>
+            <li><a href="/career-services.html">Career Guidance</a></li>
+            <li><a href="/student-portal.html">Student Portal</a></li>
+            <li><a href="/alumni-network.html">Alumni Network</a></li>
+            <li><a href="/events.html">Events &amp; Workshops</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About &amp; Legal</h2>
+          <ul>
+            <li><a href="/about.html">About Hira Academy</a></li>
+            <li><a href="/mission.html">Our Mission</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/refund-policy.html">Refund Policy</a></li>
+            <li><a href="/accessibility.html">Accessibility</a></li>
+          </ul>
         </div>
       </div>
-      <div class="text-center lg:text-left"><h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Programs</h3><ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start"><li><a href="courses-details.html#class9" class="hover:text-cyan-300 transition">9th Class</a></li><li><a href="courses-details.html#class10" class="hover:text-cyan-300 transition">10th Class</a></li><li><a href="fsc-entry-test.html" class="hover:text-cyan-300 transition">F.Sc (Pre-Medical/Pre-Engineering)</a></li><li><a href="fsc-entry-test.html" class="hover:text-cyan-300 transition">Entry Test Preparation</a></li></ul></div>
-      <div class="text-center lg:text-left"><h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Resources</h3><ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start"><li><a href="blog.html" class="hover:text-cyan-300 transition">Study Tips & Blog</a></li><li><a href="career-services.html" class="hover:text-cyan-300 transition">Career Guidance</a></li><li><a href="student-portal.html" class="hover:text-cyan-300 transition">Student Portal</a></li><li><a href="alumni-network.html" class="hover:text-cyan-300 transition">Alumni Network</a></li><li><a href="events.html" class="hover:text-cyan-300 transition">Events & Workshops</a></li></ul></div>
-      <div class="text-center lg:text-left"><h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">Legal</h3><ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start"><li><a href="terms.html" class="hover:text-cyan-300 transition">Terms of Service</a></li><li><a href="privacy-policy.html" class="hover:text-cyan-300 transition">Privacy Policy</a></li><li><a href="refund-policy.html" class="hover:text-cyan-300 transition">Refund Policy</a></li><li><a href="accessibility.html" class="hover:text-cyan-300 transition">Accessibility</a></li></ul></div>
-      <div class="text-center lg:text-left"><h3 class="text-sm font-semibold uppercase tracking-wider mb-4 text-white">About</h3><ul class="space-y-2 text-blue-100 flex flex-col items-center lg:items-start"><li><a href="about.html" class="hover:text-cyan-300 transition">About Hira Academy</a></li><li><a href="mission.html" class="hover:text-cyan-300 transition">Our Mission</a></li><li><a href="contact.html" class="hover:text-cyan-300 transition">Contact Us</a></li></ul></div>
     </div>
-    <div class="mt-12 border-t border-blue-400/20 pt-6"><p class="text-center text-sm md:text-base text-blue-100 leading-relaxed">© 2026 Hira Science Academy. All rights reserved. Serving students across all 9 BISE Punjab Boards (Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal) and FBISE (Federal Board).</p></div>
+
+    <p class="footer-bottom">© 2026 Hira Science Academy. All rights reserved. Serving students across all 9 BISE Punjab Boards (Lahore, Gujranwala, Multan, Rawalpindi, Faisalabad, Sargodha, DG Khan, Bahawalpur, Sahiwal).</p>
   </div>
 </footer>
 
-<!-- ========== MOBILE MENU SCRIPT ========== -->
+<script src="/site-search.js" defer></script>
+<script src="/js/hira.js" defer></script>
+<script src="/js/blog-article.js" defer></script>
 <script>
-  (function() {
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('menu-icon-open');
-    const iconClose = document.getElementById('menu-icon-close');
+(function () {
+  'use strict';
+  var qs = [].slice.call(document.querySelectorAll('.n-q'));
+  var all = document.getElementById('n-all'), count = document.getElementById('n-count');
+  var base = count ? count.textContent : '';
+  function isMcq(q) { return q.classList.contains('n-mcq'); }
+  function openCount() { return qs.filter(function (q) { return q.classList.contains('is-open'); }).length; }
+  function sync() {
+    var n = openCount(), full = n === qs.length;
+    if (all) { all.setAttribute('aria-pressed', full ? 'true' : 'false'); all.firstChild.textContent = all.getAttribute(full ? 'data-on' : 'data-off'); }
+    if (count) count.textContent = n ? n + ' of ' + qs.length + ' answers open' : base;
+  }
+  function toggle(q, open) {
+    q.classList.toggle('is-open', open);
+    var b = q.querySelector('.n-show');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); var t = b.firstChild; if (t) t.textContent = (open ? 'Hide ' : 'Show ') + (b.textContent.indexOf('solution') > -1 ? 'solution' : 'answer'); }
+  }
+  qs.forEach(function (q) {
+    var b = q.querySelector('.n-show');
+    if (b && !isMcq(q)) b.addEventListener('click', function () { toggle(q, !q.classList.contains('is-open')); sync(); });
+    var c = q.querySelector('.n-collapse');
+    if (c) c.addEventListener('click', function () {
+      toggle(q, false); sync();
+      if (q.getBoundingClientRect().top < 0) q.scrollIntoView({ block: 'start' });
+      var f = q.querySelector(isMcq(q) ? '.n-check' : '.n-show'); if (f) f.focus({ preventScroll: true });
+    });
+  });
+  if (all) all.addEventListener('click', function () { var on = openCount() !== qs.length; qs.forEach(function (q) { toggle(q, on); }); sync(); });
+  function openId(id) { var q = document.getElementById(id); if (q && q.classList.contains('n-q')) { toggle(q, true); sync(); } }
+  document.querySelectorAll('.n-jump a, [data-open]').forEach(function (a) { a.addEventListener('click', function () { openId(a.getAttribute('href').slice(1)); }); });
+  if (location.hash) openId(location.hash.slice(1));
+  window.addEventListener('hashchange', function () { openId(location.hash.slice(1)); });
+  if (qs[0] && !isMcq(qs[0])) toggle(qs[0], true);
+  sync();
 
-    if (btn && menu) {
-      btn.addEventListener('click', function() {
-        const hidden = menu.classList.toggle('hidden');
-        if (iconOpen && iconClose) {
-          iconOpen.classList.toggle('hidden', !hidden);
-          iconClose.classList.toggle('hidden', hidden);
-        }
-        btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+  /* MCQs: one question at a time, like the Physics 9th MCQs test */
+  var mcqs = qs.filter(isMcq);
+  var res = document.getElementById('n-result'), quiz = document.getElementById('n-quiz');
+  var qcur = 0, timer;
+  var auto = document.getElementById('autoNext'), AKEY = 'hira_mcq_autonext';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (auto) {
+    try { var sv = localStorage.getItem(AKEY); if (sv !== null) auto.checked = sv === '1'; } catch (e) {}
+    auto.addEventListener('change', function () { try { localStorage.setItem(AKEY, auto.checked ? '1' : '0'); } catch (e) {} });
+  }
+  function picked(q) { var p = q.querySelector('.mcq-option[aria-pressed="true"]'); return p ? p.getAttribute('data-o') : ''; }
+  function optText(q, k) { var o = q.querySelector('.mcq-option[data-o="' + k + '"] .ot'); return o ? o.innerHTML : ''; }
+  var top = document.getElementById('n-qtop'), prevB = document.getElementById('n-prev'), nextB = document.getElementById('n-next');
+  var grid = [].slice.call(document.querySelectorAll('.question-number-btn'));
+  function progress() {
+    var d = 0, r = 0;
+    mcqs.forEach(function (q, i) {
+      var done = q.hasAttribute('data-done'); if (done) { d++; if (picked(q) === q.getAttribute('data-ans')) r++; }
+      if (grid[i]) { grid[i].classList.toggle('answered', done); grid[i].classList.toggle('current', i === qcur); grid[i].classList.toggle('visited', !done && i !== qcur); }
+    });
+    document.getElementById('n-done').textContent = d; 
+    document.getElementById('n-barfill').style.width = (d * 100 / mcqs.length) + '%';
+    return d;
+  }
+  function show(i, focus) {
+    if (i < 0 || i >= mcqs.length) return;
+    clearTimeout(timer); qcur = i;
+    mcqs.forEach(function (q, k) { q.classList.toggle('is-cur', k === i); });
+    document.getElementById('n-cur').textContent = i + 1;
+    prevB.disabled = i === 0;
+    nextB.firstChild.textContent = i === mcqs.length - 1 ? 'See result' : 'Next';
+    progress();
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    if (focus) { var f = mcqs[i].querySelector('.mcq-option:not([disabled])') || mcqs[i].querySelector('h3'); if (f) f.focus({ preventScroll: true }); }
+  }
+  function showResult(scroll) {
+    if (!res) return;
+    var ok = 0, no = 0, skip = 0, rev = '';
+    mcqs.forEach(function (q) {
+      var a = q.getAttribute('data-ans'), p = q.hasAttribute('data-done') ? picked(q) : '';
+      if (!p) { skip++; return; }
+      if (p === a) { ok++; return; }
+      no++;
+      rev += '<div class="mq-wrong"><h4><span>' + q.querySelector('h3').textContent + '</span><a href="#' + q.id + '">See question</a></h4>' +
+        '<p class="n-rq">' + q.querySelector('.mq-stem').innerHTML + '</p>' +
+        '<div class="mq-opt no"><span class="ol">' + p + '</span><span>' + optText(q, p) + '</span><span class="tag">Your answer</span></div>' +
+        '<div class="mq-opt ok"><span class="ol">' + a + '</span><span>' + optText(q, a) + '</span><span class="tag">Correct</span></div>' +
+        (q.querySelector('.mq-exp') ? '<div class="mq-exp">' + q.querySelector('.mq-exp').innerHTML + '</div>' : '') + '</div>';
+    });
+    var n = mcqs.length, pct = Math.round(ok * 100 / n);
+    var lv = pct >= 90 ? ['Outstanding', 'outstanding'] : pct >= 80 ? ['Excellent', 'excellent'] : pct >= 70 ? ['Very good', 'very-good'] : pct >= 60 ? ['Good', 'good'] : pct >= 40 ? ['Keep practising', 'average'] : ['Revise the chapter and try again', 'poor'];
+    document.getElementById('n-rline').textContent = 'Your score: ' + ok + ' / ' + n + ' (' + pct + '%)';
+    document.getElementById('n-pct').textContent = pct + '%';
+    var c = document.getElementById('n-circle'); c.className = 'score-circle score-' + lv[1]; c.style.setProperty('--percentage', pct);
+    document.getElementById('n-level').textContent = lv[0];
+    document.getElementById('n-ok').textContent = ok; document.getElementById('n-no').textContent = no; document.getElementById('n-skip').textContent = skip;
+    document.getElementById('n-review').innerHTML = no ? '<h4 class="n-revh">Review your wrong answers</h4>' + rev : (skip ? '' : '<p class="mq-center n-allok">All answers are correct. Well done!</p>');
+    res.hidden = false;
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([res]).catch(function () {});
+    if (scroll) { res.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); res.focus({ preventScroll: true }); }
+  }
+  function nextOpen(from) { for (var k = from + 1; k < mcqs.length; k++) if (!mcqs[k].hasAttribute('data-done')) return k; for (k = 0; k < from; k++) if (!mcqs[k].hasAttribute('data-done')) return k; return -1; }
+  function resetQ(q) {
+    q.querySelectorAll('.mcq-option').forEach(function (o) { o.disabled = false; o.setAttribute('aria-pressed', 'false'); o.classList.remove('is-right', 'is-wrong', 'selected'); });
+    var fb = q.querySelector('.n-fb'); fb.textContent = ''; fb.className = 'n-fb';
+    q.removeAttribute('data-done'); toggle(q, false);
+  }
+  var locked = false;            /* after the result: answers are shown and cannot change */
+  function reveal(on) {
+    mcqs.forEach(function (q) {
+      var ans = q.getAttribute('data-ans'), p = picked(q), fb = q.querySelector('.n-fb');
+      q.querySelectorAll('.mcq-option').forEach(function (x) {
+        var k = x.getAttribute('data-o');
+        x.classList.toggle('is-right', on && k === ans); x.classList.toggle('is-wrong', on && !!p && k === p && p !== ans); x.disabled = on;
       });
-    }
-  })();
-</script>
+      fb.className = 'n-fb' + (on ? (p === ans ? ' ok' : ' no') : '');
+      fb.textContent = !on ? '' : !p ? 'Not tried. The correct answer is ' + ans + '.' : p === ans ? 'Correct.' : 'Your answer ' + p + ' is wrong. The correct answer is ' + ans + '.';
+      toggle(q, on);
+    });
+  }
+  mcqs.forEach(function (q, idx) {
+    var opts = [].slice.call(q.querySelectorAll('.mcq-option'));
+    opts.forEach(function (o) { o.addEventListener('click', function () {
+      if (locked) return;
+      opts.forEach(function (x) { var on = x === o; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('selected', on); });
+      q.setAttribute('data-done', '');
+      var d = progress();
+      clearTimeout(timer);
+      if (d === mcqs.length) { timer = setTimeout(function () { finish(); }, 600); return; }
+      if (auto && auto.checked) { var nx = nextOpen(idx); timer = setTimeout(function () { if (qcur === idx && nx > -1) show(nx, true); }, 450); }
+    }); });
+  });
+  function finish() { locked = true; reveal(true); showResult(true); }
+  if (prevB) prevB.addEventListener('click', function () { show(qcur - 1, true); });
+  if (nextB) nextB.addEventListener('click', function () { if (qcur === mcqs.length - 1) finish(); else show(qcur + 1, true); });
+  grid.forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-i'), true); }); });
+  if (quiz) {
+    quiz.classList.add('js');
+    quiz.addEventListener('keydown', function (e) {
+      if (e.target.closest('input,textarea')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(qcur + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(qcur - 1, true); }
+    });
+    /* swipe left or right on a phone */
+    var sx = 0, sy = 0;
+    quiz.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    quiz.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(qcur + (dx < 0 ? 1 : -1), false); }, { passive: true });
+  }
+  function hashQ() { var h = location.hash.slice(1), k = mcqs.findIndex(function (q) { return q.id === h; }); if (k > -1) show(k, false); }
+  window.addEventListener('hashchange', hashQ);
+  var calc = document.getElementById('n-calc'), ra = document.getElementById('n-resetall'), again = document.getElementById('n-again');
+  if (calc) calc.addEventListener('click', finish);
+  function resetAll() { locked = false; reveal(false); mcqs.forEach(resetQ); if (res) res.hidden = true; show(0, true); if (top) top.scrollIntoView({ block: 'start' }); }
+  if (ra) ra.addEventListener('click', resetAll);
+  if (again) again.addEventListener('click', resetAll);
+  if (mcqs.length) { show(0, false); hashQ(); }
 
+  /* copy link, with a fallback */
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); ok ? res() : rej();
+    });
+  }
+  document.querySelectorAll('.n-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var b = btn.querySelector('span');
+      var done = function (t) { if (b) b.textContent = t; setTimeout(function () { if (b) b.textContent = 'Copy link'; }, 2500); };
+      try { copyText(btn.getAttribute('data-url') || location.href).then(function () { done('Copied'); }, function () { done('Copy failed'); }); } catch (e) { done('Copy failed'); }
+    });
+  });
+  var tw = document.querySelector('.n-tabs .n-wrap'), cur = tw && tw.querySelector('[aria-current]');
+  if (cur && cur.offsetLeft + cur.offsetWidth > tw.clientWidth) tw.scrollLeft = cur.offsetLeft - 16;
+})();
+</script>
+<script>
+(function(){var q=document.getElementById('dfSearch');if(!q)return;var cs=[].slice.call(document.querySelectorAll('.df')),e=document.getElementById('dfEmpty'),c=document.getElementById('dfCount'),N=cs.length;
+q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),k=0;cs.forEach(function(x){var m=!t||x.textContent.toLowerCase().indexOf(t)>-1;x.hidden=!m;if(m)k++;});e.style.display=k?'none':'block';c.textContent=t?('Showing '+k+' of '+N+' definitions.'):('Showing all '+N+' definitions.');});})();
+</script>
 </body>
 </html>
