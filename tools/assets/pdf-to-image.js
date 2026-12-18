@@ -138,7 +138,7 @@
     catch (_) { setBusy(false); fileInfo.hidden = true; showError('The file could not be read.'); return; }
 
     setBusy(true, 'Opening the PDF…');
-    const task = lib.getDocument({ data });
+    const task = lib.getDocument({ data, isEvalSupported: false });
     task.onPassword = (cb, reason) => {
       state.pwCallback = cb;
       pwBox.hidden = false;

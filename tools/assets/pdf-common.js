@@ -202,7 +202,7 @@
     try {
       const lib = await loadPdfJs();
       // pdf.js may transfer the buffer to its worker, so give it its own copy.
-      return await lib.getDocument({ data: bytes.slice(0) }).promise;
+      return await lib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
     } catch (_) { return null; }
   }
   async function renderPage(pdfjsDoc, n, targetWidth, transparent) {
