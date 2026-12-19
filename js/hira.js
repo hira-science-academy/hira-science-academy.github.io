@@ -206,4 +206,10 @@
       }
     });
   }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-wa-loc]') : null;
+    if (a && typeof window.gtag === 'function') {
+      window.gtag('event', 'whatsapp_channel_click', { link_location: a.getAttribute('data-wa-loc') });
+    }
+  });
 })();
