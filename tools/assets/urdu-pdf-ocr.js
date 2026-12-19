@@ -838,6 +838,9 @@
     const ar = count(t, RE_AR), lat = count(t, RE_LAT);
     const words = t.split(/[\s،۔.,;:!?()]+/).filter(Boolean);
     if (!words.length) return false;
+    // a watermark drawn letter by letter gives single letters; real text has real words
+    const realWords = words.filter((w) => w.length >= 2 && !WATERMARK_WORDS.includes(w.toLowerCase()));
+    if (realWords.length < 6) return false;
     if (ar / letters >= 0.5) {
       // real Urdu has many common little words; reversed or broken text does not
       const hits = words.filter((w) => URDU_COMMON.has(normalizeUrdu(w))).length;
