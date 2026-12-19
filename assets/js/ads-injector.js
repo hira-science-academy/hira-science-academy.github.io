@@ -25,11 +25,6 @@ document.addEventListener("DOMContentLoaded", function () {
         (adsbygoogle = window.adsbygoogle || []).push({});
     }
 
-    // Example 2: Inject an ad after the first heading/article section
-    const firstSection = document.querySelector("main section, article section");
-    if (firstSection) {
-        const topAd = createAdSlot("1695682396");
-        firstSection.after(topAd);
-        (adsbygoogle = window.adsbygoogle || []).push({});
-    }
+    // In-article ad after the first <section> removed (19 Dec 2026): it landed
+    // between subject cards on Smart Syllabus pages. Manual ad slots and the footer ad stay.
 });
