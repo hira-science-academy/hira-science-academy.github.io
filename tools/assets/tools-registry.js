@@ -108,6 +108,7 @@
     ['speed-unit-converter', 'Speed Unit Converter', 'converters', '', 'convert', 'speed unit converter mph kmh mps knot fps', 'm/s, km/h, mph, ft/s and knots.'],
     ['image-to-pdf', 'Image to PDF Converter', 'pdf', '', 'file', 'image to pdf converter jpg png webp combine photos into one pdf reorder rotate page size', 'Combine images into one PDF.'],
     ['pdf-to-image', 'PDF to Image Converter', 'pdf', '', 'file', 'pdf to image converter jpg png webp pages dpi zip extract', 'Turn PDF pages into JPG, PNG or WebP.'],
+    ['urdu-pdf-ocr', 'Urdu PDF OCR', 'pdf', '', 'file', 'urdu pdf ocr urdu ocr online free urdu pdf to text scanned urdu pdf to word image to text nastaliq', 'Scanned Urdu PDF or photo to editable Urdu text.'],
     ['pdf-splitter', 'PDF Splitter', 'pdf', '', 'file', 'pdf splitter split extract ranges separate divide every page half equal parts zip', 'Split a PDF into pages, ranges or equal parts.'],
     ['pdf-merger', 'PDF Merger', 'pdf', '', 'file', 'pdf merger merge combine files jpg png images into one pdf reorder join', 'Combine PDFs and images into one document.'],
     ['pdf-watermark', 'PDF Watermark Tool', 'pdf', '', 'file', 'pdf watermark add text image logo opacity rotation tiled pages stamp draft confidential', 'Add a text or logo watermark to a PDF.'],
