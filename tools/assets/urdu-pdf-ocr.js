@@ -11,12 +11,13 @@
      pdf.js 3.11.174      read and draw PDF pages (same as the other PDF tools)
      Tesseract.js 5.1.1   OCR engine (WebAssembly, runs in Web Workers)
    Served from this site (assets/ocr/):
-     urdnq1.traineddata.gz  Urdu model fine-tuned on Nastaliq book print
+     urdnq2.traineddata.gz  Urdu model fine-tuned on Nastaliq book print
                             (Tesseract urd 4.0.0 best, trained further on
                             Jameel Noori Nastaleeq lines; Apache 2.0)
      eng.traineddata.gz     English, Tesseract 4.0.0_best_int, unchanged
-     urdu-words.txt         51,000 Urdu words with counts, for the spelling
-                            fixer (Makhzan corpus statistics, MIT licence)
+     urdu-words.txt         51,000 Urdu words with counts, and
+     urdu-pairs.txt         72,000 Urdu word pairs with counts, for the
+                            spelling fixer (Makhzan corpus statistics, MIT)
      docx 9.18.0          Word export
      pdf-lib 1.17.1       searchable PDF export (same as the other PDF tools)
      JSZip 3.10.1         ZIP of split parts
@@ -56,7 +57,7 @@
   };
   const PREP_WORKER_URL = 'assets/urdu-ocr-prep.js';
   // Bump the name when the model is retrained: browsers cache trained data by name.
-  const URDU_MODEL = 'urdnq1';
+  const URDU_MODEL = 'urdnq2';
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
@@ -764,53 +765,101 @@
   /* --- Urdu word-list spelling and spacing fixer ---------------------------
      OCR of Nastaliq often breaks one word into pieces, joins two words, or
      loses the dots of a letter (ب/ت/ث/ن/ی look alike without dots). For each
-     run of Urdu words we try every way of cutting the letters into words and
-     keep the cut that best matches a list of 51,000 common Urdu words
-     (word counts from the open Makhzan corpus, MIT licence). A word that only
-     matches after its dots are changed costs more, unknown words cost the
-     most, and every change from the OCR's own spacing costs a little, so
-     correct text is left alone. */
-  const SPELL = { P_SKEL: 6, P_UNK: 4, P_SPACE: 2, MAXL: 20, MAXRUN: 200 };
+     run of Urdu words we try the ways of cutting the letters into words and
+     keep the cut that best matches Urdu as it is written: how common each
+     word is, and how often it follows the word before it (word and word-pair
+     counts from the open Makhzan corpus, MIT licence). A word that only
+     matches after its dots change costs more, unknown words cost the most,
+     and every change from the OCR's own spacing costs a little, so correct
+     text is left alone. */
+  const SPELL = { P_COMMA: 3, P_SKEL: 6, P_UNK: 4, P_SPACE: 2, LAM: 0.9, CANDS: 3, BEAM: 6, MAXL: 20, MAXRUN: 200 };
   const SKEL_MAP = { 'ب': 'ٮ', 'پ': 'ٮ', 'ت': 'ٮ', 'ٹ': 'ٮ', 'ث': 'ٮ', 'ن': 'ٮ', 'ی': 'ٮ', 'ئ': 'ٮ', 'ۓ': 'ے', 'ج': 'ح', 'چ': 'ح', 'خ': 'ح', 'ڈ': 'د', 'ذ': 'د', 'ڑ': 'ر', 'ز': 'ر', 'ژ': 'ر', 'ش': 'س', 'ض': 'ص', 'ظ': 'ط', 'غ': 'ع', 'ف': 'ڡ', 'ق': 'ڡ', 'گ': 'ک', 'ھ': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'آ': 'ا', 'أ': 'ا', 'إ': 'ا' };
   const RE_DIAC = /[\u064B-\u065F\u0670\u0610-\u061A]/g;
   function skel(w) { let o = ''; for (const c of w.replace(RE_DIAC, '')) o += SKEL_MAP[c] || c; return o; }
   let LEX = null;
-  function buildLexicon(txt) {
-    const words = new Map(), sk = new Map(); let tot = 0;
-    txt.split('\n').forEach((line) => {
-      const sp = line.lastIndexOf(' ');
-      if (sp < 1) return;
-      const w = line.slice(0, sp), f = Number(line.slice(sp + 1));
+  function buildLexicon(wordsTxt, pairsTxt) {
+    const words = new Map(), sk = new Map(), pairs = new Map(); let tot = 0;
+    wordsTxt.split('\n').forEach((line) => {
+      const p = line.split(' ');
+      if (p.length !== 2) return;
+      const f = Number(p[1]);
       if (!f) return;
-      words.set(w, f); tot += f;
-      const k = skel(w), old = sk.get(k);
-      if (!old || old[1] < f) sk.set(k, [w, f]);
+      words.set(p[0], f); tot += f;
     });
-    return { words, sk, logTot: Math.log(tot) };
+    words.forEach((f, w) => {
+      const k = skel(w);
+      if (!sk.has(k)) sk.set(k, []);
+      sk.get(k).push([f, w]);
+    });
+    sk.forEach((list, k) => { list.sort((a, b) => b[0] - a[0]); if (list.length > SPELL.CANDS) list.length = SPELL.CANDS; });
+    (pairsTxt || '').split('\n').forEach((line) => {
+      const p = line.split(' ');
+      if (p.length !== 3) return;
+      const c = Number(p[2]);
+      if (c) pairs.set(p[0] + ' ' + p[1], c);
+    });
+    return { words, sk, pairs, tot };
   }
-  function wordCost(s) {
-    const f = LEX.words.get(s);
-    if (f) return [LEX.logTot - Math.log(f), s];
-    const m = LEX.sk.get(skel(s));
-    if (m) return [LEX.logTot - Math.log(m[1]) + SPELL.P_SKEL, m[0]];
-    return [12 + SPELL.P_UNK * s.length, s];
+  function candidates(s) {
+    const out = [];
+    if (LEX.words.has(s)) out.push([0, s]);
+    const list = LEX.sk.get(skel(s));
+    if (list) list.forEach((x) => { if (x[1] !== s) out.push([SPELL.P_SKEL, x[1]]); });
+    // the Urdu comma (،) is often read as ء or ہ stuck to the end of the word
+    if (!out.length && s.length > 2 && 'ءہۂ'.indexOf(s[s.length - 1]) !== -1) {
+      const base = s.slice(0, -1);
+      if (LEX.words.has(base)) out.push([SPELL.P_COMMA, base, '،']);
+      const l2 = LEX.sk.get(skel(base));
+      if (l2) l2.forEach((x) => { if (x[1] !== base) out.push([SPELL.P_COMMA + SPELL.P_SKEL, x[1], '،']); });
+    }
+    if (!out.length) out.push([null, s]);
+    return out;
   }
+  function wordCost(prev, w) {
+    const pu = (LEX.words.get(w) || 0) / LEX.tot;
+    let p;
+    if (prev === null) p = pu;
+    else {
+      const c = LEX.pairs.get(prev + ' ' + w);
+      p = c ? SPELL.LAM * c / LEX.words.get(prev) + (1 - SPELL.LAM) * pu : (1 - SPELL.LAM) * pu;
+    }
+    return p > 0 ? -Math.log(p) : 30;
+  }
+  /* Beam search over cut points; a state is the last known word (null after an unknown one). */
   function fixRun(chars, spaces) {
-    const n = chars.length, best = new Float64Array(n + 1).fill(Infinity), back = new Array(n + 1);
-    best[0] = 0;
+    const n = chars.length, states = [];
+    for (let j = 0; j <= n; j++) states.push(new Map());
+    states[0].set(null, { c: 0, back: null });
     for (let j = 1; j <= n; j++) {
+      const here = states[j];
       for (let i = Math.max(0, j - SPELL.MAXL); i < j; i++) {
-        if (best[i] === Infinity) continue;
-        const wc = wordCost(chars.slice(i, j));
+        if (!states[i].size) continue;
         let joins = 0;
         for (let p = i + 1; p < j; p++) if (spaces.has(p)) joins++;
         const split = (i === 0 || spaces.has(i)) ? 0 : 1;
-        const c = best[i] + wc[0] + SPELL.P_SPACE * (joins + split);
-        if (c < best[j]) { best[j] = c; back[j] = [i, wc[1]]; }
+        const sp = SPELL.P_SPACE * (joins + split);
+        const cands = candidates(chars.slice(i, j));
+        states[i].forEach((st, prev) => {
+          cands.forEach(([pen, w, tail]) => {
+            const wc = pen === null ? 12 + SPELL.P_UNK * w.length : wordCost(prev, w) + pen;
+            const c = st.c + wc + sp, key = pen === null ? null : w;
+            const old = here.get(key);
+            if (!old || old.c > c) here.set(key, { c, back: [i, prev, tail ? w + tail : w] });
+          });
+        });
+      }
+      if (here.size > SPELL.BEAM) {
+        const keep = Array.from(here.entries()).sort((a, b) => a[1].c - b[1].c).slice(0, SPELL.BEAM);
+        states[j] = new Map(keep);
       }
     }
+    let key = null, bestC = Infinity;
+    states[n].forEach((st, k) => { if (st.c < bestC) { bestC = st.c; key = k; } });
     const out = [];
-    for (let j = n; j > 0; j = back[j][0]) out.push(back[j][1]);
+    for (let j = n; j > 0;) {
+      const b = states[j].get(key).back;
+      out.push(b[2]); j = b[0]; key = b[1];
+    }
     return out.reverse().join(' ');
   }
   const RE_URDU_RUN = /[\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+(?: [\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+)*/g;
@@ -827,8 +876,8 @@
   async function loadLexicon() {
     if (LEX) return;
     try {
-      const r = await fetch(CDN.ocrData + '/urdu-words.txt');
-      if (r.ok) LEX = buildLexicon(await r.text());
+      const [w, p] = await Promise.all(['urdu-words.txt', 'urdu-pairs.txt'].map((f) => fetch(CDN.ocrData + '/' + f).then((r) => (r.ok ? r.text() : ''))));
+      if (w) LEX = buildLexicon(w, p);
     } catch (_) { /* without the list the text is simply not corrected */ }
   }
   /* Text layers keep the printed line breaks. Joins a line with the next one
