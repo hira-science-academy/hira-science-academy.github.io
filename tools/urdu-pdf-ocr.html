@@ -166,7 +166,7 @@
           "name": "How accurate is Urdu OCR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On clear printed pages most words are read correctly, but free OCR still makes mistakes, especially with Nastaliq script, small print and poor scans. In our test on a scanned Punjab textbook in Nastaliq, roughly 6 to 7 of every 10 letters came out right, so always check the text. Naskh-style print and clean scans give better results. نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔"
+            "text": "The Urdu engine on this page was trained further on Nastaliq book print, and an Urdu word list fixes broken words and spacing. In our test on three scanned Punjab textbook pages, about 8 of every 10 letters and about 6 of every 10 words came out right, up from about 2 in 10 words before this training. Small print, decorative headings and poor scans still cause mistakes, so always check the text. نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔"
           }
         },
         {
@@ -725,6 +725,7 @@
     <div class="uo-checks">
       <label><input type="checkbox" id="uo-enhance" checked> Enhance image (contrast)</label>
       <label><input type="checkbox" id="uo-watermark" checked> Remove light watermark from the image</label>
+      <label><input type="checkbox" id="uo-spell" checked> Fix Urdu spelling and word spacing with a word list (recommended)</label>
       <label><input type="checkbox" id="uo-cleanup" checked> Remove repeated headers, footers and watermark lines</label>
       <label><input type="checkbox" id="uo-math" checked> Mark math and diagram areas</label>
     </div>
@@ -744,8 +745,8 @@
           <label for="uo-dpi" class="calc-label">Image quality</label>
           <select id="uo-dpi" class="calc-select">
             <option value="150">Fast (150 DPI)</option>
-            <option value="200" selected>Standard (200 DPI, recommended)</option>
-            <option value="300">High (300 DPI, slower)</option>
+            <option value="200">Standard (200 DPI, faster)</option>
+            <option value="300" selected>High (300 DPI, recommended)</option>
           </select>
         </div>
         <div>
@@ -929,7 +930,7 @@
     <ol>
       <li><strong>Add your file.</strong> Drop a PDF onto the box above or tap it to choose one. You can also choose several JPG, PNG or WEBP photos; each photo becomes one page.</li>
       <li><strong>Pick the pages.</strong> Leave all pages selected, or type a range. For a long book, use the quick buttons such as 1–50 and 51–100.</li>
-      <li><strong>Press Start Urdu OCR.</strong> The first time, the Urdu OCR engine downloads (about 4 MB). Then each page is read one by one, and you can see the text while the rest of the book is still being read.</li>
+      <li><strong>Press Start Urdu OCR.</strong> The first time, the Urdu OCR engine downloads (about 5 MB). Then each page is read one by one, and you can see the text while the rest of the book is still being read.</li>
       <li><strong>Check and download.</strong> Fix any mistakes in the editable box, then copy the text or download it as TXT, Word or a searchable PDF.</li>
     </ol>
     <p class="uo-ur-para" lang="ur" dir="rtl">طریقہ: فائل منتخب کریں، صفحات چنیں، اسٹارٹ دبائیں اور متن کاپی یا ڈاؤن لوڈ کر لیں۔</p>
@@ -941,6 +942,7 @@
       <li><strong>Whole books, not just a few pages.</strong> There is no small page limit. The tool reads one page at a time and saves each page as it finishes, so a 300-page textbook works even on a phone.</li>
       <li><strong>Resume after a refresh.</strong> If the tab closes or the phone restarts, choose the same file again and press Continue. Finished pages are kept on your device.</li>
       <li><strong>Pause, resume and cancel</strong> at any time, and download the pages finished so far.</li>
+      <li><strong>Trained for Nastaliq.</strong> The Urdu engine was trained further on Nastaliq book print like Punjab textbooks, and a 51,000-word Urdu list fixes broken words, joined words and missing dots.</li>
       <li><strong>Smart text detection.</strong> If a PDF page already contains real Urdu text, that text is used directly, which is faster and exact. Each page is labelled “Text layer” or “OCR”.</li>
       <li><strong>Watermark and header removal.</strong> Light diagonal watermarks are cleaned from the image, and lines that repeat on many pages, such as “Not For Sale” or running headers and page numbers, are removed from the text.</li>
       <li><strong>Urdu, English or both.</strong> English words and numbers inside Urdu lines are kept, which matters for textbooks, and fully English PDFs and photos work too.</li>
@@ -955,7 +957,7 @@
     <ul>
       <li><strong>Use a clear scan.</strong> Text should be sharp and dark. Blurry photos and very light print give the most mistakes.</li>
       <li><strong>Photos of pages:</strong> hold the phone straight above the page in good daylight, fill the frame with the page and avoid shadows.</li>
-      <li><strong>Naskh reads better than Nastaliq.</strong> Free OCR engines are trained mostly on Naskh-style Urdu. Books printed in Nastaliq (the usual Pakistani style) will need more corrections.</li>
+      <li><strong>Nastaliq is harder than Naskh.</strong> This tool's Urdu engine is trained on Nastaliq book print, but small or decorative Nastaliq still needs more corrections. Keep <em>Fix Urdu spelling</em> switched on.</li>
       <li><strong>Try the options</strong> if a page comes out poorly: choose High quality, switch on Black and white for dark or uneven scans, or set Page layout to Single column for plain pages.</li>
       <li><strong>Cut the margins</strong> with the top and bottom margin settings if headers and footers get mixed into the text.</li>
       <li><strong>Check numbers and English words.</strong> Numbers in Urdu text are easy to misread, so check marks, dates and formulas against the original page.</li>
@@ -968,7 +970,7 @@
       <li><strong>PDF:</strong> scanned PDFs, PDFs made from photos, and PDFs that already contain Urdu text. Up to about 400 MB on a computer and 150 MB on a phone.</li>
       <li><strong>Images:</strong> JPG, PNG and WEBP. Choose several at once to read them as pages in name order.</li>
       <li><strong>Password-protected PDFs</strong> open after you type the password. A searchable PDF cannot be made from them, but text and Word downloads work.</li>
-      <li><strong>Speed:</strong> in our test a 170-page scanned textbook took about 5 minutes on a desktop computer (about 30 pages per minute). Phones are slower, roughly 3 to 8 pages per minute depending on the phone. Pages with a real text layer take under a second.</li>
+      <li><strong>Speed:</strong> in our test a 170-page scanned textbook took about 9 minutes on a desktop computer at the recommended High quality (about 20 pages per minute). Phones are slower, roughly 2 to 6 pages per minute depending on the phone. The Standard setting is faster but less accurate. Pages with a real text layer take under a second.</li>
       <li><strong>Internet:</strong> needed once to download the OCR engine and Urdu language data. Your file itself is never sent anywhere.</li>
     </ul>
   </section>
@@ -1039,7 +1041,7 @@
     </details>
     <details class="faq-item">
       <summary>How accurate is Urdu OCR?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">On clear printed pages most words are read correctly, but free OCR still makes mistakes, especially with Nastaliq script, small print and poor scans. In our test on a scanned Punjab textbook in Nastaliq, roughly 6 to 7 of every 10 letters came out right, so always check the text. Naskh-style print and clean scans give better results.<span class="uo-ur-faq" lang="ur" dir="rtl">نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔</span></p>
+      <p class="faq-answer">The Urdu engine on this page was trained further on Nastaliq book print, and an Urdu word list fixes broken words and spacing. In our test on three scanned Punjab textbook pages, about 8 of every 10 letters and about 6 of every 10 words came out right, up from about 2 in 10 words before this training. Small print, decorative headings and poor scans still cause mistakes, so always check the text.<span class="uo-ur-faq" lang="ur" dir="rtl">نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔</span></p>
     </details>
     <details class="faq-item">
       <summary>Does it read English and numbers inside Urdu text?<span aria-hidden="true">▾</span></summary>

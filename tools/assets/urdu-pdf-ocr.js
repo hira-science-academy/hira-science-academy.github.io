@@ -10,7 +10,13 @@
    (versions pinned, see URDU-OCR-README.md, kept with the project notes):
      pdf.js 3.11.174      read and draw PDF pages (same as the other PDF tools)
      Tesseract.js 5.1.1   OCR engine (WebAssembly, runs in Web Workers)
-       + Urdu / English trained data 4.0.0_best_int
+   Served from this site (assets/ocr/):
+     urdnq1.traineddata.gz  Urdu model fine-tuned on Nastaliq book print
+                            (Tesseract urd 4.0.0 best, trained further on
+                            Jameel Noori Nastaleeq lines; Apache 2.0)
+     eng.traineddata.gz     English, Tesseract 4.0.0_best_int, unchanged
+     urdu-words.txt         51,000 Urdu words with counts, for the spelling
+                            fixer (Makhzan corpus statistics, MIT licence)
      docx 9.18.0          Word export
      pdf-lib 1.17.1       searchable PDF export (same as the other PDF tools)
      JSZip 3.10.1         ZIP of split parts
@@ -41,13 +47,16 @@
     tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
     tesseractWorker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
     tesseractCore: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
-    // language data: Tesseract.js default path, @tesseract.js-data/<lang>/4.0.0_best_int
+    // language data and the Urdu word list are served from this site
+    ocrData: new URL('assets/ocr', location.href).href,
     docx: 'https://cdn.jsdelivr.net/npm/docx@9.18.0/dist/index.iife.js',
     pdflib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
     jszip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
     urduFontCss: '/css/urdu-font.css'
   };
   const PREP_WORKER_URL = 'assets/urdu-ocr-prep.js';
+  // Bump the name when the model is retrained: browsers cache trained data by name.
+  const URDU_MODEL = 'urdnq1';
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
@@ -241,7 +250,7 @@
     return {
       lang: $('uo-lang').value,                       // 'urd+eng' | 'urd'
       psm: $('uo-psm').value,                         // '3' | '6' | '11'
-      dpi: Number($('uo-dpi').value) || 200,
+      dpi: Number($('uo-dpi').value) || 300,
       enhance: $('uo-enhance').checked,
       watermark: $('uo-watermark').checked,
       deskew: $('uo-deskew').checked,
@@ -256,7 +265,8 @@
       keepImages: $('uo-keepimg').checked,
       joinLines: $('uo-join').checked,
       bidiMarks: $('uo-bidi').checked,
-      makePdf: $('uo-makepdf').checked
+      makePdf: $('uo-makepdf').checked,
+      spell: $('uo-spell').checked
     };
   }
   function clampNum(v, a, b) { const n = Number(v); return isFinite(n) ? Math.max(a, Math.min(b, n)) : a; }
@@ -430,12 +440,13 @@
   /* --- Tesseract workers --- */
   async function startWorkers(opts, count) {
     const T = await loadTesseract();
-    const langs = opts.lang.split('+');
+    const langs = opts.lang.split('+').map((l) => (l === 'urd' ? URDU_MODEL : l));
     setStatus(opts.lang === 'eng' ? 'Loading OCR engine… (first time only, about 3 MB)' : 'Loading Urdu OCR engine… (first time only, about 4 MB)');
     const made = [];
     for (let i = 0; i < count; i++) {
       const slot = i;
       const w = await T.createWorker(langs, 1 /* LSTM only */, {
+        langPath: CDN.ocrData,
         workerPath: CDN.tesseractWorker,
         corePath: CDN.tesseractCore,
         logger: (m) => {
@@ -500,6 +511,7 @@
     track('ocr_start');
 
     try {
+      if (S.opts.spell && S.opts.lang !== 'eng') await loadLexicon();
       await startWorkers(S.opts, Math.min(workerCount(), Math.max(1, todo.length)));
     } catch (_) {
       showError('engine'); finishJob(); return;
@@ -590,6 +602,7 @@
           const res = await worker.recognize(prep.bmp, { pdfTitle: 'Urdu OCR', pdfTextOnly: true }, { text: true, blocks: true, pdf: !!o.makePdf && S.kind === 'pdf' });
           const data = res.data;
           const built = buildText(data, o);
+          if (o.spell && o.lang !== 'eng') built.text = fixSpelling(built.text);
           rec = { source: 'ocr', raw: built.text, conf: Math.round(data.confidence || 0), math: built.regions.length };
           // keep crops of math/diagram regions for the Word file
           if (o.keepImages && built.regions.length && canvas) {
@@ -748,6 +761,76 @@
     return s.trim();
   }
   function postProcess(text, o) { return normalizeUrdu(text); }
+  /* --- Urdu word-list spelling and spacing fixer ---------------------------
+     OCR of Nastaliq often breaks one word into pieces, joins two words, or
+     loses the dots of a letter (ب/ت/ث/ن/ی look alike without dots). For each
+     run of Urdu words we try every way of cutting the letters into words and
+     keep the cut that best matches a list of 51,000 common Urdu words
+     (word counts from the open Makhzan corpus, MIT licence). A word that only
+     matches after its dots are changed costs more, unknown words cost the
+     most, and every change from the OCR's own spacing costs a little, so
+     correct text is left alone. */
+  const SPELL = { P_SKEL: 6, P_UNK: 4, P_SPACE: 2, MAXL: 20, MAXRUN: 200 };
+  const SKEL_MAP = { 'ب': 'ٮ', 'پ': 'ٮ', 'ت': 'ٮ', 'ٹ': 'ٮ', 'ث': 'ٮ', 'ن': 'ٮ', 'ی': 'ٮ', 'ئ': 'ٮ', 'ۓ': 'ے', 'ج': 'ح', 'چ': 'ح', 'خ': 'ح', 'ڈ': 'د', 'ذ': 'د', 'ڑ': 'ر', 'ز': 'ر', 'ژ': 'ر', 'ش': 'س', 'ض': 'ص', 'ظ': 'ط', 'غ': 'ع', 'ف': 'ڡ', 'ق': 'ڡ', 'گ': 'ک', 'ھ': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'آ': 'ا', 'أ': 'ا', 'إ': 'ا' };
+  const RE_DIAC = /[\u064B-\u065F\u0670\u0610-\u061A]/g;
+  function skel(w) { let o = ''; for (const c of w.replace(RE_DIAC, '')) o += SKEL_MAP[c] || c; return o; }
+  let LEX = null;
+  function buildLexicon(txt) {
+    const words = new Map(), sk = new Map(); let tot = 0;
+    txt.split('\n').forEach((line) => {
+      const sp = line.lastIndexOf(' ');
+      if (sp < 1) return;
+      const w = line.slice(0, sp), f = Number(line.slice(sp + 1));
+      if (!f) return;
+      words.set(w, f); tot += f;
+      const k = skel(w), old = sk.get(k);
+      if (!old || old[1] < f) sk.set(k, [w, f]);
+    });
+    return { words, sk, logTot: Math.log(tot) };
+  }
+  function wordCost(s) {
+    const f = LEX.words.get(s);
+    if (f) return [LEX.logTot - Math.log(f), s];
+    const m = LEX.sk.get(skel(s));
+    if (m) return [LEX.logTot - Math.log(m[1]) + SPELL.P_SKEL, m[0]];
+    return [12 + SPELL.P_UNK * s.length, s];
+  }
+  function fixRun(chars, spaces) {
+    const n = chars.length, best = new Float64Array(n + 1).fill(Infinity), back = new Array(n + 1);
+    best[0] = 0;
+    for (let j = 1; j <= n; j++) {
+      for (let i = Math.max(0, j - SPELL.MAXL); i < j; i++) {
+        if (best[i] === Infinity) continue;
+        const wc = wordCost(chars.slice(i, j));
+        let joins = 0;
+        for (let p = i + 1; p < j; p++) if (spaces.has(p)) joins++;
+        const split = (i === 0 || spaces.has(i)) ? 0 : 1;
+        const c = best[i] + wc[0] + SPELL.P_SPACE * (joins + split);
+        if (c < best[j]) { best[j] = c; back[j] = [i, wc[1]]; }
+      }
+    }
+    const out = [];
+    for (let j = n; j > 0; j = back[j][0]) out.push(back[j][1]);
+    return out.reverse().join(' ');
+  }
+  const RE_URDU_RUN = /[\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+(?: [\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+)*/g;
+  function fixSpellingLine(line) {
+    if (!LEX || line.trim() === MATH_MARK) return line;
+    return line.replace(RE_URDU_RUN, (run) => {
+      let chars = '';
+      const spaces = new Set();
+      run.split(' ').forEach((t) => { if (chars) spaces.add(chars.length); chars += t; });
+      return chars.length > SPELL.MAXRUN ? run : fixRun(chars, spaces);
+    });
+  }
+  function fixSpelling(text) { return LEX ? text.split('\n').map(fixSpellingLine).join('\n') : text; }
+  async function loadLexicon() {
+    if (LEX) return;
+    try {
+      const r = await fetch(CDN.ocrData + '/urdu-words.txt');
+      if (r.ok) LEX = buildLexicon(await r.text());
+    } catch (_) { /* without the list the text is simply not corrected */ }
+  }
   /* Text layers keep the printed line breaks. Joins a line with the next one
      when it is a long line that does not end a sentence. */
   function joinWrapped(text) {
