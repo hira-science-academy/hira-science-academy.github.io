@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const adWrapper = document.createElement("div");
         adWrapper.className = "ad-slot container mx-auto px-6 my-8 text-center min-h-[90px]";
         adWrapper.setAttribute("aria-label", "Advertisement");
+        adWrapper.style.minHeight = "90px"; // works without Tailwind (min-h-[90px] only worked on Tailwind pages)
 
         adWrapper.innerHTML = `
             <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Advertisement</p>
