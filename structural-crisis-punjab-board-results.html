@@ -16,22 +16,28 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="author" content="Muhammad Tayyab, Hira Science Academy" />
 
-  <title>The Structural Crisis Behind Punjab's 9th Class Board Results | Hira Science Academy</title>
-  <meta name="description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps, and unannounced closures." />
+  <title>The Structural Crisis Behind Punjab's 9th Class Board Results</title>
+  <meta name="description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps." />
 
   <!-- Canonical -->
   <link rel="canonical" href="https://hiraacademy.com.pk/structural-crisis-punjab-board-results.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="The Structural Crisis Behind Punjab's 9th Class Board Results | Hira Science Academy" />
-  <meta property="og:description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps, and unannounced closures." />
+  <meta property="og:title" content="The Structural Crisis Behind Punjab's 9th Class Board Results" />
+  <meta property="og:description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps." />
   <meta property="og:url" content="https://hiraacademy.com.pk/structural-crisis-punjab-board-results.html" />
   <meta property="og:site_name" content="Hira Science Academy" />
-  <meta property="og:image" content="https://hiraacademy.com.pk/images/og-image.jpg" />
+  <meta property="og:image" content="https://hiraacademy.com.pk/images/og/structural-crisis-punjab-board-results-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Crisis Behind 9th Class Results" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://hiraacademy.com.pk/images/og/structural-crisis-punjab-board-results-og.jpg" />
+  <meta name="twitter:image:alt" content="Crisis Behind 9th Class Results" />
   <meta name="twitter:title" content="Structural Crisis: Punjab 9th Class Board Results" />
-  <meta name="twitter:description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps, and unannounced closures." />
+  <meta name="twitter:description" content="Analysis of Punjab's 2026 BISE 9th class board exam failures: teacher shortages, 10 years without permanent headmasters, automatic promotion traps." />
 
   <!-- Favicons -->
   <link rel="icon" href="https://hiraacademy.com.pk/images/favicon.ico" type="image/x-icon" />
@@ -809,7 +815,7 @@
 
       <!-- Status message -->
       <div id="commentStatus" class="mt-4 text-sm text-center hidden"></div>
-      
+
       <!-- Refresh button -->
       <button id="refreshComments" class="mt-4 text-sm text-blue-600 hover:text-blue-800 transition flex items-center gap-2 mx-auto">
         <i class="fas fa-sync-alt"></i> Refresh Comments
@@ -1011,16 +1017,16 @@ document.addEventListener('DOMContentLoaded', function() {
   // Load comments from Google Sheets
   async function loadComments() {
     const status = document.getElementById('commentStatus');
-    
+
     try {
       showStatus('Loading comments...', 'info');
-      
+
       const response = await fetch(SCRIPT_URL + '?action=get');
-      
+
       if (!response.ok) throw new Error('Network error');
-      
+
       const result = await response.json();
-      
+
       if (result.status === 'success' && result.data) {
         saveCommentsToLocal(result.data);
         renderComments(result.data);
@@ -1032,17 +1038,17 @@ document.addEventListener('DOMContentLoaded', function() {
       console.error('Error loading comments:', error);
       useLocalFallback();
     }
-    
+
     setTimeout(() => hideStatus(), 3000);
   }
 
   // Save comment to Google Sheets
   async function saveComment(name, role, message) {
     const status = document.getElementById('commentStatus');
-    
+
     try {
       showStatus('📤 Saving comment...', 'info');
-      
+
       const params = new URLSearchParams({
         action: 'add',
         name: name,
@@ -1050,17 +1056,17 @@ document.addEventListener('DOMContentLoaded', function() {
         message: message,
         timestamp: Date.now()
       });
-      
+
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: params.toString()
       });
-      
+
       if (!response.ok) throw new Error('Network error');
-      
+
       const result = await response.json();
-      
+
       if (result.status === 'success') {
         const newComment = { name, role, message, timestamp: Date.now() };
         let comments = getCommentsFromLocal();
@@ -1074,13 +1080,13 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     } catch (error) {
       console.error('Error saving comment:', error);
-      
+
       const newComment = { name, role, message, timestamp: Date.now() };
       let comments = getCommentsFromLocal();
       comments.unshift(newComment);
       saveCommentsToLocal(comments);
       renderComments(comments);
-      
+
       showStatus('⚠️ Saved locally only. Will sync when online.', 'warning');
       return false;
     }
@@ -1136,7 +1142,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Render Functions
   function renderComments(comments) {
     const container = document.getElementById('commentsContainer');
-    
+
     if (!comments || comments.length === 0) {
       container.innerHTML = `
         <div class="text-center text-slate-500 py-8">
@@ -1146,9 +1152,9 @@ document.addEventListener('DOMContentLoaded', function() {
       `;
       return;
     }
-    
+
     comments.sort((a, b) => b.timestamp - a.timestamp);
-    
+
     container.innerHTML = comments.map(function(c, index) {
       return `
         <div class="comment-item" style="animation-delay: ${index * 0.05}s">
@@ -1167,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const date = new Date(timestamp);
     const now = new Date();
     const diff = Math.floor((now - date) / 1000);
-    
+
     if (diff < 60) return 'Just now';
     if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
     if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
@@ -1186,14 +1192,14 @@ document.addEventListener('DOMContentLoaded', function() {
     type = type || 'info';
     const status = document.getElementById('commentStatus');
     if (!status) return;
-    
+
     var colors = {
       info: 'text-blue-600',
       success: 'text-green-600',
       warning: 'text-amber-600',
       error: 'text-red-600'
     };
-    
+
     status.textContent = message;
     status.className = 'text-sm text-center mt-4 ' + (colors[type] || colors.info);
     status.classList.remove('hidden');
@@ -1207,27 +1213,27 @@ document.addEventListener('DOMContentLoaded', function() {
   // Event Handlers
   document.getElementById('commentForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    
+
     const name = document.getElementById('commentName').value.trim();
     const role = document.getElementById('commentRole').value;
     const message = document.getElementById('commentMessage').value.trim();
-    
+
     if (!name || !role || !message) {
       showStatus('⚠️ Please fill in all fields', 'error');
       return;
     }
-    
+
     const submitBtn = this.querySelector('button[type="submit"]');
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Posting...';
-    
+
     await saveComment(name, role, message);
-    
+
     this.reset();
     submitBtn.disabled = false;
     submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i> Post Comment';
     document.getElementById('charCount').textContent = '0 characters';
-    
+
     document.getElementById('comments').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function() { hideStatus(); }, 5000);
   });
@@ -1257,7 +1263,7 @@ document.addEventListener('DOMContentLoaded', function() {
     link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
     document.head.appendChild(link);
   }
-  
+
   // Load comments
   loadComments();
 });
