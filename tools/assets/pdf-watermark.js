@@ -45,7 +45,7 @@
     cour: ['Courier', 'CourierBold', 'CourierOblique', 'CourierBoldOblique']
   };
   const CSS_FAMILY = {
-    helv: 'Helvetica, Arial, "Liberation Sans", "Noto Naskh Arabic", "Noto Nastaliq Urdu", sans-serif',
+    helv: 'Helvetica, Arial, "Liberation Sans", "Noto Naskh Arabic", sans-serif',
     times: '"Times New Roman", Times, "Liberation Serif", "Noto Naskh Arabic", serif',
     cour: '"Courier New", Courier, "Liberation Mono", monospace'
   };
