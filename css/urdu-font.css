@@ -1,17 +1,19 @@
 /* Urdu font for every page with Urdu text (owner request, 12 Dec 2026).
-   Jameel Noori Nastaleeq from /fonts/. The unicode-range means the file
-   (about 7 MB) downloads only when Urdu letters are on screen. */
+   Jameel Noori Nastaleeq from /fonts/, cut down (18 Dec 2026) to the glyphs the
+   site's Urdu text uses: about 400 KB WOFF2 instead of the 7 MB full font.
+   The unicode-range means it downloads only when Urdu letters are on screen.
+   After adding a lot of new Urdu text, rebuild it with D:\Web Site Tools\urdu-font\. */
 @font-face {
   font-family: "HSA Urdu"; /* Jameel Noori Nastaleeq, Urdu letters only */
-  src: url("/fonts/JameelNooriNastaleeq.woff") format("woff");
+  src: url("/fonts/JameelNooriNastaleeq-urdu.woff2") format("woff2");
   font-display: swap;
   size-adjust: 115%; /* Nastaleeq looks small next to English at the same size */
   unicode-range: U+0020, U+00A0, U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 
 /* Urdu that sits inside English text: the site's Latin fonts fall back to Jameel for Urdu letters */
-@font-face { font-family: "Inter"; src: url("/fonts/JameelNooriNastaleeq.woff") format("woff"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
-@font-face { font-family: "Poppins"; src: url("/fonts/JameelNooriNastaleeq.woff") format("woff"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Inter"; src: url("/fonts/JameelNooriNastaleeq-urdu.woff2") format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Poppins"; src: url("/fonts/JameelNooriNastaleeq-urdu.woff2") format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 
 /* Urdu blocks, whatever class the page uses for them (icon fonts left alone) */
 :is(:lang(ur), [dir="rtl"], .urdu, .urdu-text, .urdu-nastaleeq, .urdu-section, .urdu-card, .urdu-head, .font-urdu),
