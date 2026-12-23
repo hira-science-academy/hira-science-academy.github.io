@@ -1,0 +1,11 @@
+/* Keeps long maths inside the phone screen (23 Dec 2026). Works with js/math-fit.js. Phones only. */
+@media (max-width: 640px) {
+  /* Question titles: normal text flow, so the words are not squeezed beside a formula */
+  .problem-title, h3.flex:has(mjx-container) { display: block !important; line-height: 1.6; }
+  .problem-title .num-badge, h3.flex:has(mjx-container) > span { margin-right: 6px; }
+  .df-list { grid-template-columns: minmax(0, 1fr) !important; }
+  .df-list > *, .grid > *, .flex > .flex-1 { min-width: 0; max-width: 100%; }
+  mjx-container[display="true"], .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+  /* Set by math-fit.js: a formula wider than its text column scrolls in its own box */
+  .math-wide { display: inline-block !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding-bottom: 2px; }
+}
