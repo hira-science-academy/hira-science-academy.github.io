@@ -100,9 +100,23 @@ function showResult(panel, html) {
     return Math.round((value + Number.EPSILON) * f) / f;
   }
 
+  /* One event per tool, named after the page: vat-calculator.html sends "tool_vat_calculator".
+     Sent once per page visit, on the first real result (not on errors, uploads or resets), so its
+     count in GA4 is the number of visits in which that tool was used. */
+  const RESULT_ACTION = /^(calculate(_.*)?|package_no_recharge_needed|convert_.*|create_pdf|image_compress|process_success|.*_success|ocr_done)$/;
+  let toolUseSent = false;
+  function trackToolUse(action) {
+    if (toolUseSent || !RESULT_ACTION.test(action)) return;
+    const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+    if (!page) return;
+    toolUseSent = true;
+    gtag('event', ('tool_' + page.replace(/[^A-Za-z0-9]+/g, '_')).slice(0, 40));
+  }
+
   function trackEvent(calculatorName, action) {
     if (typeof gtag === 'function') {
       gtag('event', action, { event_category: 'calculator', event_label: calculatorName, value: 1 });
+      trackToolUse(action);
     }
   }
 
@@ -264,6 +278,8 @@ function showResult(panel, html) {
     convertUnit, convertTemperature, CONVERSIONS, safeEval
   };
 })();
+/* A top-level const is not a property of window; the PDF and Urdu tools look it up there to send events. */
+window.ToolsCommon = ToolsCommon;
 
 /* ============================================================
    Page layout for every tool page (runs once, after the page is parsed)

@@ -192,9 +192,23 @@ const ToolsCommon = (function () {
     setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = original; }, 1800);
   }
 
+  /* One event per tool, named after the page: vat-calculator.html sends "tool_vat_calculator".
+     Sent once per page visit, on the first real result (not on errors, uploads or resets), so its
+     count in GA4 is the number of visits in which that tool was used. */
+  const RESULT_ACTION = /^(calculate(_.*)?|package_no_recharge_needed|convert_.*|create_pdf|image_compress|process_success|.*_success|ocr_done)$/;
+  let toolUseSent = false;
+  function trackToolUse(action) {
+    if (toolUseSent || !RESULT_ACTION.test(action)) return;
+    const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+    if (!page) return;
+    toolUseSent = true;
+    gtag('event', ('tool_' + page.replace(/[^A-Za-z0-9]+/g, '_')).slice(0, 40));
+  }
+
   function trackEvent(calculatorName, action) {
     if (typeof gtag === 'function') {
       gtag('event', action, { event_category: 'calculator', event_label: calculatorName, value: 1 });
+      trackToolUse(action);
     }
   }
 
