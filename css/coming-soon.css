@@ -1,0 +1,52 @@
+/* Items whose page is not ready yet. The <a> has no href, so it cannot be opened.
+   When a page is ready: put href back (address is in data-soon), remove class "is-soon" and the "soon-tag" span. */
+a.is-soon,
+a.is-soon:hover,
+a.is-soon:focus {
+  cursor: default !important;
+  transform: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+/* Buttons, chips, tiles and rows */
+a.is-soon.soon-box,
+a.is-soon.soon-box:hover {
+  background: #f8fafc !important;
+  border: 1px dashed #94a3b8 !important;
+  color: #475569 !important;
+}
+a.is-soon.soon-box * { color: #475569 !important; }
+a.is-soon.soon-text { color: #475569 !important; font-weight: 500; }
+/* Chapter cards: keep the shape, remove the bright colour */
+a.is-soon .xtop { filter: grayscale(1); }
+a.is-soon .xfoot { color: #475569 !important; }
+a.is-soon .soon-tag,
+a.is-soon.soon-box .soon-tag {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0;
+}
+a.is-soon.flex > .soon-tag { margin-left: auto; }
+a.is-soon.chip .soon-tag { margin-left: 6px; }
+a.is-soon.tile .soon-tag { display: table; margin: 4px auto 0; }
+a.is-soon.res .soon-tag,
+a.is-soon.related-card .soon-tag { margin-top: 6px; }
+a.is-soon.tile .soon-tag { padding: 0; background: none !important; }
+a.is-soon.btn-view:not(.w-full) { white-space: nowrap; }
+a.is-soon.btn-view:not([class*="px-"]):not([class*="py-"]) { padding: 6px 10px; font-size: 13px; }
+a.is-soon .truncate { white-space: normal; overflow: visible; }
+a.is-soon .card-body .soon-tag { align-self: flex-start; justify-self: start; width: fit-content; margin-top: 6px; }
+a.is-soon.subject-grid-link .soon-tag { display: table; margin-top: 4px; padding: 1px 7px; font-size: 10.5px; }
+@media (max-width: 480px) {
+  a.is-soon.subject-grid-link { padding-left: 8px !important; padding-right: 6px !important; gap: 8px !important; }
+  a.is-soon.subject-grid-link .soon-tag { padding: 0; background: none !important; }
+}
