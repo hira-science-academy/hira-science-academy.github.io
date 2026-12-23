@@ -1,43 +1,35 @@
 'use strict';
 
 /* ============================================================
-   Hira Science Academy: Urdu PDF OCR (tools/urdu-pdf-ocr.html)
+   Hira Science Academy: Urdu + Arabic PDF OCR (tools/urdu-pdf-ocr.html)
    ------------------------------------------------------------
-   Turns scanned Urdu PDFs and photos into editable Urdu text.
+   Turns scanned Urdu and Arabic PDFs and photos into editable text.
    Everything runs in the visitor's browser. Files are never uploaded.
 
-   Libraries, loaded from a CDN only when a file is chosen
-   (versions pinned, see URDU-OCR-README.md, kept with the project notes):
-     pdf.js 3.11.174      read and draw PDF pages (same as the other PDF tools)
-     Tesseract.js 5.1.1   OCR engine (WebAssembly, runs in Web Workers)
-   Served from this site (assets/ocr/):
-     urdnq2.traineddata.gz  Urdu model fine-tuned on Nastaliq book print
-                            (Tesseract urd 4.0.0 best, trained further on
-                            Jameel Noori Nastaleeq lines; Apache 2.0)
-     eng.traineddata.gz     English, Tesseract 4.0.0_best_int, unchanged
-     urdu-words.txt         51,000 Urdu words with counts, and
-     urdu-pairs.txt         72,000 Urdu word pairs with counts, for the
-                            spelling fixer (Makhzan corpus statistics, MIT)
-     docx 9.18.0          Word export
-     pdf-lib 1.17.1       searchable PDF export (same as the other PDF tools)
-     JSZip 3.10.1         ZIP of split parts
+   Files of this tool:
+     urdu-pdf-ocr.js      this file: page, job queue, results, downloads
+     urdu-ocr-engine.js   Web Worker: finds the text lines and reads them
+     urdu-ocr-text.js     text rules: Urdu or Arabic, spelling, paragraphs
+     urdu-ocr-prep.js     picture clean-up helpers
+     ocr/                 models and word lists (served from this site)
+
+   OCR engine for Urdu, Arabic and mixed pages:
+     hsa-det-v1.onnx      line finder, PP-OCRv5 mobile (PaddleOCR, Apache 2.0)
+     hsa-rec-v1.onnx      line reader, trained for this site on Urdu
+                          (Nastaliq, Naskh), Arabic with harakat, English
+     run by onnxruntime-web 1.17.3 (MIT)
+   English only: Tesseract.js 5.1.1 with eng.traineddata.gz.
+
+   Other libraries, from a CDN, only when needed (versions pinned):
+     pdf.js 3.11.174, docx 9.18.0, pdf-lib 1.17.1, JSZip 3.10.1
 
    How a job runs (streaming, so 300+ page books work on phones):
-     for each page: draw ONE page -> clean it up in a Web Worker
-     (assets/urdu-ocr-prep.js) -> OCR in a Tesseract worker -> save the
-     text to IndexedDB -> free the canvas -> next page.
-   Pages that already contain a real Urdu/English text layer are read
-   directly and not OCR'd.
-
-   File map:
-     1. Settings and constants      7. Text building and clean-up
-     2. Small helpers                8. Repeated line (watermark) removal
-     3. Library loading              9. Results view, search, replace
-     4. IndexedDB storage           10. Exports (TXT, DOCX, PDF, ZIP)
-     5. File opening                11. Wiring of buttons
-     6. The OCR job (queue, workers, pause, resume)
+     for each page: real text inside the PDF? use it. Otherwise draw
+     ONE page -> engine worker -> save the text to IndexedDB -> free
+     the canvas -> next page.
    ============================================================ */
 (function () {
+  const T = window.UrduOcrText;
 
   /* =========================================================
      1. Settings and constants
@@ -48,7 +40,8 @@
     tesseract: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
     tesseractWorker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
     tesseractCore: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
-    // language data and the Urdu word list are served from this site
+    ort: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/',
+    // models and word lists are served from this site
     ocrData: new URL('assets/ocr', location.href).href,
     docx: 'https://cdn.jsdelivr.net/npm/docx@9.18.0/dist/index.iife.js',
     pdflib: 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
@@ -56,24 +49,27 @@
     urduFontCss: '/css/urdu-font.css'
   };
   const PREP_WORKER_URL = 'assets/urdu-ocr-prep.js';
-  // Bump the name when the model is retrained: browsers cache trained data by name.
-  const URDU_MODEL = 'urdnq2';
+  const ENGINE_URL = 'assets/urdu-ocr-engine.js';
+  // Bump the number when a model changes: browsers keep models by name.
+  const MODEL = { det: 'hsa-det-v1.onnx', rec: 'hsa-rec-v1.onnx', chars: 'hsa-rec-v1.json' };
+  const ENGINE_VERSION = 'v3.0';                   // saved pages from an older engine are read again
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
   const MAX_PAGES = 1500;                         // per file, a safety limit only
   const MAX_CANVAS_AREA = IS_PHONE ? 9e6 : 16e6;  // iOS refuses canvases above ~16.7 MP
-  const LOW_CONF = 32;                            // page confidence below this gets a warning (Nastaliq pages often score 35-45)
-  const MATH_MARK = '[Math/figure – see image]';
+  const LOW_CONF = 80;                            // page confidence below this gets a warning
+  const MATH_MARK = T.MATH_MARK;
   const PAGE_SEP = (n) => '--- Page ' + n + ' ---';
   const TOOL = 'Urdu PDF OCR';
+  const LANG_NAME = { 'urd+ara': 'Urdu + Arabic', urd: 'Urdu', ara: 'Arabic', eng: 'English' };
 
   /* Phrases removed by default (textbook watermarks and footers). */
   const DEFAULT_PHRASES = [
     'Web Version of PECTAA Textbook', 'Web Version of PCTB Textbook', 'Web Version',
     'NOT FOR SALE-PESRP', 'Not For Sale', 'PESRP'
   ];
-  const WATERMARK_WORDS = ['web', 'version', 'pctb', 'pectaa', 'textbook', 'not', 'for', 'sale', 'pesrp', 'punjab'];
+  const WATERMARK_WORDS = T.WATERMARK_WORDS;
 
   /* Workers: 2 on a desktop with 4+ cores, 1 on phones and small machines. */
   function workerCount() {
@@ -121,9 +117,11 @@
     badpass: ['That password is not correct. Try again.', 'پاس ورڈ درست نہیں۔ دوبارہ کوشش کریں۔'],
     nopages: ['This PDF has no pages.', 'اس پی ڈی ایف میں کوئی صفحہ نہیں۔'],
     toomany: ['This PDF has more than ' + MAX_PAGES + ' pages. Split it into parts first.', 'اس پی ڈی ایف میں بہت زیادہ صفحات ہیں۔ پہلے اسے حصوں میں تقسیم کریں۔'],
-    engine: ['The Urdu OCR engine could not be downloaded. Check your internet connection and try again.', 'اردو او سی آر انجن ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کر کے دوبارہ کوشش کریں۔'],
+    empty: ['No text could be read in this file. The pages may be blank, pictures only, or too faint.', 'اس فائل میں کوئی متن نہیں مل سکا۔'],
+    failed: ['Some pages could not be read. Press Start again to retry only those pages.', 'کچھ صفحات نہیں پڑھے جا سکے۔ صرف انھیں دوبارہ پڑھنے کے لیے اسٹارٹ دبائیں۔'],
+    engine: ['The OCR engine could not be downloaded. Check your internet connection and try again.', 'اردو او سی آر انجن ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کر کے دوبارہ کوشش کریں۔'],
     lib: ['A part of this tool could not be downloaded. Check your internet connection and try again.', 'ٹول کا ایک حصہ ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کریں۔'],
-    range: ['The page range is not valid. Use page numbers between 1 and the last page.', 'صفحات کی حد درست نہیں۔'],
+    range: ['The page numbers are not valid. Write them like 1-5, 8, 12, up to the last page.', 'صفحات کی حد درست نہیں۔'],
     memory: ['Your device ran low on memory, so the tool lowered the image quality and now uses one worker. The job continues.', 'میموری کم ہونے کی وجہ سے معیار کم کر دیا گیا ہے، کام جاری ہے۔'],
     image: ['This image could not be opened. Try saving it again as JPG or PNG.', 'یہ تصویر کھل نہیں سکی۔ اسے جے پی جی یا پی این جی میں محفوظ کر کے دوبارہ کوشش کریں۔']
   };
@@ -249,9 +247,9 @@
   /* Reads all options from the form. */
   function readOptions() {
     return {
-      lang: $('uo-lang').value,                       // 'urd+eng' | 'urd'
+      lang: LANG_NAME[$('uo-lang').value] ? $('uo-lang').value : 'urd+ara',  // 'urd+ara' | 'urd' | 'ara' | 'eng'
       psm: $('uo-psm').value,                         // '3' | '6' | '11'
-      dpi: Number($('uo-dpi').value) || 300,
+      dpi: Number($('uo-dpi').value) || 200,
       enhance: $('uo-enhance').checked,
       watermark: $('uo-watermark').checked,
       deskew: $('uo-deskew').checked,
@@ -327,8 +325,9 @@
   }
   /* English text reads left to right; Urdu right to left. */
   function setTextDir() {
-    const eng = ((S.opts || readOptions()).lang || '') === 'eng';
-    ['uo-page-text', 'uo-full-text'].forEach((id) => { const t = $(id); t.dir = eng ? 'ltr' : 'rtl'; t.lang = eng ? 'en' : 'ur'; });
+    const lang = (S.opts || readOptions()).lang || '';
+    const eng = lang === 'eng', ara = lang === 'ara' || donePages().filter((r) => r.looks === 'ara').length > donePages().length / 2;
+    ['uo-page-text', 'uo-full-text'].forEach((id) => { const t = $(id); t.dir = eng ? 'ltr' : 'rtl'; t.lang = eng ? 'en' : ara ? 'ar' : 'ur'; });
   }
 
   async function openPdf(password) {
@@ -363,8 +362,7 @@
     clearError();
     const size = S.kind === 'pdf' ? S.file.size : S.images.reduce((s, f) => s + f.size, 0);
     $('uo-file-meta').textContent = (S.kind === 'pdf' ? S.total + (S.total === 1 ? ' page' : ' pages') : S.total + (S.total === 1 ? ' image' : ' images')) + ' · ' + fmtBytes(size) + (S.encrypted ? ' · password protected' : '');
-    $('uo-from').value = 1; $('uo-from').max = S.total;
-    $('uo-to').value = S.total; $('uo-to').max = S.total;
+    $('uo-pages').value = S.total > 1 ? '1-' + S.total : '1';
     buildChunks();
     $('uo-settings').disabled = false;
     $('uo-start').disabled = false;
@@ -393,13 +391,13 @@
     box.hidden = false;
     const all = document.createElement('button');
     all.type = 'button'; all.className = 'uo-chip'; all.textContent = 'All';
-    all.addEventListener('click', () => { $('uo-from').value = 1; $('uo-to').value = S.total; });
+    all.addEventListener('click', () => { $('uo-pages').value = '1-' + S.total; });
     box.appendChild(all);
     for (let a = 1; a <= S.total; a += 50) {
       const b = Math.min(S.total, a + 49);
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'uo-chip'; btn.textContent = a + '–' + b;
-      btn.addEventListener('click', () => { $('uo-from').value = a; $('uo-to').value = b; });
+      btn.addEventListener('click', () => { $('uo-pages').value = a + '-' + b; });
       box.appendChild(btn);
     }
   }
@@ -431,22 +429,73 @@
      6. The OCR job
      ========================================================= */
   function selectedPages() {
-    const a = Math.round(Number($('uo-from').value)), b = Math.round(Number($('uo-to').value));
-    if (!(a >= 1 && b >= a && b <= S.total)) return null;
-    const out = [];
-    for (let i = a; i <= b; i++) out.push(i);
+    // "1-5, 8, 12" (Urdu and Arabic digits and commas are fine too)
+    const txt = $('uo-pages').value.replace(/[۰-۹]/g, (c) => c.charCodeAt(0) - 0x6F0).replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 0x660);
+    const set = new Set();
+    for (const tok of txt.split(/[,،;\s]+(?![-–])/).map((x) => x.replace(/\s/g, '')).filter(Boolean)) {
+      const m = tok.match(/^(\d+)(?:[-–](\d+))?$/);
+      if (!m) return null;
+      const a = Number(m[1]), b = Number(m[2] || m[1]);
+      if (!(a >= 1 && b >= a && b <= S.total)) return null;
+      for (let i = a; i <= b; i++) set.add(i);
+    }
+    const out = Array.from(set).sort((x, y) => x - y);
+    if (!out.length) return null;
     return out;
   }
 
-  /* --- Tesseract workers --- */
+  /* --- OCR workers --- */
+  const abs = (u) => new URL(u, location.href).href;
+  /* One engine worker (Urdu, Arabic, mixed). read() returns the lines of a page. */
+  function engineWorker(slot) {
+    const w = new Worker(ENGINE_URL);
+    let seq = 0, wait = null, ready = null;
+    const api = {
+      kind: 'engine',
+      init: () => new Promise((resolve, reject) => {
+        ready = { resolve, reject };
+        w.postMessage({ type: 'init', ortBase: CDN.ort, det: abs('assets/ocr/' + MODEL.det), rec: abs('assets/ocr/' + MODEL.rec), chars: abs('assets/ocr/' + MODEL.chars) });
+      }),
+      read: (img, options) => new Promise((resolve, reject) => {
+        const id = ++seq, px = img.data;
+        wait = { id, resolve, reject };
+        w.postMessage({ type: 'page', id, pixels: px, width: img.width, height: img.height, options }, [px.buffer]);
+      }),
+      terminate: async () => { w.terminate(); if (wait) { wait.reject(new Error('stopped')); wait = null; } }
+    };
+    w.onmessage = (e) => {
+      const d = e.data;
+      if (d.type === 'load') { if (slot === 0 && S.running) setStatus('Downloading the OCR engine… ' + (d.bytes / 1048576).toFixed(1) + ' MB (first time only)'); }
+      else if (d.type === 'ready') ready.resolve();
+      else if (d.type === 'initerror') ready.reject(new Error(d.error));
+      else if (d.type === 'progress') { S.partial.set(slot, d.p); renderProgress(); }
+      else if (d.type === 'page' && wait && wait.id === d.id) { const q = wait; wait = null; if (d.ok) q.resolve(d); else q.reject(new Error(d.error)); }
+    };
+    w.onerror = (e) => { const err = new Error('memory: ' + (e.message || 'worker stopped')); if (wait) { wait.reject(err); wait = null; } else if (ready) ready.reject(err); };
+    return api;
+  }
   async function startWorkers(opts, count) {
-    const T = await loadTesseract();
-    const langs = opts.lang.split('+').map((l) => (l === 'urd' ? URDU_MODEL : l));
-    setStatus(opts.lang === 'eng' ? 'Loading OCR engine… (first time only, about 3 MB)' : 'Loading Urdu OCR engine… (first time only, about 4 MB)');
+    if (opts.lang !== 'eng') {
+      setStatus('Loading the Urdu and Arabic OCR engine… (first time only, about 14 MB)');
+      const made = [];
+      for (let i = 0; i < count; i++) {
+        const w = engineWorker(i);
+        try { await w.init(); } catch (err) {
+          w.terminate();
+          if (!i) throw err;
+          break;                                            // no memory for a second worker: go on with one
+        }
+        made.push(w);
+      }
+      S.workers = made;
+      return;
+    }
+    const Tess = await loadTesseract();
+    setStatus('Loading OCR engine… (first time only, about 3 MB)');
     const made = [];
     for (let i = 0; i < count; i++) {
       const slot = i;
-      const w = await T.createWorker(langs, 1 /* LSTM only */, {
+      const w = await Tess.createWorker(['eng'], 1 /* LSTM only */, {
         langPath: CDN.ocrData,
         workerPath: CDN.tesseractWorker,
         corePath: CDN.tesseractCore,
@@ -501,7 +550,9 @@
     S.opts = readOptions();
     S.selected = pages;
     $('uo-resume').hidden = true;
-    const todo = pages.filter((n) => !(S.pages.get(n) && S.pages.get(n).status === 'done'));
+    // pages read with other settings (for example another language) are read again; reviewed pages are kept
+    S.optKey = [ENGINE_VERSION, S.opts.lang, S.opts.dpi, S.opts.textLayer, S.opts.binarize, S.opts.cropTop, S.opts.cropBottom, S.opts.spell, S.opts.joinLines, S.opts.makePdf].join('|');
+    const todo = pages.filter((n) => { const r = S.pages.get(n); return !(r && r.status === 'done' && (r.optKey === S.optKey || r.reviewed)); });
     S.running = true; S.paused = false; S.cancelled = false;
     S.started = Date.now(); S.pausedMs = 0; S.doneThisRun = 0; S.partial.clear();
     setRunningUI(true);
@@ -512,8 +563,8 @@
     track('ocr_start');
 
     try {
-      if (S.opts.spell && S.opts.lang !== 'eng') await loadLexicon();
-      await startWorkers(S.opts, Math.min(workerCount(), Math.max(1, todo.length)));
+      if (S.opts.lang !== 'eng') await loadLexicon();
+      if (todo.length) await startWorkers(S.opts, Math.min(workerCount(), todo.length));
     } catch (_) {
       showError('engine'); finishJob(); return;
     }
@@ -546,6 +597,10 @@
     const done = S.selected.filter((n) => S.pages.get(n) && S.pages.get(n).status === 'done').length;
     setStatus(wasCancelled ? 'Stopped. ' + done + ' of ' + S.selected.length + ' pages are done and saved.' : 'Finished: ' + done + ' of ' + S.selected.length + ' pages converted.');
     refreshResults();
+    if (!wasCancelled && done) {
+      if (S.selected.some((n) => S.pages.get(n) && S.pages.get(n).status === 'error')) showError('failed');
+      else if (!donePages().some((r) => pageText(r).trim())) showError('empty');
+    } else if (!wasCancelled && !done && $('uo-error').hidden) showError('failed');
     if (!wasCancelled) track('ocr_done');
   }
 
@@ -562,8 +617,12 @@
         page = await S.pdf.getPage(n);
         // 1) a real text layer? use it and skip OCR
         if (o.textLayer) {
-          const text = await textLayerOf(page);
-          if (text) rec = { source: 'text', raw: postProcess(o.joinLines ? joinWrapped(text) : text, o), conf: 100 };
+          const found = await textLayerOf(page);
+          if (found) {
+            const joined = o.joinLines ? joinWrapped(found.text) : found.text;
+            const r = found.kind === 'eng' ? { text: T.tidySpaces(T.clean(joined)), looks: 'eng' } : T.resolveText(joined, o.lang === 'eng' ? 'urd+ara' : o.lang, false);
+            rec = { source: 'text', raw: r.text, conf: 100, looks: r.looks, ur: r.ur, ar: r.ar };
+          }
         }
         if (!rec) {
           // 2) draw the page at the chosen DPI (lowered if the canvas would be too big)
@@ -582,8 +641,29 @@
         canvas = await drawImageFile(S.images[n - 1]);
       }
 
+      if (!rec && o.lang !== 'eng') {
+        // 3) the engine worker straightens the page, finds the lines and reads them
+        const img = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, canvas.width, canvas.height);
+        S.partial.set(slot, 0);
+        const cw = canvas.width, ch = canvas.height;
+        const res = await worker.read(img, { deskew: o.deskew, watermark: o.watermark, enhance: o.enhance, binarize: o.binarize === 'adaptive', cropTop: o.cropTop, cropBottom: o.cropBottom, side: o.dpi >= 300 ? 1760 : 1280 });
+        if (res.blank) rec = { source: 'blank', raw: '', conf: null };
+        else {
+          const wantPdf = !!o.makePdf && S.kind === 'pdf';
+          const built = T.buildPage(res, { lang: o.lang, skipNoise: o.skipNoise, markMath: o.markMath, joinLines: o.joinLines, spell: o.spell, words: wantPdf });
+          rec = { source: built.text ? 'ocr' : 'blank', raw: built.text, conf: built.text ? built.conf : null, math: built.regions.length, looks: built.looks, marked: built.marked, ur: built.ur, ar: built.ar };
+          if (o.keepImages && built.regions.length) {
+            rec.crops = [];
+            for (let i = 0; i < built.regions.length; i++) {
+              const blob = await cropRegion(canvas, built.regions[i], { scale: 1, cropTopPx: 0 }, renderScale);
+              if (blob) { const k = S.fileKey + '#' + n + ':m' + i; await DB.putBlob(k, blob); rec.crops.push(k); }
+            }
+          }
+          if (wantPdf && built.words.length) rec.words = { list: built.words, w: cw, h: ch, skew: res.skew };
+        }
+      }
       if (!rec) {
-        // 3) clean up the picture in the prep worker
+        // 3) English: clean up the picture in the prep worker
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
         const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
         // small photos are upscaled towards ~300 DPI equivalent (long side about 2400 px)
@@ -603,7 +683,6 @@
           const res = await worker.recognize(prep.bmp, { pdfTitle: 'Urdu OCR', pdfTextOnly: true }, { text: true, blocks: true, pdf: !!o.makePdf && S.kind === 'pdf' });
           const data = res.data;
           const built = buildText(data, o);
-          if (o.spell && o.lang !== 'eng') built.text = fixSpelling(built.text);
           rec = { source: 'ocr', raw: built.text, conf: Math.round(data.confidence || 0), math: built.regions.length };
           // keep crops of math/diagram regions for the Word file
           if (o.keepImages && built.regions.length && canvas) {
@@ -624,7 +703,7 @@
       }
       if (page) page.cleanup();
       rec.n = n; rec.id = S.fileKey + '#' + n; rec.status = 'done'; rec.ms = Date.now() - t0;
-      rec.edited = null; rec.reviewed = false;
+      rec.edited = null; rec.reviewed = false; rec.optKey = S.optKey; rec.lang = o.lang;
       S.pages.set(n, rec);
       await DB.putPage(rec);
       S.doneThisRun++;
@@ -742,142 +821,14 @@
   const RE_LAT = /[A-Za-z]/g;
   const RE_MATHSYM = /[0-9۰-۹٠-٩=+\-−×÷*/^√∑∫()[\]{}<>≤≥±πθαβ∞%|_]/g;
   const count = (s, re) => (s.match(re) || []).length;
-  const URDU_COMMON = new Set(['کے', 'کی', 'کا', 'میں', 'ہے', 'اور', 'سے', 'کو', 'نے', 'پر', 'یہ', 'ہیں', 'کہ', 'ایک', 'بھی', 'تھا', 'ہو', 'جو', 'اس', 'ان', 'کر', 'گیا', 'لیے', 'وہ', 'تھے', 'ہوتا']);
-  const ENGLISH_COMMON = new Set(['the', 'of', 'and', 'to', 'is', 'in', 'a', 'for', 'that', 'are', 'by', 'with', 'as', 'on', 'be', 'find', 'if', 'then', 'exercise']);
+  const ENGLISH_COMMON = T.ENGLISH_COMMON;
 
-  /* Normalises Arabic/Persian letter variants to Urdu ones and tidies spacing. */
-  function normalizeUrdu(s) {
-    s = s.normalize('NFC')
-      .replace(/[\uFB50-\uFDFF\uFE70-\uFEFF]/g, (c) => c.normalize('NFKC')) // presentation forms -> letters
-      .replace(/\u064A/g, '\u06CC')     // ي -> ی
-      .replace(/\u0649/g, '\u06CC')     // ى -> ی
-      .replace(/\u0643/g, '\u06A9')     // ك -> ک
-      .replace(/\u0647/g, '\u06C1')     // ه -> ہ (Urdu gol he)
-      .replace(/\u0629/g, '\u06C3')     // ة -> ۃ
-      .replace(/\u06C0/g, '\u06C2')     // ۀ -> ۂ
-      .replace(/[\u200B\uFEFF\u200E\u200F\u202A-\u202E]/g, ''); // zero-width and old direction marks from OCR
-    // Urdu full stop, comma, question mark: no space before, one space after
-    s = s.replace(/[ \t]+([۔،؟؛!:])/g, '$1').replace(/([۔،؟؛])(?=[^\s\d۔،؟؛)\]"'”’])/g, '$1 ');
-    s = s.replace(/[ \t]{2,}/g, ' ').replace(/ +\n/g, '\n').replace(/\n +/g, '\n');
-    return s.trim();
-  }
-  function postProcess(text, o) { return normalizeUrdu(text); }
-  /* --- Urdu word-list spelling and spacing fixer ---------------------------
-     OCR of Nastaliq often breaks one word into pieces, joins two words, or
-     loses the dots of a letter (ب/ت/ث/ن/ی look alike without dots). For each
-     run of Urdu words we try the ways of cutting the letters into words and
-     keep the cut that best matches Urdu as it is written: how common each
-     word is, and how often it follows the word before it (word and word-pair
-     counts from the open Makhzan corpus, MIT licence). A word that only
-     matches after its dots change costs more, unknown words cost the most,
-     and every change from the OCR's own spacing costs a little, so correct
-     text is left alone. */
-  const SPELL = { P_COMMA: 3, P_SKEL: 6, P_UNK: 4, P_SPACE: 2, LAM: 0.9, CANDS: 3, BEAM: 6, MAXL: 20, MAXRUN: 200 };
-  const SKEL_MAP = { 'ب': 'ٮ', 'پ': 'ٮ', 'ت': 'ٮ', 'ٹ': 'ٮ', 'ث': 'ٮ', 'ن': 'ٮ', 'ی': 'ٮ', 'ئ': 'ٮ', 'ۓ': 'ے', 'ج': 'ح', 'چ': 'ح', 'خ': 'ح', 'ڈ': 'د', 'ذ': 'د', 'ڑ': 'ر', 'ز': 'ر', 'ژ': 'ر', 'ش': 'س', 'ض': 'ص', 'ظ': 'ط', 'غ': 'ع', 'ف': 'ڡ', 'ق': 'ڡ', 'گ': 'ک', 'ھ': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'آ': 'ا', 'أ': 'ا', 'إ': 'ا' };
-  const RE_DIAC = /[\u064B-\u065F\u0670\u0610-\u061A]/g;
-  function skel(w) { let o = ''; for (const c of w.replace(RE_DIAC, '')) o += SKEL_MAP[c] || c; return o; }
-  let LEX = null;
-  function buildLexicon(wordsTxt, pairsTxt) {
-    const words = new Map(), sk = new Map(), pairs = new Map(); let tot = 0;
-    wordsTxt.split('\n').forEach((line) => {
-      const p = line.split(' ');
-      if (p.length !== 2) return;
-      const f = Number(p[1]);
-      if (!f) return;
-      words.set(p[0], f); tot += f;
-    });
-    words.forEach((f, w) => {
-      const k = skel(w);
-      if (!sk.has(k)) sk.set(k, []);
-      sk.get(k).push([f, w]);
-    });
-    sk.forEach((list, k) => { list.sort((a, b) => b[0] - a[0]); if (list.length > SPELL.CANDS) list.length = SPELL.CANDS; });
-    (pairsTxt || '').split('\n').forEach((line) => {
-      const p = line.split(' ');
-      if (p.length !== 3) return;
-      const c = Number(p[2]);
-      if (c) pairs.set(p[0] + ' ' + p[1], c);
-    });
-    return { words, sk, pairs, tot };
-  }
-  function candidates(s) {
-    const out = [];
-    if (LEX.words.has(s)) out.push([0, s]);
-    const list = LEX.sk.get(skel(s));
-    if (list) list.forEach((x) => { if (x[1] !== s) out.push([SPELL.P_SKEL, x[1]]); });
-    // the Urdu comma (،) is often read as ء or ہ stuck to the end of the word
-    if (!out.length && s.length > 2 && 'ءہۂ'.indexOf(s[s.length - 1]) !== -1) {
-      const base = s.slice(0, -1);
-      if (LEX.words.has(base)) out.push([SPELL.P_COMMA, base, '،']);
-      const l2 = LEX.sk.get(skel(base));
-      if (l2) l2.forEach((x) => { if (x[1] !== base) out.push([SPELL.P_COMMA + SPELL.P_SKEL, x[1], '،']); });
-    }
-    if (!out.length) out.push([null, s]);
-    return out;
-  }
-  function wordCost(prev, w) {
-    const pu = (LEX.words.get(w) || 0) / LEX.tot;
-    let p;
-    if (prev === null) p = pu;
-    else {
-      const c = LEX.pairs.get(prev + ' ' + w);
-      p = c ? SPELL.LAM * c / LEX.words.get(prev) + (1 - SPELL.LAM) * pu : (1 - SPELL.LAM) * pu;
-    }
-    return p > 0 ? -Math.log(p) : 30;
-  }
-  /* Beam search over cut points; a state is the last known word (null after an unknown one). */
-  function fixRun(chars, spaces) {
-    const n = chars.length, states = [];
-    for (let j = 0; j <= n; j++) states.push(new Map());
-    states[0].set(null, { c: 0, back: null });
-    for (let j = 1; j <= n; j++) {
-      const here = states[j];
-      for (let i = Math.max(0, j - SPELL.MAXL); i < j; i++) {
-        if (!states[i].size) continue;
-        let joins = 0;
-        for (let p = i + 1; p < j; p++) if (spaces.has(p)) joins++;
-        const split = (i === 0 || spaces.has(i)) ? 0 : 1;
-        const sp = SPELL.P_SPACE * (joins + split);
-        const cands = candidates(chars.slice(i, j));
-        states[i].forEach((st, prev) => {
-          cands.forEach(([pen, w, tail]) => {
-            const wc = pen === null ? 12 + SPELL.P_UNK * w.length : wordCost(prev, w) + pen;
-            const c = st.c + wc + sp, key = pen === null ? null : w;
-            const old = here.get(key);
-            if (!old || old.c > c) here.set(key, { c, back: [i, prev, tail ? w + tail : w] });
-          });
-        });
-      }
-      if (here.size > SPELL.BEAM) {
-        const keep = Array.from(here.entries()).sort((a, b) => a[1].c - b[1].c).slice(0, SPELL.BEAM);
-        states[j] = new Map(keep);
-      }
-    }
-    let key = null, bestC = Infinity;
-    states[n].forEach((st, k) => { if (st.c < bestC) { bestC = st.c; key = k; } });
-    const out = [];
-    for (let j = n; j > 0;) {
-      const b = states[j].get(key).back;
-      out.push(b[2]); j = b[0]; key = b[1];
-    }
-    return out.reverse().join(' ');
-  }
-  const RE_URDU_RUN = /[\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+(?: [\u0621-\u063A\u0641-\u064A\u0679-\u06D3\u064B-\u065F\u0670]+)*/g;
-  function fixSpellingLine(line) {
-    if (!LEX || line.trim() === MATH_MARK) return line;
-    return line.replace(RE_URDU_RUN, (run) => {
-      let chars = '';
-      const spaces = new Set();
-      run.split(' ').forEach((t) => { if (chars) spaces.add(chars.length); chars += t; });
-      return chars.length > SPELL.MAXRUN ? run : fixRun(chars, spaces);
-    });
-  }
-  function fixSpelling(text) { return LEX ? text.split('\n').map(fixSpellingLine).join('\n') : text; }
+  const normalizeUrdu = T.normalizeUrdu;
   async function loadLexicon() {
-    if (LEX) return;
+    if (T.hasLexicon()) return;
     try {
       const [w, p] = await Promise.all(['urdu-words.txt', 'urdu-pairs.txt'].map((f) => fetch(CDN.ocrData + '/' + f).then((r) => (r.ok ? r.text() : ''))));
-      if (w) LEX = buildLexicon(w, p);
+      if (w) T.setLexicon(w, p);
     } catch (_) { /* without the list the text is simply not corrected */ }
   }
   /* Text layers keep the printed line breaks. Joins a line with the next one
@@ -911,7 +862,28 @@
     });
     lines.sort((a, b) => b.y - a.y);
     const text = lines.map(lineFromItems).join('\n');
-    return validTextLayer(text) ? text : null;
+    const kind = T.textLayerKind(text, DEFAULT_PHRASES.concat(userPhrases()));
+    if (!kind) return null;
+    // a scanned picture with only a typed header or stamp on it still needs OCR
+    if (text.replace(/\s/g, '').length < 350 && await bigPicture(page)) return null;
+    return { text, kind };
+  }
+  /* Does one picture cover a large part of the page? */
+  async function bigPicture(page) {
+    try {
+      const ops = await page.getOperatorList(), O = window.pdfjsLib.OPS, vp = page.getViewport({ scale: 1 });
+      let m = [1, 0, 0, 1, 0, 0]; const st = [];
+      const mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+      for (let i = 0; i < ops.fnArray.length; i++) {
+        const f = ops.fnArray[i];
+        if (f === O.save) st.push(m); else if (f === O.restore) m = st.pop() || [1, 0, 0, 1, 0, 0];
+        else if (f === O.transform) m = mul(m, ops.argsArray[i]);
+        else if (f === O.paintImageXObject || f === O.paintJpegXObject || f === O.paintImageMaskXObject || f === O.paintInlineImageXObject) {
+          if (Math.abs(m[0] * m[3] - m[1] * m[2]) > 0.35 * vp.width * vp.height) return true;
+        }
+      }
+    } catch (_) { /* unknown: trust the text */ }
+    return false;
   }
 
   /* Builds one line of text from pdf.js text items. Some PDFs (for example
@@ -960,36 +932,11 @@
     return toks.map((t) => t.s).join('').replace(/\s+/g, ' ').trim();
   }
 
-  function validTextLayer(text) {
-    let t = text;
-    DEFAULT_PHRASES.concat(userPhrases()).forEach((p) => { if (p) t = t.split(p).join(' '); });
-    const letters = count(t, /\p{L}/gu);
-    if (letters < 30) return false;
-    const bad = count(t, /[\uFFFD\uE000-\uF8FF\u0000-\u0008]/g);
-    if (bad / t.length > 0.02) return false;
-    const ar = count(t, RE_AR), lat = count(t, RE_LAT);
-    const words = t.split(/[\s،۔.,;:!?()]+/).filter(Boolean);
-    if (!words.length) return false;
-    // a watermark drawn letter by letter gives single letters; real text has real words
-    const realWords = words.filter((w) => w.length >= 2 && !WATERMARK_WORDS.includes(w.toLowerCase()));
-    if (realWords.length < 6) return false;
-    if (ar / letters >= 0.5) {
-      // real Urdu has many common little words; reversed or broken text does not
-      const hits = words.filter((w) => URDU_COMMON.has(normalizeUrdu(w))).length;
-      return hits / words.length >= 0.08;
-    }
-    if (lat / letters >= 0.7) {
-      const hits = words.filter((w) => ENGLISH_COMMON.has(w.toLowerCase())).length;
-      return hits / words.length >= 0.04;
-    }
-    return false;
-  }
-
   /* Builds clean text from Tesseract's blocks / paragraphs / lines / words:
      reading order (right to left), noise and diagram filtering, math marking. */
   function buildText(data, o) {
     const blocks = (data.blocks || []).filter((b) => b && b.paragraphs && b.paragraphs.length);
-    if (!blocks.length) return { text: normalizeUrdu(data.text || ''), regions: [] };
+    if (!blocks.length) return { text: T.tidySpaces(data.text || ''), regions: [] };
     // Reading order: group blocks into horizontal bands, right-most block first in a band
     blocks.sort((a, b) => a.bbox.y0 - b.bbox.y0);
     const bands = [];
@@ -1057,7 +1004,7 @@
       });
     });
     flushMath();
-    return { text: normalizeUrdu(outParas.join('\n')), regions };
+    return { text: T.tidySpaces(outParas.join('\n')), regions };
   }
   function hasEnglishWord(t) {
     return t.toLowerCase().split(/[^a-z]+/).some((w) => w.length > 1 && ENGLISH_COMMON.has(w));
@@ -1135,7 +1082,7 @@
         const re = new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
         l = l.replace(re, ' ');
       });
-      l = l.replace(/\s{2,}/g, ' ').trim();
+      l = l.replace(/ {2,}/g, ' ').trim();
       if (!l) return;
       if (RE_PAGE_NO.test(l)) return;
       if (looksLikeWatermark(l)) return;
@@ -1245,9 +1192,18 @@
     const rec = S.pages.get(n);
     $('uo-page-no').textContent = 'Page ' + n;
     $('uo-page-src').textContent = rec.source === 'text' ? 'Text layer' : rec.source === 'blank' ? 'Blank page' : 'OCR · ' + rec.conf + '% confidence';
+    // say what language the page is in, and warn if another one was chosen
+    const looks = { urd: 'Urdu', ara: 'Arabic', mixed: 'Urdu + Arabic', eng: 'English' }[rec.looks];
+    if (looks && rec.raw) $('uo-page-src').textContent += ' · ' + (rec.looks !== 'eng' && Math.min(rec.ur, rec.ar) > 0.1 * (rec.ur + rec.ar) ? 'Urdu + Arabic' : looks);
+    const wrong = rec.source !== 'blank' && ((rec.lang === 'urd' && rec.looks === 'ara') || (rec.lang === 'ara' && rec.looks === 'urd'));
+    $('uo-langnote').hidden = !wrong;
+    if (wrong) $('uo-langnote').textContent = 'This page looks like ' + looks + ', but ' + LANG_NAME[rec.lang] + ' was chosen. Set Language to ' + looks + ' or Urdu + Arabic and press Start again.';
     $('uo-page-src').dataset.src = rec.source;
     $('uo-lowconf').hidden = !(rec.source === 'ocr' && rec.conf < LOW_CONF);
     const ta = $('uo-page-text');
+    ta.lang = rec.looks === 'ara' ? 'ar' : rec.looks === 'eng' || rec.lang === 'eng' ? 'en' : 'ur';
+    ta.dir = ta.lang === 'en' ? 'ltr' : 'rtl';
+    ta.classList.toggle('uo-naskh', !!rec.marked);      // اعراب are clearer in Naskh
     ta.value = pageText(rec);
     $('uo-reviewed').checked = !!rec.reviewed;
     const idx = pages.findIndex((r) => r.n === n);
@@ -1341,7 +1297,7 @@
       btn.hidden = false;
       btn.textContent = last ? 'Download pages ' + (S.selected[0]) + '–' + last + ' so far' : 'Download ' + n + ' pages so far';
     }
-    const canPdf = S.kind === 'pdf' && !!S.file && !S.encrypted && pages.some((r) => r.pdfKey || r.source === 'text');
+    const canPdf = S.kind === 'pdf' && !!S.file && !S.encrypted && pages.some((r) => r.pdfKey || r.words || r.source === 'text');
     $('uo-dl-pdf').disabled = !canPdf;
     $('uo-dl-pdf').title = canPdf ? '' : 'Needs the original file open and "Prepare searchable PDF" switched on before the OCR run';
   }
@@ -1419,11 +1375,16 @@
     return new Blob(['\uFEFF' + txtOf(pages).replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' });
   }
 
+  /* Word file. In Word a right-to-left paragraph needs the "bidirectional" flag and
+     NO "right" alignment: Word swaps left and right in such paragraphs, so
+     "right" would push Urdu to the left side. */
+  const FONT_UR = 'Jameel Noori Nastaleeq', FONT_AR = 'Times New Roman';
   async function docxBlob(pages) {
     const d = await loadDocx();
     const o = readOptions();
-    const URDU_FONT = 'Jameel Noori Nastaleeq';
     const children = [];
+    const isRtl = (t) => count(t, RE_AR) > 0;
+    const para = (line) => new d.Paragraph(Object.assign(isRtl(line) ? { bidirectional: true } : {}, { spacing: { after: 120, line: 360 }, children: runsOf(d, line) }));
     for (let pi = 0; pi < pages.length; pi++) {
       const r = pages[pi];
       children.push(new d.Paragraph({
@@ -1432,7 +1393,8 @@
       }));
       let cropIdx = 0;
       const lines = pageText(r, o).split('\n');
-      for (const line of lines) {
+      for (let li = 0; li < lines.length; li++) {
+        const line = lines[li];
         if (line.trim() === MATH_MARK && r.crops && r.crops[cropIdx]) {
           const blob = await DB.getBlob(r.crops[cropIdx++]);
           if (blob) {
@@ -1443,25 +1405,47 @@
             continue;
           }
         }
-        const rtlLine = /[\u0600-\u06FF]/.test(line);
-        children.push(new d.Paragraph({ bidirectional: rtlLine, alignment: rtlLine ? d.AlignmentType.RIGHT : d.AlignmentType.LEFT, spacing: { after: 120, line: 360 }, children: runsOf(d, line, URDU_FONT) }));
+        // two or more rows with the same number of cells (3+): a real table
+        const n = line.split('\t').length;
+        let end = li + 1;
+        while (n >= 3 && end < lines.length && lines[end].split('\t').length === n) end++;
+        if (n >= 3 && end - li >= 2) {
+          const part = lines.slice(li, end), rtl = isRtl(part.join(''));
+          children.push(new d.Table({
+            visuallyRightToLeft: rtl,
+            width: { size: 100, type: d.WidthType.PERCENTAGE },
+            rows: part.map((l) => new d.TableRow({ children: l.split('\t').map((c) => new d.TableCell({ width: { size: Math.floor(100 / n), type: d.WidthType.PERCENTAGE }, children: [new d.Paragraph(Object.assign(rtl ? { bidirectional: true } : {}, { children: runsOf(d, c) }))] })) }))
+          }));
+          children.push(new d.Paragraph({ children: [] }));
+          li = end - 1;
+          continue;
+        }
+        children.push(para(line));
       }
     }
     const doc = new d.Document({
       creator: 'Hira Science Academy Urdu PDF OCR',
       title: baseName(S.fileName),
-      styles: { default: { document: { run: { font: { ascii: 'Calibri', hAnsi: 'Calibri', cs: URDU_FONT }, size: 28, sizeComplexScript: 32 } } } },
+      styles: { default: { document: { run: { font: { ascii: 'Calibri', hAnsi: 'Calibri', cs: FONT_UR }, size: 26, sizeComplexScript: 32 } } } },
       sections: [{ properties: { page: { margin: { top: 1000, bottom: 1000, left: 1000, right: 1000 } } }, children }]
     });
     return d.Packer.toBlob(doc);
   }
-  /* Splits a line into Urdu runs (right to left) and English/number runs (left to right). */
-  function runsOf(d, line, font) {
-    const parts = line.match(/[A-Za-z0-9][A-Za-z0-9.,:;%+\-=/()^ ]*[A-Za-z0-9)%]|[A-Za-z0-9]|[^A-Za-z0-9]+/g) || [''];
-    return parts.map((p) => {
-      const ltr = /[A-Za-z0-9]/.test(p[0]);
-      return new d.TextRun({ text: p, rightToLeft: !ltr, font: ltr ? 'Calibri' : { ascii: 'Calibri', hAnsi: 'Calibri', cs: font }, size: 28, sizeComplexScript: 32 });
+  /* Splits a line into Urdu, Arabic (each with its font and language) and
+     English/number runs. The text itself stays in normal Unicode order. */
+  function runsOf(d, line) {
+    const out = [];
+    line.split('\t').forEach((cell, ci) => {
+      if (ci) out.push(new d.TextRun({ children: [new d.Tab()] }));
+      T.segments(cell).forEach((seg) => {
+        const parts = seg.text.match(/[A-Za-z0-9][A-Za-z0-9.,:;%+\-=/()^ ]*[A-Za-z0-9)%]|[A-Za-z0-9]|[^A-Za-z0-9]+/g) || [''];
+        parts.forEach((p) => {
+          if (/[A-Za-z0-9]/.test(p[0])) out.push(new d.TextRun({ text: p, font: 'Calibri', size: 26, sizeComplexScript: 26 }));
+          else out.push(new d.TextRun({ text: p, rightToLeft: true, font: { ascii: 'Calibri', hAnsi: 'Calibri', cs: seg.ar ? FONT_AR : FONT_UR }, size: 26, sizeComplexScript: 32, language: { value: 'en-US', bidirectional: seg.ar ? 'ar-SA' : 'ur-PK' } }));
+        });
+      });
     });
+    return out;
   }
   function imageSize(blob) {
     return createImageBitmap(blob).then((b) => { const r = { w: b.width, h: b.height }; if (b.close) b.close(); return r; }).catch(() => ({ w: 400, h: 200 }));
@@ -1474,8 +1458,14 @@
     if (S.kind === 'pdf') {
       const src = await L.PDFDocument.load(new Uint8Array(await S.file.arrayBuffer()), { updateMetadata: false });
       const copied = await out.copyPages(src, pages.map((r) => r.n - 1));
+      let hidden = null;
       for (let i = 0; i < pages.length; i++) {
         const r = pages[i], pg = out.addPage(copied[i]);
+        if (r.words && S.pdf) {
+          if (!hidden) hidden = hiddenFont(L, out);
+          try { await addHiddenText(L, out, pg, r, hidden); } catch (_) { /* this page stays a picture */ }
+          continue;
+        }
         if (!r.pdfKey || !r.layer) continue;
         if (pg.getRotation().angle % 360 !== 0) continue; // rotated pages: keep the original only
         const bytes = await DB.getBlob(r.pdfKey);
@@ -1493,6 +1483,45 @@
     out.setTitle(baseName(S.fileName));
     out.setProducer('Hira Science Academy Urdu PDF OCR');
     return new Blob([await out.save()], { type: 'application/pdf' });
+  }
+
+  /* A tiny font without shapes (from Tesseract's PDF writer, Apache 2.0). Its codes are
+     Unicode numbers, so copied and searched text is exact. */
+  const GLYPHLESS = 'AAEAAAAKAIAAAwAgT1MvMlbeyJQAAAEoAAAAYGNtYXAACgA0AAABkAAAAB5nbHlmFSJBJAAAAbgAAAAYaGVhZAt48WUAAACsAAAANmhoZWEMAgQCAAAA5AAAACRobXR4BAAAAAAAAYgAAAAIbG9jYQAMAAAAAAGwAAAABm1heHAABAAFAAABCAAAACBuYW1l8usW2gAAAdAAAABLcG9zdAABAAEAAAIcAAAAIAABAAAAAQAAsJRxEF8PPPUEBwgAAAAAAM+a/G4AAAAA1MOn8gAAAAAEAAgAAAAAEAACAAAAAAAAAAEAAAgA//8AAAQAAAAAAAQAAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAAQAAQAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAwAAAZAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAR09PRwBAAAAAAAAB//8AAAABAAGAAAAAAAAAAAAAAAAAAAABAAAAAAAABAAAAAAAAAIAAQAAAAAAFAADAAAAAAAUAAYACgAAAAAAAAAAAAAAAAAMAAAAAQAAAAAEAAgAAAMAADEhESEEAPwACAAAAAADACoAAAADAAAABQAWAAAAAQAAAAAABQALABYAAwABBAkABQAWAAAAVgBlAHIAcwBpAG8AbgAgADEALgAwVmVyc2lvbiAxLjAAAAEAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=';
+  function hiddenFont(L, doc) {
+    const c = doc.context, N = L.PDFName.of, bytes = Uint8Array.from(atob(GLYPHLESS), (x) => x.charCodeAt(0));
+    const file = c.register(c.flateStream(bytes, { Length1: bytes.length }));
+    const cmap = '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identify-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n1 beginbfrange\n<0000> <FFFF> <0000>\nendbfrange\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+    const gid = new Uint8Array(131072); for (let i = 1; i < gid.length; i += 2) gid[i] = 1;
+    const desc = c.register(c.obj({ Type: 'FontDescriptor', FontName: 'GlyphLessFont', Ascent: 1000, CapHeight: 1000, Descent: -1, Flags: 5, FontBBox: [0, 0, 500, 1000], ItalicAngle: 0, StemV: 80, FontFile2: file }));
+    const cid = c.register(c.obj({ Type: 'Font', Subtype: 'CIDFontType2', BaseFont: 'GlyphLessFont', CIDToGIDMap: c.register(c.flateStream(gid)), CIDSystemInfo: { Registry: L.PDFString.of('Adobe'), Ordering: L.PDFString.of('Identity'), Supplement: 0 }, FontDescriptor: desc, DW: 500 }));
+    return c.register(c.obj({ Type: 'Font', Subtype: 'Type0', BaseFont: 'GlyphLessFont', Encoding: 'Identity-H', DescendantFonts: [cid], ToUnicode: c.register(c.flateStream(cmap)) }));
+  }
+  /* Puts every word, invisible, exactly over its picture. Urdu and Arabic words start
+     at their right edge and run to the left, letters in normal order. */
+  async function addHiddenText(L, doc, pg, r, font) {
+    const src = await S.pdf.getPage(r.n), base = src.getViewport({ scale: 1 });
+    const vp = src.getViewport({ scale: r.words.w / base.width }), W = r.words;
+    const rad = -(W.skew || 0) * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad), cx = W.w / 2, cy = W.h / 2;
+    const pt = (x, y) => { const dx = x - cx, dy = y - cy; return vp.convertToPdfPoint(cs * dx - sn * dy + cx, sn * dx + cs * dy + cy); };
+    const f = (v) => (Math.abs(v) < 1e-5 ? '0' : v.toFixed(3));
+    const key = pg.node.newFontDictionary ? pg.node.newFontDictionary('HSAOCR', font) : null;
+    if (!key) return;
+    let s = 'q BT 3 Tr\n';
+    W.list.forEach(([w, x0, y0, x1, y1]) => {
+      const rtl = count(w, RE_AR) > 0, y = y1 - (y1 - y0) * 0.25;
+      const a = rtl ? pt(x1, y) : pt(x0, y), b = rtl ? pt(x0, y) : pt(x1, y), up = pt(rtl ? x1 : x0, y - (y1 - y0) * 0.7);
+      const wd = Math.hypot(b[0] - a[0], b[1] - a[1]), ht = Math.hypot(up[0] - a[0], up[1] - a[1]);
+      if (wd < 0.5 || ht < 0.5) return;
+      const txt = w + ' ';
+      let hex = ''; for (let i = 0; i < txt.length; i++) hex += txt.charCodeAt(i).toString(16).padStart(4, '0').toUpperCase();
+      s += [f((b[0] - a[0]) / wd), f((b[1] - a[1]) / wd), f((up[0] - a[0]) / ht), f((up[1] - a[1]) / ht), f(a[0]), f(a[1])].join(' ') + ' Tm ' + key.toString() + ' ' + f(ht) + ' Tf ' + f(100 * wd / (w.length * 0.5 * ht)) + ' Tz <' + hex + '> Tj\n';
+    });
+    s += 'ET Q\n';
+    const c = doc.context;
+    pg.node.normalize();
+    pg.node.wrapContentStreams(c.register(c.stream('q\n')), c.register(c.stream('\nQ\n')));
+    pg.node.addContentStream(c.register(c.flateStream(s)));
   }
 
   async function blobFor(format, pages) {
@@ -1723,7 +1752,7 @@
   }
 
   // exposed for the automated test only (project files urdu-ocr/URDU-OCR-README.md)
-  window.UrduOcr = { state: S, pageText, fullText: () => fullText(), normalizeUrdu, validTextLayer, buildText, docxBlob: () => docxBlob(donePages()), pdfBlob: () => pdfBlob(donePages()), removedLinesCount };
+  window.UrduOcr = { state: S, pageText, fullText: () => fullText(), normalizeUrdu, buildText, handleFiles, docxBlob: () => docxBlob(donePages()), pdfBlob: () => pdfBlob(donePages()), removedLinesCount };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

@@ -133,7 +133,7 @@
       const k = Math.tan(deg * Math.PI / 180);
       rows.fill(0);
       for (let i = 0; i < xs.length; i++) {
-        const r = Math.round(ys[i] + xs[i] * k) + sh / 2;
+        const r = Math.round(ys[i] + xs[i] * k + sh / 2);   // must be a whole number: "+ sh / 2" outside round() switched deskew off on half of all pages
         if (r >= 0 && r < rows.length) rows[r]++;
       }
       let s = 0;
@@ -237,9 +237,10 @@
   }
 
   /* Share of dark pixels: used to spot blank pages without OCR. */
-  function inkRatio(g) {
+  function inkRatio(g, dark) {
     let n = 0;
-    for (let i = 0; i < g.length; i += 4) if (g[i] < 128) n++;
+    const cut = dark || 128;
+    for (let i = 0; i < g.length; i += 4) if (g[i] < cut) n++;
     return n / Math.ceil(g.length / 4);
   }
 
@@ -303,12 +304,13 @@
     return { bmp: toBmp(g, w, h), width: w, height: h, skew, ink, cropTopPx, scale };
   }
 
-  const api = { process, toGray, stretch, suppressWatermark, estimateSkew, rotate, binarizeOtsu, binarizeAdaptive, despeckle, toBmp, otsu, histogram };
+  const api = { process, toGray, stretch, suppressWatermark, estimateSkew, rotate, binarizeOtsu, binarizeAdaptive, despeckle, toBmp, otsu, histogram, inkRatio };
 
   /* ---------- Worker wiring ---------- */
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else if (typeof self !== 'undefined' && typeof self.postMessage === 'function' && typeof document === 'undefined') {
+    self.UrduOcrPrep = api;                       // used by urdu-ocr-engine.js (importScripts)
     self.onmessage = function (e) {
       const msg = e.data || {};
       try {

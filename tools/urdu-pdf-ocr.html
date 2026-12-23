@@ -142,7 +142,7 @@
           "name": "Is my PDF uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Your file is read and processed inside your own browser and is never uploaded to any server. The page only downloads the open-source OCR engine and Urdu language data from a public CDN the first time you use it. فائل آپ کے اپنے براؤزر میں پڑھی جاتی ہے، کسی سرور پر نہیں جاتی۔"
+            "text": "No. Your file is read and processed inside your own browser and is never uploaded to any server. The page only downloads the OCR engine and the language models the first time you use it, and keeps them in your browser. فائل آپ کے اپنے براؤزر میں پڑھی جاتی ہے، کسی سرور پر نہیں جاتی۔"
           }
         },
         {
@@ -150,7 +150,7 @@
           "name": "How do I convert a scanned Urdu PDF to Word?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose the PDF, press Start Urdu OCR and wait for the pages to finish. Then press Download Word. The .docx file is right to left, uses an Urdu font and keeps one book page per Word page."
+            "text": "Choose the PDF, press Start OCR and wait for the pages to finish. Then press Download Word. The .docx file is right to left, uses an Urdu font for Urdu and an Arabic font for Arabic, and keeps one book page per Word page."
           }
         },
         {
@@ -166,7 +166,7 @@
           "name": "How accurate is Urdu OCR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Urdu engine on this page was trained further on Nastaliq book print, and an Urdu word list fixes broken words and spacing. In our test on four scanned Punjab textbook pages (Islamiat and Physics), about 8 of every 10 letters and about 7 of every 10 words came out right, up from about 2 in 10 words before this training. Small print, decorative headings and poor scans still cause mistakes, so always check the text. نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔"
+            "text": "The reading model on this page was trained for this site on Urdu and Arabic print. In our own test against passages typed by hand, clear scanned Urdu textbook pages gave about 94 correct words out of every 100, and clear Arabic book pages gave about 95 out of 100, or about 88 if every vowel mark (اعراب) must also be right. Pages that mix many scripts, tables and Quranic calligraphy gave about 80 to 85. Poor scans and photos give fewer. No OCR is perfect, so always check the text. نستعلیق میں غلطیاں ہو سکتی ہیں، اس لیے متن ضرور چیک کریں۔"
           }
         },
         {
@@ -174,7 +174,7 @@
           "name": "Does it read English and numbers inside Urdu text?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Keep the language on Urdu + English, which is best for textbooks. English words and numbers are kept, and invisible direction marks stop them from jumping around when you paste the text."
+            "text": "Yes. Keep the language on Urdu + Arabic (automatic), which is best for textbooks. English words and numbers inside the lines are kept, and invisible direction marks stop them from jumping around when you paste the text. Choose English only for a fully English file."
           }
         },
         {
@@ -182,7 +182,7 @@
           "name": "Why are formulas shown as [Math/figure – see image]?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free OCR cannot reliably read fractions, roots, powers, tables or diagrams, and it would fill the text with garbage. The tool marks those areas instead, and it can put a picture of each area into the Word file if you switch that option on."
+            "text": "Free OCR cannot reliably read fractions, roots, powers or diagrams, and it would fill the text with garbage. The tool marks those areas instead, and it can put a picture of each area into the Word file if you switch that option on. Simple tables are read row by row."
           }
         },
         {
@@ -190,7 +190,7 @@
           "name": "What is the difference between Text layer and OCR?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Some PDFs already contain real typed Urdu text. For those pages the tool uses that text directly, which is exact and instant, and labels the page Text layer. Scanned pages are read by OCR and show a confidence score."
+            "text": "Some PDFs already contain real typed Urdu or Arabic text. For those pages the tool uses that text directly, which is exact and instant, and labels the page Text layer. Scanned pages, and pages whose hidden text is broken, are read by OCR and show a confidence score."
           }
         }
       ]
@@ -675,7 +675,7 @@
       <button type="button" id="uo-pick" class="btn-calc btn-primary-calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>Choose File</button>
       <button type="button" id="uo-snap" class="btn-calc btn-secondary-calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg><span id="uo-snap-label">Take Photo</span></button>
     </div>
-    <p class="dz-sub" id="uo-dz-help">Urdu or English · PDF, JPG, PNG or WEBP · books of 500+ pages · or drag a file here · nothing is uploaded</p>
+    <p class="dz-sub" id="uo-dz-help">Urdu, Arabic or English · PDF, JPG, PNG or WEBP · books of 500+ pages · or drag a file here · nothing is uploaded</p>
   </div>
   <input type="file" id="uo-input" class="sr-only" tabindex="-1" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label="Choose a PDF or images">
   <input type="file" id="uo-camera" class="sr-only" tabindex="-1" accept="image/*" capture="environment" aria-label="Take a photo of a page">
@@ -704,28 +704,23 @@
       <div>
         <label for="uo-lang" class="calc-label">Language</label>
         <select id="uo-lang" class="calc-select">
-          <option value="urd" selected>Urdu (recommended)</option>
-          <option value="urd+eng">Urdu + English (pages with many English words)</option>
+          <option value="urd+ara" selected>Urdu + Arabic (automatic)</option>
+          <option value="urd">Urdu اردو</option>
+          <option value="ara">Arabic العربية</option>
           <option value="eng">English</option>
         </select>
       </div>
       <div>
-        <span class="calc-label" id="uo-range-label">Pages</span>
-        <div class="uo-range" role="group" aria-labelledby="uo-range-label">
-          <label for="uo-from" class="sr-only">From page</label>
-          <input type="number" id="uo-from" class="calc-input" min="1" value="1" inputmode="numeric">
-          <span aria-hidden="true">to</span>
-          <label for="uo-to" class="sr-only">To page</label>
-          <input type="number" id="uo-to" class="calc-input" min="1" value="1" inputmode="numeric">
-        </div>
+        <label for="uo-pages" class="calc-label">Pages (for example 1-5, 8, 12)</label>
+        <input type="text" id="uo-pages" class="calc-input" value="1" inputmode="text" autocomplete="off" spellcheck="false">
       </div>
     </div>
     <div id="uo-chunks" class="uo-chips" aria-label="Quick page ranges" hidden></div>
 
     <div class="uo-checks">
-      <label><input type="checkbox" id="uo-enhance" checked> Enhance image (contrast)</label>
+      <label><input type="checkbox" id="uo-enhance" checked> Clean noisy scans (dots and اعراب are kept)</label>
       <label><input type="checkbox" id="uo-watermark" checked> Remove light watermark from the image</label>
-      <label><input type="checkbox" id="uo-spell" checked> Fix Urdu spelling and word spacing with a word list (recommended)</label>
+      <label><input type="checkbox" id="uo-spell" checked> Fix Urdu spelling and word spacing with a word list (Arabic is not changed)</label>
       <label><input type="checkbox" id="uo-cleanup" checked> Remove repeated headers, footers and watermark lines</label>
       <label><input type="checkbox" id="uo-math" checked> Mark math and diagram areas</label>
     </div>
@@ -734,7 +729,7 @@
       <summary>More options</summary>
       <div class="uo-grid2">
         <div>
-          <label for="uo-psm" class="calc-label">Page layout</label>
+          <label for="uo-psm" class="calc-label">Page layout (English only)</label>
           <select id="uo-psm" class="calc-select">
             <option value="3" selected>Auto (PSM 3)</option>
             <option value="6">Single column (PSM 6)</option>
@@ -745,8 +740,8 @@
           <label for="uo-dpi" class="calc-label">Image quality</label>
           <select id="uo-dpi" class="calc-select">
             <option value="150">Fast (150 DPI)</option>
-            <option value="200">Standard (200 DPI, faster)</option>
-            <option value="300" selected>High (300 DPI, recommended)</option>
+            <option value="200" selected>Standard (200 DPI, recommended)</option>
+            <option value="300">High (300 DPI, for very small print)</option>
           </select>
         </div>
         <div>
@@ -759,7 +754,7 @@
         </div>
       </div>
       <div class="uo-checks">
-        <label><input type="checkbox" id="uo-textlayer" checked> Use the PDF's own text when it has real Urdu text (faster, exact)</label>
+        <label><input type="checkbox" id="uo-textlayer" checked> Use the PDF's own text when it is real text (faster, exact)</label>
         <label><input type="checkbox" id="uo-deskew" checked> Straighten tilted scans</label>
         <label><input type="checkbox" id="uo-binarize"> Black and white (adaptive), for dark or uneven scans</label>
         <label><input type="checkbox" id="uo-skipnoise" checked> Skip diagrams and low-confidence noise</label>
@@ -775,7 +770,7 @@
   </fieldset>
 
   <div class="action-row uo-actions">
-    <button type="button" id="uo-start" class="btn-calc btn-primary-calc" disabled>Start Urdu OCR</button>
+    <button type="button" id="uo-start" class="btn-calc btn-primary-calc" disabled>Start OCR</button>
     <button type="button" id="uo-pause" class="btn-calc btn-secondary-calc" hidden>Pause</button>
     <button type="button" id="uo-cancel" class="btn-calc btn-secondary-calc" hidden>Cancel</button>
     <button type="button" id="uo-partial" class="btn-calc btn-secondary-calc" hidden>Download pages so far</button>
@@ -801,7 +796,7 @@
 <!-- ================= RESULTS ================= -->
 <section id="uo-results" class="ic-ui uo-card uo-results" aria-labelledby="uo-results-h" hidden>
   <div class="uo-res-head">
-    <h2 id="uo-results-h">Your Urdu text</h2>
+    <h2 id="uo-results-h">Your text</h2>
     <p id="uo-summary" class="uo-summary" aria-live="polite"></p>
   </div>
   <p id="uo-removed" class="uo-removed"></p>
@@ -829,7 +824,8 @@
         <span id="uo-page-no" class="sr-only"></span>
         <span id="uo-page-src" class="uo-src"></span>
       </div>
-      <p id="uo-lowconf" class="uo-warn" hidden>Scan quality is low, so this page may have many mistakes. Try a clearer scan, the High quality setting, or Black and white. <span lang="ur" dir="rtl">اسکین واضح نہیں، بہتر اسکین آزمائیں۔</span></p>
+      <p id="uo-lowconf" class="uo-warn" hidden>Scan quality is low, so this page may have many mistakes. Try a clearer scan, the High quality setting, or a straight photo in good light. <span lang="ur" dir="rtl">اسکین واضح نہیں، بہتر اسکین آزمائیں۔</span></p>
+      <p id="uo-langnote" class="uo-warn" role="status" hidden></p>
       <div class="uo-split">
         <div id="uo-preview" class="uo-preview" aria-label="Original page"></div>
         <div class="uo-textcol">
@@ -899,7 +895,7 @@
     <button type="button" id="uo-zip" class="btn-calc btn-primary-calc uo-mt">Download ZIP</button>
   </details>
 
-  <p class="uo-honest"><strong>Good to know:</strong> free OCR reads printed Urdu well but makes mistakes with Nastaliq script, joined letters and small print, so please check the text. Formulas, fractions and diagrams cannot be converted reliably; they are marked as “[Math/figure – see image]”.</p>
+  <p class="uo-honest"><strong>Good to know:</strong> no OCR is 100% correct. Accuracy depends on the scan quality, the font and the page layout, so please check the text, especially names, numbers and Quranic verses. Formulas, fractions and diagrams cannot be converted reliably; they are marked as “[Math/figure – see image]”.</p>
   <div class="uo-row uo-end"><button type="button" id="uo-clear" class="btn-calc btn-secondary-calc uo-small">Clear and start over</button></div>
 </section>
 
@@ -924,11 +920,11 @@
 
   <section>
     <h2>How to Convert a Scanned Urdu PDF to Text</h2>
-    <p>Most Urdu books, notes and past papers are shared as scanned PDFs. They look like text, but each page is really a picture, so you cannot copy, search or edit a single word. This Urdu OCR tool reads those pictures and gives you real Unicode Urdu text that you can paste into Word, Google Docs, InPage or WhatsApp.</p>
+    <p>Most Urdu books, notes and past papers are shared as scanned PDFs. They look like text, but each page is really a picture, so you cannot copy, search or edit a single word. This Urdu OCR tool reads those pictures and gives you real Unicode Urdu and Arabic text that you can paste into Word, Google Docs, InPage or WhatsApp.</p>
     <ol>
-      <li><strong>Add your file.</strong> Drop a PDF onto the box above or tap it to choose one. You can also choose several JPG, PNG or WEBP photos; each photo becomes one page.</li>
-      <li><strong>Pick the pages.</strong> Leave all pages selected, or type a range. For a long book, use the quick buttons such as 1–50 and 51–100.</li>
-      <li><strong>Press Start Urdu OCR.</strong> The first time, the Urdu OCR engine downloads (about 5 MB). Then each page is read one by one, and you can see the text while the rest of the book is still being read.</li>
+      <li><strong>Add your file.</strong> Press Choose File, or drop a PDF onto the box above. You can also choose several JPG, PNG or WEBP photos; each photo becomes one page.</li>
+      <li><strong>Pick the language and pages.</strong> Urdu + Arabic (automatic) suits most books. Choose Arabic for a fully Arabic book. Leave all pages selected, or type the pages you want, such as 1-5, 8, 12. For a long book, use the quick buttons such as 1–50 and 51–100.</li>
+      <li><strong>Press Start OCR.</strong> The first time, the OCR engine downloads (about 14 MB) and is then kept in your browser. Then each page is read one by one, and you can see the text while the rest of the book is still being read.</li>
       <li><strong>Check and download.</strong> Fix any mistakes in the editable box, then copy the text or download it as TXT, Word or a searchable PDF.</li>
     </ol>
     <p class="uo-ur-para" lang="ur" dir="rtl">طریقہ: فائل منتخب کریں، صفحات چنیں، اسٹارٹ دبائیں اور متن کاپی یا ڈاؤن لوڈ کر لیں۔</p>
@@ -940,10 +936,11 @@
       <li><strong>Whole books, not just a few pages.</strong> There is no small page limit. The tool reads one page at a time and saves each page as it finishes, so a 300-page textbook works even on a phone.</li>
       <li><strong>Resume after a refresh.</strong> If the tab closes or the phone restarts, choose the same file again and press Continue. Finished pages are kept on your device.</li>
       <li><strong>Pause, resume and cancel</strong> at any time, and download the pages finished so far.</li>
-      <li><strong>Trained for Nastaliq.</strong> The Urdu engine was trained further on Nastaliq book print like Punjab textbooks, and Urdu word and word-pair lists fix broken words, joined words, missing dots and commas.</li>
-      <li><strong>Smart text detection.</strong> If a PDF page already contains real Urdu text, that text is used directly, which is faster and exact. Each page is labelled “Text layer” or “OCR”.</li>
+      <li><strong>Urdu and Arabic, each in its own spelling.</strong> The reading model was trained for this site on Nastaliq and Naskh print. Urdu words keep Urdu letters (ی، ک، ہ، ٹ، ڈ، ڑ، ں، ے) and Arabic words keep Arabic letters (ي، ك، ه، ة، ى، أ، إ) and their اعراب, even in the same line.</li>
+      <li><strong>Smart text detection.</strong> If a PDF page already contains real text, that text is used directly, which is faster and exact. Many Urdu PDFs hold broken hidden text; the tool notices this and reads the page by OCR instead. Each page is labelled “Text layer” or “OCR”.</li>
       <li><strong>Watermark and header removal.</strong> Light diagonal watermarks are cleaned from the image, and lines that repeat on many pages, such as “Not For Sale” or running headers and page numbers, are removed from the text.</li>
-      <li><strong>Urdu, English or both.</strong> English words and numbers inside Urdu lines are kept, which matters for textbooks, and fully English PDFs and photos work too.</li>
+      <li><strong>English and numbers.</strong> English words and numbers inside Urdu and Arabic lines are kept, and fully English PDFs and photos work too.</li>
+      <li><strong>Lists, columns and tables.</strong> Lines are put in right-to-left reading order, two-column pages are read column by column, and table rows stay together.</li>
       <li><strong>Side-by-side checking.</strong> See the original page next to its text, move page by page, and mark pages as reviewed.</li>
       <li><strong>Search and fix in one go.</strong> Search the whole result, and use find and replace to correct a repeated OCR mistake on every page at once.</li>
       <li><strong>Downloads:</strong> TXT (UTF-8), Word (.docx, right to left with an Urdu font, one page per page), a searchable PDF, or a ZIP of parts such as one file per 25 pages or one file per chapter.</li>
@@ -955,8 +952,8 @@
     <ul>
       <li><strong>Use a clear scan.</strong> Text should be sharp and dark. Blurry photos and very light print give the most mistakes.</li>
       <li><strong>Photos of pages:</strong> hold the phone straight above the page in good daylight, fill the frame with the page and avoid shadows.</li>
-      <li><strong>Nastaliq is harder than Naskh.</strong> This tool's Urdu engine is trained on Nastaliq book print, but small or decorative Nastaliq still needs more corrections. Keep <em>Fix Urdu spelling</em> switched on.</li>
-      <li><strong>Try the options</strong> if a page comes out poorly: choose High quality, switch on Black and white for dark or uneven scans, or set Page layout to Single column for plain pages.</li>
+      <li><strong>Nastaliq is harder than Naskh.</strong> This tool is trained on Nastaliq book print, but small or decorative Nastaliq still needs more corrections. Keep <em>Fix Urdu spelling</em> switched on.</li>
+      <li><strong>Try the options</strong> if a page comes out poorly: choose High quality for very small print (it is slower), or switch on Black and white for dark or uneven scans.</li>
       <li><strong>Cut the margins</strong> with the top and bottom margin settings if headers and footers get mixed into the text.</li>
       <li><strong>Check numbers and English words.</strong> Numbers in Urdu text are easy to misread, so check marks, dates and formulas against the original page.</li>
     </ul>
@@ -965,17 +962,17 @@
   <section>
     <h2>Supported Files and Limits</h2>
     <ul>
-      <li><strong>PDF:</strong> scanned PDFs, PDFs made from photos, and PDFs that already contain Urdu text. Up to about 400 MB on a computer and 150 MB on a phone.</li>
+      <li><strong>PDF:</strong> scanned PDFs, PDFs made from photos, and PDFs that already contain Urdu or Arabic text. Up to about 400 MB on a computer and 150 MB on a phone.</li>
       <li><strong>Images:</strong> JPG, PNG and WEBP. Choose several at once to read them as pages in name order.</li>
       <li><strong>Password-protected PDFs</strong> open after you type the password. A searchable PDF cannot be made from them, but text and Word downloads work.</li>
-      <li><strong>Speed:</strong> in our test a 170-page scanned textbook took about 9 minutes on a desktop computer at the recommended High quality (about 20 pages per minute). Phones are slower, roughly 2 to 6 pages per minute depending on the phone. The Standard setting is faster but less accurate. Pages with a real text layer take under a second.</li>
-      <li><strong>Internet:</strong> needed once to download the OCR engine and Urdu language data. Your file itself is never sent anywhere.</li>
+      <li><strong>Speed:</strong> in our test on a computer, 40 scanned textbook pages took a little over 4 minutes (about 9 pages per minute), so a 170-page book needs about 18 minutes. Phones are slower, so try a few pages first. Pages with a real text layer take under a second.</li>
+      <li><strong>Internet:</strong> needed once to download the OCR engine. Your file itself is never sent anywhere.</li>
     </ul>
   </section>
 
   <section>
     <h2>Limitations You Should Know</h2>
-    <p>No free OCR tool reads Urdu perfectly. On clean printed pages most words come out right, but Nastaliq script, decorative headings and calligraphic honorifics such as ﷺ are often misread, and spaces between words may be wrong. Math formulas, fractions, tables and diagrams cannot be converted reliably, so the tool marks those areas as “[Math/figure – see image]” instead of filling the text with garbage. You can switch on <em>Keep pictures of math and diagram areas</em> to put an image of each such area into the Word file.</p>
+    <p>No free OCR tool reads Urdu perfectly. On clean printed pages most words come out right, but Nastaliq script, decorative headings and calligraphic honorifics such as ﷺ are often misread, and spaces between words may be wrong. Math formulas, fractions and diagrams cannot be converted reliably, so the tool marks those areas as “[Math/figure – see image]” instead of filling the text with garbage. You can switch on <em>Keep pictures of math and diagram areas</em> to put an image of each such area into the Word file.</p>
   </section>
 
   <section class="uo-related" aria-labelledby="uo-related-h">
@@ -1025,11 +1022,11 @@
     </details>
     <details class="faq-item">
       <summary>Is my PDF uploaded to a server?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">No. Your file is read and processed inside your own browser and is never uploaded to any server. The page only downloads the open-source OCR engine and Urdu language data from a public CDN the first time you use it.<span class="uo-ur-faq" lang="ur" dir="rtl">فائل آپ کے اپنے براؤزر میں پڑھی جاتی ہے، کسی سرور پر نہیں جاتی۔</span></p>
+      <p class="faq-answer">No. Your file is read and processed inside your own browser and is never uploaded to any server. The page only downloads the OCR engine and the language models the first time you use it, and keeps them in your browser.<span class="uo-ur-faq" lang="ur" dir="rtl">فائل آپ کے اپنے براؤزر میں پڑھی جاتی ہے، کسی سرور پر نہیں جاتی۔</span></p>
     </details>
     <details class="faq-item">
       <summary>How do I convert a scanned Urdu PDF to Word?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">Choose the PDF, press Start Urdu OCR and wait for the pages to finish. Then press Download Word. The .docx file is right to left, uses an Urdu font and keeps one book page per Word page.</p>
+      <p class="faq-answer">Choose the PDF, press Start OCR and wait for the pages to finish. Then press Download Word. The .docx file is right to left, uses an Urdu font for Urdu and an Arabic font for Arabic, and keeps one book page per Word page.</p>
     </details>
     <details class="faq-item">
       <summary>Can it convert a whole Urdu book of 200 or 300 pages?<span aria-hidden="true">▾</span></summary>
@@ -1037,19 +1034,19 @@
     </details>
     <details class="faq-item">
       <summary>How accurate is Urdu OCR?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">The Urdu engine on this page was trained further on Nastaliq book print, and an Urdu word list fixes broken words and spacing. In our test on four scanned Punjab textbook pages (Islamiat and Physics), about 8 of every 10 letters and about 7 of every 10 words came out right, up from about 2 in 10 words before this training. Small print, decorative headings and poor scans still cause mistakes, so always check the text.<span class="uo-ur-faq" lang="ur" dir="rtl">نستعلیق میں غلطیاں زیادہ ہوتی ہیں، اس لیے متن ضرور چیک کریں۔</span></p>
+      <p class="faq-answer">The reading model on this page was trained for this site on Urdu and Arabic print. In our own test against passages typed by hand, clear scanned Urdu textbook pages gave about 94 correct words out of every 100, and clear Arabic book pages gave about 95 out of 100, or about 88 if every vowel mark (اعراب) must also be right. Pages that mix many scripts, tables and Quranic calligraphy gave about 80 to 85. Poor scans and photos give fewer. No OCR is perfect, so always check the text.<span class="uo-ur-faq" lang="ur" dir="rtl">نستعلیق میں غلطیاں ہو سکتی ہیں، اس لیے متن ضرور چیک کریں۔</span></p>
     </details>
     <details class="faq-item">
       <summary>Does it read English and numbers inside Urdu text?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">Yes. Keep the language on Urdu + English, which is best for textbooks. English words and numbers are kept, and invisible direction marks stop them from jumping around when you paste the text.</p>
+      <p class="faq-answer">Yes. Keep the language on Urdu + Arabic (automatic), which is best for textbooks. English words and numbers inside the lines are kept, and invisible direction marks stop them from jumping around when you paste the text. Choose English only for a fully English file.</p>
     </details>
     <details class="faq-item">
       <summary>Why are formulas shown as [Math/figure – see image]?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">Free OCR cannot reliably read fractions, roots, powers, tables or diagrams, and it would fill the text with garbage. The tool marks those areas instead, and it can put a picture of each area into the Word file if you switch that option on.</p>
+      <p class="faq-answer">Free OCR cannot reliably read fractions, roots, powers or diagrams, and it would fill the text with garbage. The tool marks those areas instead, and it can put a picture of each area into the Word file if you switch that option on. Simple tables are read row by row.</p>
     </details>
     <details class="faq-item">
       <summary>What is the difference between Text layer and OCR?<span aria-hidden="true">▾</span></summary>
-      <p class="faq-answer">Some PDFs already contain real typed Urdu text. For those pages the tool uses that text directly, which is exact and instant, and labels the page Text layer. Scanned pages are read by OCR and show a confidence score.</p>
+      <p class="faq-answer">Some PDFs already contain real typed Urdu or Arabic text. For those pages the tool uses that text directly, which is exact and instant, and labels the page Text layer. Scanned pages, and pages whose hidden text is broken, are read by OCR and show a confidence score.</p>
     </details>
   </section>
 <aside class="wa-card" aria-label="WhatsApp Channel"><span class="wa-card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg></span><div class="wa-card-text"><strong>Get updates on WhatsApp</strong><span>New notes, mock papers and exam dates, posted in our WhatsApp Channel.</span></div><a class="wa-btn" href="https://whatsapp.com/channel/0029Vb9M89zD8SE7GdLLfV1X" target="_blank" rel="noopener noreferrer" data-wa-loc="study_card"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.004 2C6.48 2 2 6.477 2 12c0 1.766.46 3.424 1.267 4.862L2 22l5.274-1.383A9.96 9.96 0 0 0 12.004 22C17.526 22 22 17.523 22 12S17.526 2 12.004 2zm0 18.003a8.003 8.003 0 0 1-4.083-1.117l-.293-.174-3.131.821.835-3.053-.191-.313A8.002 8.002 0 1 1 12.004 20.003z"/></svg> Join Channel</a></aside></article>
@@ -1158,6 +1155,7 @@
 </div>
 
 <script src="assets/tools-common.js"></script>
+<script src="assets/urdu-ocr-text.js" defer></script>
 <script src="assets/urdu-pdf-ocr.js" defer></script>
 <script src="assets/legacy-app.js" defer></script>
 <script src="../js/hira.js" defer></script>
