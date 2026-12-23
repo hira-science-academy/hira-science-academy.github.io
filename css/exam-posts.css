@@ -1,0 +1,102 @@
+/* Exam schedule and mock exam posts: quiet boxes, readable tables, dates that stay on one line.
+   Loaded after blog-polish.css. Used only by the three exam posts. */
+
+/* Boxes: one hairline, one radius, no thick side bar */
+.art-body .border-l-4,
+.art-body .author-box,
+.art-body .box,
+.art-body .mp-box {
+  background: #f1f6fd !important; border: 1px solid #d5e0ee !important;
+  border-radius: 12px !important; box-shadow: none !important;
+}
+.art-body .box.note { background: #fffbeb !important; border-color: #f0dfae !important; }
+
+/* Status words: plain text, straight, no dashed stickers */
+.art-body :is(.ok, .na, .tba) {
+  display: inline; transform: none; padding: 0; border: 0; border-radius: 0;
+  background: none; font-size: .875rem; font-weight: 500; white-space: normal;
+}
+.art-body .ok { color: #166534; margin-inline-start: 8px; }
+.art-body :is(.na, .tba) { color: #52606d; }
+
+/* Class cards */
+.art-body .cls { border-color: #d5e0ee; border-radius: 12px; }
+.art-body .cls header { background: #dbe8fb !important; color: #102a43; font-weight: 600; padding: 12px 16px; }
+.art-body .cls dl { padding: 16px; gap: 8px 16px; }
+.art-body .cls dt { font-weight: 400; }
+.art-body .cls dd { font-weight: 500; }
+
+/* Board cards */
+.art-body .bd { border: 1px solid #d5e0ee; border-radius: 12px; padding: 16px; }
+.art-body .bd .g { gap: 8px; margin: 12px 0; }
+.art-body .bd .g span { background: #f1f6fd; border-radius: 6px; padding: 8px 0; font-size: 12px; font-weight: 500; color: #52606d; }
+.art-body .bd .g span b { font-size: 12px; font-weight: 600; color: #102a43; }
+.art-body .bd .g span.set b { color: #b45309; }
+
+/* Steps: small quiet dots */
+.art-body .rail { border-left: 1px solid #c3d3ea; }
+.art-body .rail-item::before { left: -5px; top: 8px; width: 9px; height: 9px; border: 0; }
+.art-body .rail-item p { font-weight: 500 !important; }
+
+/* Mock exam tables: same light header as the schedule page */
+.art-body .tblwrap { border: 1px solid #d5e0ee; border-radius: 12px; overflow-x: auto; }
+.art-body .tblwrap table { margin: 0 !important; width: 100%; border-collapse: collapse; border: 0 !important; }
+.art-body .tblwrap thead, .art-body .tblwrap thead tr { background: #dbe8fb !important; }
+.art-body .tblwrap th { background: #dbe8fb !important; color: #102a43 !important; font-weight: 600 !important; }
+.art-body .tblwrap :is(th, td) { border: 0 !important; padding: 12px !important; vertical-align: top; }
+.art-body .tblwrap td { border-top: 1px solid #e3eaf4 !important; font-variant-numeric: tabular-nums; }
+.art-body .tblwrap td.d { white-space: nowrap; }
+
+/* Subject cards and buttons */
+.art-body a.mp-card { border: 1px solid #d5e0ee; border-radius: 10px; padding: 12px; font-weight: 500; }
+.art-body a.mp-card:hover { border-color: #2563eb; box-shadow: none; }
+.art-body a.mp-btn { border-radius: 10px; font-weight: 600; padding: 12px 16px; margin: 0 8px 8px 0; }
+[dir="rtl"].art-body a.mp-btn { margin: 0 0 8px 8px; }
+.art-body a.mp-btn[style] { margin-top: 0 !important; }
+.art-rail a.rounded-full { border-radius: 10px; }
+
+/* Banner: air above the date chip, Urdu link in a readable face */
+.art-hero .art-stamp { margin-top: 16px !important; }
+.art-hero .art-stamp a { font-family: Inter, "Noto Naskh Arabic", Tahoma, sans-serif; }
+@media (max-width: 640px) {
+  .art-body a.mp-btn { margin: 0 0 8px; }
+  .art-body .tblwrap :is(th, td) { padding: 10px 8px !important; }
+}
+
+/* Status word sits 8px after a date, flush left when it stands alone */
+.art-body .ok { margin-inline-start: 0; }
+.art-body b + .ok { margin-inline-start: 8px; }
+.art-body .tw table.wide { min-width: 1280px; }
+
+/* Urdu page: heading bar on the reading side, taller lines so Nastaleeq is not cut */
+[dir="rtl"].art-body > h2, [dir="rtl"].art-body .box h2 {
+  border-left: 0; border-right: 5px solid #2563eb; padding-left: 0; padding-right: 14px; letter-spacing: 0; line-height: 1.8;
+}
+[dir="rtl"].art-body > h3 { letter-spacing: 0; line-height: 1.8; }
+.art-hero[dir="rtl"] h1 { letter-spacing: 0 !important; line-height: 1.7 !important; }
+.art-body .author-box[dir="ltr"], .art-hero [dir="ltr"] { font-family: Inter, system-ui, sans-serif; }
+
+/* Phones: short tables fit the screen, date sheets become one block per day */
+@media (max-width: 640px) {
+  .art-body .tw table:not(.wide) { min-width: 0; font-size: 14px; }
+  .art-body .tw table:not(.wide) :is(th, td) { padding: 12px 10px; }
+  .art-body .tw table:not(.wide) b + .ok { display: block; margin: 0; }
+  .art-body table.ds, .art-body table.ds tbody { display: block; min-width: 0 !important; }
+  .art-body table.ds thead { display: none; }
+  .art-body table.ds tr { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; padding: 14px 12px; border-top: 1px solid #e3eaf4; }
+  .art-body table.ds tr:first-child { border-top: 0; }
+  .art-body table.ds td { display: block; border: 0 !important; padding: 0 !important; }
+  .art-body table.ds td.d { font-weight: 600; color: #102a43; }
+  .art-body table.ds td[data-l] { grid-column: 1 / -1; }
+  .art-body table.ds td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; color: #52606d; }
+}
+
+/* Even spacing after tables, and no side stripe on board cards */
+.art-body .tw, .art-body .tblwrap { margin-bottom: 20px !important; }
+.art-body .bd { border-left: 1px solid #d5e0ee !important; }
+.art-hero .ofc b { white-space: nowrap; }
+/* English titles inside Urdu lines stay in one readable piece */
+[dir="rtl"].art-body p :is(bdi, span)[dir="ltr"] { display: inline-block; max-width: 100%; }
+@media (max-width: 640px) {
+  .art-body table.ds tr, .art-body table.ds td { background: transparent !important; }
+}
