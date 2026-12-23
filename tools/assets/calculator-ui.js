@@ -198,7 +198,7 @@ const ToolsCommon = (function () {
   const RESULT_ACTION = /^(calculate(_.*)?|package_no_recharge_needed|convert_.*|create_pdf|image_compress|process_success|.*_success|ocr_done)$/;
   let toolUseSent = false;
   function trackToolUse(action) {
-    if (toolUseSent || !RESULT_ACTION.test(action)) return;
+    if (toolUseSent || typeof gtag !== 'function' || !RESULT_ACTION.test(action)) return;
     const page = location.pathname.split('/').pop().replace(/\.html$/, '');
     if (!page) return;
     toolUseSent = true;
@@ -463,7 +463,7 @@ const ToolsCommon = (function () {
 
   return {
     formatNumber, parseNum, isInt, showError, clearAllErrors, showResult, hideResult, revealResult, typeset,
-    copyToClipboard, gcd, lcm, round, trackEvent, bindEnterKey, attachCopyButton,
+    copyToClipboard, gcd, lcm, round, trackEvent, trackToolUse, bindEnterKey, attachCopyButton,
     convertUnit, convertTemperature, CONVERSIONS, safeEval, initAds, renderRelated, initChrome
   };
 })();

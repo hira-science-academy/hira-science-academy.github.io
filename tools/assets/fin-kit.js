@@ -139,7 +139,13 @@
     if (typeof opts.init === 'function') opts.init(K);
     if (section && typeof opts.visible === 'function') section.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT' || e.target.type === 'checkbox') applyVisible(); });
     if (opts.live) {  /* recalculate as the user types (text tools) */
-      section.addEventListener('input', function () { first = true; run(); first = false; });
+      let useTimer = 0;
+      section.addEventListener('input', function () {
+        first = true; run(); first = false;
+        /* These tools show the result without the button, so count the tool as used once typing pauses. */
+        clearTimeout(useTimer);
+        useTimer = setTimeout(function () { if (K.ok && TC.trackToolUse) TC.trackToolUse('calculate'); }, 1500);
+      });
     }
     run(); first = false;
     return K;
