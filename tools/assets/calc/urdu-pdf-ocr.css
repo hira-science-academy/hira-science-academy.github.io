@@ -170,3 +170,29 @@ article.uo-article p, article.uo-article li, article.uo-article .uo-honest, .uo-
 .uo-card:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 .uo-card-t { font-weight: 800; font-size: 1rem; line-height: 1.3; color: #1d4ed8; }
 .uo-card-d { font-size: .92rem; line-height: 1.5; color: var(--tu-muted, #475569); text-align: left; }
+
+/* what do you want to get */
+.uo-goals { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.uo-goals > p { margin: 0; }
+@media (min-width: 640px) { .uo-goals { grid-template-columns: 1fr 1fr; } .uo-goals > p { grid-column: 1 / -1; } }
+.uo-goal { display: flex; gap: .65rem; align-items: flex-start; padding: .8rem .9rem; border: 1.5px solid #b6c6da; border-radius: var(--tu-r-sm, 10px); background: #fff; cursor: pointer; text-align: left; }
+.uo-goal input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; flex: none; accent-color: var(--tu-brand, #2563eb); }
+.uo-goal strong { display: block; color: #0f172a; }
+.uo-goal small { display: block; margin-top: .15rem; font-size: .88rem; line-height: 1.45; color: var(--tu-muted, #475569); }
+.uo-goal:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
+.uo-goal:focus-within { box-shadow: 0 0 0 3px rgba(37, 99, 235, .2); }
+#uo-dl-pdf { grid-column: 1 / -1; }
+.uo-pagehint { margin: .7rem 0 0; font-size: .92rem; color: var(--tu-muted, #475569); text-align: left !important; hyphens: none; }
+/* same page: the page picture is large enough to read and select; the text box is below it */
+.uo-results[data-goal="same"] .uo-split { grid-template-columns: minmax(0, 1fr); }
+.uo-results[data-goal="same"] .uo-preview { max-height: 85vh; }
+
+/* invisible words over the page picture: select and copy like in a PDF */
+.uo-page { position: relative; overflow: hidden; }
+.uo-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.uo-turn { position: absolute; inset: 0; }
+.uo-line { position: absolute; white-space: nowrap; overflow: hidden; text-align: start !important; }
+.uo-line, .uo-line span, .uo-own span { font-family: "OCR Naskh", "Times New Roman", serif !important; color: transparent; cursor: text; -webkit-user-select: text; user-select: text; }
+.uo-line span { display: inline-block; height: 100%; line-height: inherit; vertical-align: top; overflow: hidden; white-space: pre; }
+.uo-own span { position: absolute; white-space: pre; transform-origin: 0 0; }
+.uo-line ::selection, .uo-own ::selection { background: rgba(37, 99, 235, .3); color: transparent; }

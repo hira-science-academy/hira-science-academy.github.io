@@ -330,10 +330,11 @@
     const res = resolveText(out.join('\n'), mode, o.spell);
     // words with their places, for the hidden text of the searchable PDF
     const words = [];
-    let cs = 0, cn = 0;
+    let cs = 0, cn = 0, ln = 0;
     real.forEach((it) => it.cells.forEach((x) => {
       x.c.ch.forEach((q) => { if (q[0].trim()) { cs += q[1]; cn++; } });
       if (!o.words) return;
+      ln++;
       const fixed = resolveLine(clean(x.t), mode, res.looks === 'ara' ? 0.5 : res.looks === 'urd' ? -0.5 : 0, o.spell).text;
       const pos = x.c.ch.filter((q) => q[0].trim()), len = fixed.replace(/\s/g, '').length, W = x.c.x1 - x.c.x0;
       const isRtl = count(x.t, RE_AR) > 0;
@@ -344,7 +345,7 @@
         if (len === pos.length) { const q = pos.slice(i, i + w.length); a = Math.min(...q.map((z) => z[3])); b = Math.max(...q.map((z) => z[4])); }
         else { a = i / len; b = (i + w.length) / len; if (!isRtl) { const t = a; a = 1 - b; b = 1 - t; } }
         i += w.length;
-        words.push([w, Math.round(x.c.x1 - b * W), Math.round(x.c.y0), Math.round(x.c.x1 - a * W), Math.round(x.c.y1)]);
+        words.push([w, Math.round(x.c.x1 - b * W), Math.round(x.c.y0), Math.round(x.c.x1 - a * W), Math.round(x.c.y1), ln]);
       });
     }));
     return { text: res.text, regions, words, marked: vowels(res.text) > 0.15, ur: res.ur, ar: res.ar, looks: res.looks, conf: cn ? Math.round(cs / cn) : 0 };

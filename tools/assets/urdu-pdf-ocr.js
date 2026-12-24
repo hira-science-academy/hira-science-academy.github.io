@@ -52,7 +52,7 @@
   const ENGINE_URL = 'assets/urdu-ocr-engine.js';
   // Bump the number when a model changes: browsers keep models by name.
   const MODEL = { det: 'hsa-det-v1.onnx', rec: 'hsa-rec-v1.onnx', chars: 'hsa-rec-v1.json' };
-  const ENGINE_VERSION = 'v3.0';                   // saved pages from an older engine are read again
+  const ENGINE_VERSION = 'v3.1';                   // saved pages from an older engine are read again
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
@@ -244,6 +244,9 @@
     opts: null
   };
 
+  /* What the visitor wants: 'same' = the page as it is with copyable text, 'text' = text to edit. */
+  function goal() { return $('uo-goal-text').checked ? 'text' : 'same'; }
+
   /* Reads all options from the form. */
   function readOptions() {
     return {
@@ -264,6 +267,7 @@
       keepImages: $('uo-keepimg').checked,
       joinLines: $('uo-join').checked,
       bidiMarks: $('uo-bidi').checked,
+      goal: goal(),
       makePdf: $('uo-makepdf').checked,
       spell: $('uo-spell').checked
     };
@@ -417,6 +421,7 @@
   }
   function applyOptions(o) {
     const set = (id, v) => { const el = $(id); if (!el || v == null) return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; };
+    if (o.goal) { set('uo-goal-same', o.goal === 'same'); set('uo-goal-text', o.goal === 'text'); applyGoal(); }
     set('uo-lang', o.lang); set('uo-psm', o.psm); set('uo-dpi', o.dpi);
     set('uo-enhance', o.enhance); set('uo-watermark', o.watermark); set('uo-deskew', o.deskew);
     set('uo-binarize', o.binarize === 'adaptive'); set('uo-crop-top', o.cropTop); set('uo-crop-bottom', o.cropBottom);
@@ -649,8 +654,7 @@
         const res = await worker.read(img, { deskew: o.deskew, watermark: o.watermark, enhance: o.enhance, binarize: o.binarize === 'adaptive', cropTop: o.cropTop, cropBottom: o.cropBottom, side: o.dpi >= 300 ? 1760 : 1280 });
         if (res.blank) rec = { source: 'blank', raw: '', conf: null };
         else {
-          const wantPdf = !!o.makePdf && S.kind === 'pdf';
-          const built = T.buildPage(res, { lang: o.lang, skipNoise: o.skipNoise, markMath: o.markMath, joinLines: o.joinLines, spell: o.spell, words: wantPdf });
+          const built = T.buildPage(res, { lang: o.lang, skipNoise: o.skipNoise, markMath: o.markMath, joinLines: o.joinLines, spell: o.spell, words: true });
           rec = { source: built.text ? 'ocr' : 'blank', raw: built.text, conf: built.text ? built.conf : null, math: built.regions.length, looks: built.looks, marked: built.marked, ur: built.ur, ar: built.ar };
           if (o.keepImages && built.regions.length) {
             rec.crops = [];
@@ -659,7 +663,7 @@
               if (blob) { const k = S.fileKey + '#' + n + ':m' + i; await DB.putBlob(k, blob); rec.crops.push(k); }
             }
           }
-          if (wantPdf && built.words.length) rec.words = { list: built.words, w: cw, h: ch, skew: res.skew };
+          if (built.words.length) rec.words = { list: built.words, w: cw, h: ch, skew: res.skew };
         }
       }
       if (!rec) {
@@ -692,6 +696,8 @@
               if (blob) { const k = S.fileKey + '#' + n + '#crop' + i; await DB.putBlob(k, blob); rec.crops.push(k); }
             }
           }
+          const ew = englishWords(data, prep);
+          if (ew.length) rec.words = { list: ew, w: canvas.width, h: canvas.height, skew: prep.skew || 0 };
           // text-only PDF layer for the searchable PDF
           if (data.pdf && data.pdf.length) {
             const k = S.fileKey + '#' + n + '#pdf';
@@ -763,6 +769,19 @@
     ctx.drawImage(bmp, 0, 0, w, h);
     if (bmp.close) bmp.close();
     return c;
+  }
+
+  /* English words with their places on the page picture, for copying straight from the page. */
+  function englishWords(data, prep) {
+    const out = [], k = prep.scale || 1, top = prep.cropTopPx || 0; let ln = 0;
+    (data.blocks || []).forEach((b) => (b.paragraphs || []).forEach((p) => (p.lines || []).forEach((l) => {
+      ln++;
+      (l.words || []).forEach((w) => {
+        if (!w.text.trim() || w.confidence < 30) return;
+        out.push([w.text.trim(), Math.round(w.bbox.x0 / k), Math.round(w.bbox.y0 / k + top), Math.round(w.bbox.x1 / k), Math.round(w.bbox.y1 / k + top), ln]);
+      });
+    })));
+    return out;
   }
 
   /* Crops a math/diagram region (OCR image coordinates) from the original page canvas. */
@@ -1233,16 +1252,119 @@
         c.className = 'uo-preview-img';
         c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Original page ' + n);
         await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-        page.cleanup();
-        if (token === previewToken) box.appendChild(c);
+        if (token === previewToken) {
+          box.appendChild(pageLayer(c, rec, c.width, c.height));
+          if (!rec.words && rec.source === 'text') await ownTextLayer(box.firstChild, page, base, token);
+        }
       } catch (_) { /* preview is optional */ }
     } else if (S.kind === 'images' && S.images[n - 1]) {
       previewUrl = URL.createObjectURL(S.images[n - 1]);
       const im = new Image(); im.className = 'uo-preview-img'; im.alt = 'Original image ' + n; im.src = previewUrl;
-      box.appendChild(im);
+      box.appendChild(pageLayer(im, rec));
     } else {
       box.innerHTML = '<p class="uo-noprev">Choose the same file again to see the original page here.</p>';
     }
+  }
+  /* The page picture with its words lying over it, invisible but selectable, so text can be
+     copied straight from the page. One block per line; words keep their own widths. */
+  let measure = null;
+  function pageLayer(pic, rec) {
+    const wrap = document.createElement('div'); wrap.className = 'uo-page'; wrap.appendChild(pic);
+    const W = rec.words;
+    if (!W || !W.list.length) return wrap;
+    const layer = document.createElement('div'); layer.className = 'uo-layer';
+    layer.style.width = W.w + 'px'; layer.style.height = W.h + 'px';
+    const turn = document.createElement('div'); turn.className = 'uo-turn';
+    if (W.skew) turn.style.transform = 'rotate(' + (-W.skew) + 'deg)';
+    layer.appendChild(turn);
+    if (!measure) measure = document.createElement('canvas').getContext('2d');
+    linesOf(correctedWords(rec)).forEach((list) => {
+      const rtl = lineIsRtl(list);
+      const x0 = Math.min(...list.map((w) => w[1])), x1 = Math.max(...list.map((w) => w[3])), y0 = Math.min(...list.map((w) => w[2])), y1 = Math.max(...list.map((w) => w[4]));
+      const el = document.createElement('div'); el.className = 'uo-line'; el.dir = rtl ? 'rtl' : 'ltr'; el.lang = rtl ? 'ar' : 'en';
+      el.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + (x1 - x0 + 2) + 'px;height:' + (y1 - y0) + 'px;line-height:' + (y1 - y0) + 'px';
+      const size = (y1 - y0) * 0.6;
+      measure.font = '100px "OCR Naskh", serif';
+      list.forEach((w, i) => {
+        const next = list[i + 1];
+        const width = next ? Math.max(4, rtl ? w[3] - next[3] : next[1] - w[1]) : w[3] - w[1];
+        const sp = document.createElement('span'); sp.textContent = w[0] + (next ? ' ' : '');
+        const m = measure.measureText(w[0] + ' ').width / 100;
+        sp.style.width = width + 'px'; sp.style.fontSize = Math.max(4, Math.min(size, width / Math.max(0.1, m))).toFixed(1) + 'px';
+        el.appendChild(sp);
+      });
+      turn.appendChild(el);
+    });
+    layer.addEventListener('copy', copyLines);
+    wrap.appendChild(layer);
+    const fit = () => { const b = wrap.clientWidth; if (b) layer.style.transform = 'scale(' + b / W.w + ')'; };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else setTimeout(fit, 50);
+    return wrap;
+  }
+  /* Copying from the page picture: each printed line stays a line. */
+  function copyLines(e) {
+    const g = window.getSelection();
+    if (!g || !g.rangeCount || !e.clipboardData) return;
+    const range = g.getRangeAt(0), out = [];
+    e.currentTarget.querySelectorAll('.uo-line').forEach((line) => {
+      if (!range.intersectsNode(line)) return;
+      const r = document.createRange(); r.selectNodeContents(line);
+      if (line.contains(range.startContainer)) r.setStart(range.startContainer, range.startOffset);
+      if (line.contains(range.endContainer)) r.setEnd(range.endContainer, range.endOffset);
+      const t = r.toString().trim(); if (t) out.push(t);
+    });
+    if (!out.length) return;
+    e.clipboardData.setData('text/plain', out.join('\n')); e.preventDefault();
+    track('copy_from_page');
+  }
+  /* Pages that already hold real text: the PDF's own text goes over the picture. */
+  async function ownTextLayer(wrap, page, base, token) {
+    const lib = window.pdfjsLib;
+    if (!lib || !lib.renderTextLayer) return;
+    try {
+      const tc = await page.getTextContent();
+      if (token !== previewToken) return;
+      const layer = document.createElement('div'); layer.className = 'uo-layer uo-own';
+      layer.style.width = base.width + 'px'; layer.style.height = base.height + 'px'; layer.style.setProperty('--scale-factor', '1');
+      wrap.appendChild(layer);
+      await lib.renderTextLayer({ textContentSource: tc, container: layer, viewport: base, textDivs: [] }).promise;
+      const fit = () => { const b = wrap.clientWidth; if (b) layer.style.transform = 'scale(' + b / base.width + ')'; };
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else fit();
+    } catch (_) { /* the text box still has the text */ }
+  }
+  function linesOf(list) {
+    const out = []; let no = null;
+    list.forEach((w) => { if (!out.length || w[5] !== no) { out.push([]); no = w[5]; } out[out.length - 1].push(w); });
+    return out;
+  }
+  function lineIsRtl(list) { return list.some((w) => count(w[0], RE_AR) > 0); }
+
+  /* Corrections typed in the text box also go into the page copy: a changed word takes the
+     place of the old one. Words that were added or removed as whole lines are left alone. */
+  function correctedWords(rec) {
+    const list = rec.words.list;
+    if (rec.edited == null || rec.edited === rec.raw) return list;
+    const plain = (t) => t.replace(/[\u2066-\u2069\u200E\u200F]/g, '').split(/\s+/).filter(Boolean);
+    const a = list.map((w) => w[0]), b = plain(rec.edited), n = a.length, m = b.length;
+    if (!m || n * m > 4e6) return list;
+    // longest common run of words, then swap the words between two matches when their number is equal
+    const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = list.map((w) => w.slice()); let i = 0, j = 0, pi = 0, pj = 0;
+    const swap = () => {
+      const c = i - pi, d = j - pj;
+      if (!c || !d) return;
+      if (c === d) for (let k = 0; k < c; k++) out[pi + k][0] = b[pj + k];
+      else if (c <= 3 && d <= 4) {                   // a word was split or two were joined
+        out[pi][0] = b.slice(pj, j).join(' ');
+        for (let k = 1; k < c; k++) { if (out[pi + k][5] === out[pi][5]) { out[pi][1] = Math.min(out[pi][1], out[pi + k][1]); out[pi][3] = Math.max(out[pi][3], out[pi + k][3]); } out[pi + k][0] = ''; }
+      }
+    };
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { swap(); i++; j++; pi = i; pj = j; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+    }
+    i = n; j = m; swap();
+    return out.filter((w) => w[0]);
   }
   function stepPage(d) {
     const pages = donePages(), idx = pages.findIndex((r) => r.n === S.current);
@@ -1283,7 +1405,17 @@
     $('uo-removed').textContent = removed ? removed + ' repeated header, footer or watermark lines removed.' : '';
   }
 
+  /* The chosen result comes first and in blue. */
+  function applyGoal() {
+    const same = goal() === 'same' && !S.encrypted;
+    $('uo-results').dataset.goal = same ? 'same' : 'text';
+    [['uo-dl-pdf', same], ['uo-dl-docx', !same], ['uo-dl-txt', !same]].forEach(([id, on]) => {
+      $(id).classList.toggle('btn-primary-calc', on); $(id).classList.toggle('btn-secondary-calc', !on);
+    });
+  }
+
   function updateExportLabels() {
+    applyGoal();
     const pages = donePages();
     const n = pages.length;
     const lowCount = pages.filter((r) => r.source === 'ocr' && r.conf < LOW_CONF).length;
@@ -1297,9 +1429,9 @@
       btn.hidden = false;
       btn.textContent = last ? 'Download pages ' + (S.selected[0]) + '–' + last + ' so far' : 'Download ' + n + ' pages so far';
     }
-    const canPdf = S.kind === 'pdf' && !!S.file && !S.encrypted && pages.some((r) => r.pdfKey || r.words || r.source === 'text');
+    const canPdf = (S.kind === 'pdf' ? !!S.file && !S.encrypted : !!(S.images && S.images.length)) && pages.some((r) => r.pdfKey || r.words || r.source === 'text');
     $('uo-dl-pdf').disabled = !canPdf;
-    $('uo-dl-pdf').title = canPdf ? '' : 'Needs the original file open and "Prepare searchable PDF" switched on before the OCR run';
+    $('uo-dl-pdf').title = canPdf ? '' : S.encrypted ? 'Not possible for a password-protected PDF' : 'Choose the same file again to make this PDF';
   }
 
   /* Urdu-aware search: ignores harakat and Arabic/Urdu letter variants. */
@@ -1451,7 +1583,7 @@
     return createImageBitmap(blob).then((b) => { const r = { w: b.width, h: b.height }; if (b.close) b.close(); return r; }).catch(() => ({ w: 400, h: 200 }));
   }
 
-  /* Searchable PDF: original page + invisible OCR text layer (from Tesseract). */
+  /* The same pages with copyable text: original page + invisible text over each word. */
   async function pdfBlob(pages) {
     const L = await loadPdfLib();
     const out = await L.PDFDocument.create();
@@ -1460,9 +1592,15 @@
       const copied = await out.copyPages(src, pages.map((r) => r.n - 1));
       let hidden = null;
       for (let i = 0; i < pages.length; i++) {
-        const r = pages[i], pg = out.addPage(copied[i]);
+        const r = pages[i];
         if (r.words && S.pdf) {
           if (!hidden) hidden = hiddenFont(L, out);
+          // a page with broken hidden text would give that text when copied: use its picture instead
+          const flat = await brokenTextPicture(r.n);
+          if (flat) { await picturePage(L, out, flat.jpg, flat.w, flat.h, r, hidden); continue; }
+        }
+        const pg = out.addPage(copied[i]);
+        if (r.words && S.pdf) {
           try { await addHiddenText(L, out, pg, r, hidden); } catch (_) { /* this page stays a picture */ }
           continue;
         }
@@ -1480,9 +1618,38 @@
         } catch (_) { /* skip this page's layer */ }
       }
     }
+    if (S.kind === 'images') {
+      const hidden = hiddenFont(L, out);
+      for (const r of pages) {
+        if (!S.images[r.n - 1]) continue;
+        const c = await drawImageFile(S.images[r.n - 1]);
+        const k = 595.28 / Math.min(c.width, c.height);      // short side as wide as A4
+        await picturePage(L, out, await jpegOf(c), c.width * k, c.height * k, r, hidden);
+      }
+    }
     out.setTitle(baseName(S.fileName));
     out.setProducer('Hira Science Academy Urdu PDF OCR');
     return new Blob([await out.save()], { type: 'application/pdf' });
+  }
+
+  function jpegOf(c) {
+    return new Promise((ok, no) => c.toBlob((b) => (b ? b.arrayBuffer().then((x) => ok(new Uint8Array(x)), no) : no(new Error('memory: canvas'))), 'image/jpeg', 0.92));
+  }
+  async function picturePage(L, out, jpg, w, h, r, hidden) {
+    const im = await out.embedJpg(jpg), pg = out.addPage([w, h]);
+    pg.drawImage(im, { x: 0, y: 0, width: w, height: h });
+    if (r.words) { const W = r.words; await addHiddenText(L, out, pg, r, hidden, (x, y) => [x * w / W.w, h - y * h / W.h]); }
+  }
+  /* Picture of a page whose own text layer is broken, or null. A few letters, such as a watermark, do not matter. */
+  async function brokenTextPicture(n) {
+    const page = await S.pdf.getPage(n), tc = await page.getTextContent().catch(() => null);
+    if (!tc || tc.items.reduce((t, i) => t + (i.str || '').replace(/\s/g, '').length, 0) < 200) return null;
+    const base = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: Math.min(200 / 72, Math.sqrt(MAX_CANVAS_AREA / (base.width * base.height))) });
+    const c = makeCanvas(Math.floor(vp.width), Math.floor(vp.height)), ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise; page.cleanup();
+    return { jpg: await jpegOf(c), w: base.width, h: base.height };
   }
 
   /* A tiny font without shapes (from Tesseract's PDF writer, Apache 2.0). Its codes are
@@ -1499,24 +1666,28 @@
   }
   /* Puts every word, invisible, exactly over its picture. Urdu and Arabic words start
      at their right edge and run to the left, letters in normal order. */
-  async function addHiddenText(L, doc, pg, r, font) {
-    const src = await S.pdf.getPage(r.n), base = src.getViewport({ scale: 1 });
-    const vp = src.getViewport({ scale: r.words.w / base.width }), W = r.words;
+  async function addHiddenText(L, doc, pg, r, font, toPdf) {
+    const W = r.words;
+    if (!toPdf) {
+      const src = await S.pdf.getPage(r.n), base = src.getViewport({ scale: 1 }), vp = src.getViewport({ scale: W.w / base.width });
+      toPdf = (x, y) => vp.convertToPdfPoint(x, y);
+    }
     const rad = -(W.skew || 0) * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad), cx = W.w / 2, cy = W.h / 2;
-    const pt = (x, y) => { const dx = x - cx, dy = y - cy; return vp.convertToPdfPoint(cs * dx - sn * dy + cx, sn * dx + cs * dy + cy); };
+    const pt = (x, y) => { const dx = x - cx, dy = y - cy; return toPdf(cs * dx - sn * dy + cx, sn * dx + cs * dy + cy); };
     const f = (v) => (Math.abs(v) < 1e-5 ? '0' : v.toFixed(3));
     const key = pg.node.newFontDictionary ? pg.node.newFontDictionary('HSAOCR', font) : null;
     if (!key) return;
     let s = 'q BT 3 Tr\n';
-    W.list.forEach(([w, x0, y0, x1, y1]) => {
-      const rtl = count(w, RE_AR) > 0, y = y1 - (y1 - y0) * 0.25;
+    const put = (w, x0, y0, x1, y1, rtl) => {
+      const y = y1 - (y1 - y0) * 0.25;
       const a = rtl ? pt(x1, y) : pt(x0, y), b = rtl ? pt(x0, y) : pt(x1, y), up = pt(rtl ? x1 : x0, y - (y1 - y0) * 0.7);
       const wd = Math.hypot(b[0] - a[0], b[1] - a[1]), ht = Math.hypot(up[0] - a[0], up[1] - a[1]);
       if (wd < 0.5 || ht < 0.5) return;
       const txt = w + ' ';
       let hex = ''; for (let i = 0; i < txt.length; i++) hex += txt.charCodeAt(i).toString(16).padStart(4, '0').toUpperCase();
       s += [f((b[0] - a[0]) / wd), f((b[1] - a[1]) / wd), f((up[0] - a[0]) / ht), f((up[1] - a[1]) / ht), f(a[0]), f(a[1])].join(' ') + ' Tm ' + key.toString() + ' ' + f(ht) + ' Tf ' + f(100 * wd / (w.length * 0.5 * ht)) + ' Tz <' + hex + '> Tj\n';
-    });
+    };
+    correctedWords(r).forEach(([w, x0, y0, x1, y1]) => put(w, x0, y0, x1, y1, count(w, RE_AR) > 0));
     s += 'ET Q\n';
     const c = doc.context;
     pg.node.normalize();
@@ -1538,7 +1709,7 @@
     btnNote.textContent = 'Preparing your file…';
     try {
       const blob = await blobFor(format, list);
-      const name = baseName(S.fileName) + (suffix || (list.length < (S.selected.length || list.length) ? '-pages-' + list[0].n + '-' + list[list.length - 1].n : '')) + '-urdu-ocr' + EXT[format];
+      const name = baseName(S.fileName) + (suffix || (list.length < (S.selected.length || list.length) ? '-pages-' + list[0].n + '-' + list[list.length - 1].n : '')) + (format === 'pdf' ? '-copyable' : '-urdu-ocr') + EXT[format];
       saveBlob(blob, name);
       btnNote.textContent = '';
       track('download_' + format);
@@ -1715,6 +1886,8 @@
     $('uo-copy-page').addEventListener('click', (e) => { savePageEdit(); copyText(readOptions().bidiMarks ? addBidiMarks($('uo-page-text').value) : $('uo-page-text').value, e.currentTarget); });
     $('uo-copy-all').addEventListener('click', (e) => copyText(txtOf(exportPages()), e.currentTarget));
     $('uo-dl-txt').addEventListener('click', () => download('txt'));
+    ['uo-goal-same', 'uo-goal-text'].forEach((id) => $(id).addEventListener('change', () => { applyGoal(); track('goal_' + goal()); }));
+    applyGoal();
     $('uo-dl-docx').addEventListener('click', () => download('docx'));
     $('uo-dl-pdf').addEventListener('click', () => download('pdf'));
     $('uo-partial').addEventListener('click', () => {
