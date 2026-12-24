@@ -105,30 +105,40 @@ function rotateRgba(px, w, h, deg) {
 function resizeGray(g, w, h, nw, nh) {
   if (nw === w && nh === h) return g;
   const mid = new Float32Array(nw * h), out = new Uint8ClampedArray(nw * nh);
+  // for each target pixel: first source pixel, how many, and their weights
   const span = (n, m) => {
-    const r = [], f = n / m;
+    const f = n / m, most = f > 1 ? Math.ceil(f) + 2 : 2;
+    const from = new Int32Array(m), cnt = new Int32Array(m), wt = new Float32Array(m * most);
     for (let i = 0; i < m; i++) {
-      let a, b, idx = [], wt = [];
       if (f > 1) {
-        a = i * f; b = a + f;
-        for (let k = Math.floor(a); k < Math.min(n, Math.ceil(b)); k++) { idx.push(k); wt.push(Math.min(b, k + 1) - Math.max(a, k)); }
+        const a = i * f, e = a + f, k0 = Math.floor(a), k1 = Math.min(n, Math.ceil(e));
+        let t = 0;
+        for (let k = k0; k < k1; k++) t += Math.min(e, k + 1) - Math.max(a, k);
+        for (let k = k0; k < k1; k++) wt[i * most + k - k0] = (Math.min(e, k + 1) - Math.max(a, k)) / (t || 1);
+        from[i] = k0; cnt[i] = k1 - k0;
       } else {
-        const p = Math.min(n - 1, Math.max(0, (i + 0.5) * f - 0.5)); a = p | 0; b = Math.min(n - 1, a + 1);
-        idx = [a, b]; wt = [1 - (p - a), p - a];
+        const p = Math.min(n - 1, Math.max(0, (i + 0.5) * f - 0.5)), k0 = p | 0;
+        from[i] = k0; cnt[i] = k0 + 1 < n ? 2 : 1; wt[i * most] = cnt[i] === 2 ? 1 - (p - k0) : 1; wt[i * most + 1] = p - k0;
       }
-      const t = wt.reduce((x, y) => x + y, 0) || 1;
-      r.push([idx, wt.map((x) => x / t)]);
     }
-    return r;
+    return { from, cnt, wt, most };
   };
   const cols = span(w, nw), rows = span(h, nh);
-  for (let x = 0; x < nw; x++) {
-    const [idx, wt] = cols[x];
-    for (let y = 0; y < h; y++) { let v = 0; for (let k = 0; k < idx.length; k++) v += g[y * w + idx[k]] * wt[k]; mid[y * nw + x] = v; }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < nw; x++) {
+      const o = y * w + cols.from[x], q = x * cols.most, c = cols.cnt[x];
+      let v = 0; for (let k = 0; k < c; k++) v += g[o + k] * cols.wt[q + k];
+      mid[y * nw + x] = v;
+    }
   }
+  const line = new Float32Array(nw);
   for (let y = 0; y < nh; y++) {
-    const [idx, wt] = rows[y];
-    for (let x = 0; x < nw; x++) { let v = 0; for (let k = 0; k < idx.length; k++) v += mid[idx[k] * nw + x] * wt[k]; out[y * nw + x] = v; }
+    line.fill(0);
+    for (let k = 0; k < rows.cnt[y]; k++) {
+      const t = rows.wt[y * rows.most + k], o = (rows.from[y] + k) * nw;
+      for (let x = 0; x < nw; x++) line[x] += mid[o + x] * t;
+    }
+    out.set(line, y * nw);
   }
   return out;
 }
@@ -463,7 +473,7 @@ async function readPage(msg) {
   const readAll = async (list, done) => {
     list.sort((a, b) => a.w - b.w);
     for (let i = 0; i < list.length;) {
-      let n = 1; while (i + n < list.length && n < 8 && list[i + n].w < list[i].w * 1.25 + 24) n++;
+      let n = 1; while (i + n < list.length && n < 8 && list[i + n].w < list[i].w * 1.06 + 16) n++;
       const part = list.slice(i, i + n), res = await readBatch(part);
       res.forEach((c, k) => { part[k].chars = logical(c); part[k].conf = c.reduce((t, q) => t + q.p, 0) / Math.max(1, c.length); });
       i += n; done(i / list.length);
@@ -472,7 +482,7 @@ async function readPage(msg) {
   const say = (p) => self.postMessage({ type: 'progress', id: msg.id, p });
   await readAll(lines, (f) => say(0.3 + 0.5 * f));
   // second look: letters set very close together are clearer when the line is a little wider
-  const again = lines.filter((l) => l.conf < 0.96 && l.chars.length > 3);
+  const again = lines.filter((l) => l.conf < 0.9 && l.chars.length > 3);
   const wide = again.map((l) => Object.assign({ first: l }, lineInput(px, w, h, l.box, opts(l.box, 1.12))));
   await readAll(wide, (f) => say(0.8 + 0.2 * f));
   wide.forEach((l) => { if (l.conf > l.first.conf) { l.first.chars = l.chars; l.first.conf = l.conf; } });

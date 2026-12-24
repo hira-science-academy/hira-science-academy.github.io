@@ -15,7 +15,7 @@
 
    OCR engine for Urdu, Arabic and mixed pages:
      hsa-det-v1.onnx      line finder, PP-OCRv5 mobile (PaddleOCR, Apache 2.0)
-     hsa-rec-v1.onnx      line reader, trained for this site on Urdu
+     hsa-rec-v2.onnx      line reader, trained for this site on Urdu
                           (Nastaliq, Naskh), Arabic with harakat, English
      run by onnxruntime-web 1.17.3 (MIT)
    English only: Tesseract.js 5.1.1 with eng.traineddata.gz.
@@ -51,8 +51,8 @@
   const PREP_WORKER_URL = 'assets/urdu-ocr-prep.js';
   const ENGINE_URL = 'assets/urdu-ocr-engine.js';
   // Bump the number when a model changes: browsers keep models by name.
-  const MODEL = { det: 'hsa-det-v1.onnx', rec: 'hsa-rec-v1.onnx', chars: 'hsa-rec-v1.json' };
-  const ENGINE_VERSION = 'v3.1';                   // saved pages from an older engine are read again
+  const MODEL = { det: 'hsa-det-v1.onnx', rec: 'hsa-rec-v2.onnx', chars: 'hsa-rec-v1.json' };
+  const ENGINE_VERSION = 'v3.2';                   // saved pages from an older engine are read again
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
@@ -76,6 +76,7 @@
     const cores = navigator.hardwareConcurrency || 2;
     const mem = navigator.deviceMemory || 4;
     if (IS_PHONE || cores < 4 || mem < 4) return 1;
+    if (mem >= 8) return cores >= 8 ? 4 : 3;      // about 0.6 GB each
     return 2;
   }
 
@@ -481,7 +482,7 @@
   }
   async function startWorkers(opts, count) {
     if (opts.lang !== 'eng') {
-      setStatus('Loading the Urdu and Arabic OCR engine… (first time only, about 14 MB)');
+      setStatus('Loading the Urdu and Arabic OCR engine… (first time only, about 13 MB)');
       const made = [];
       for (let i = 0; i < count; i++) {
         const w = engineWorker(i);
