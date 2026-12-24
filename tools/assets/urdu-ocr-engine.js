@@ -55,7 +55,7 @@ async function fetchModel(url, onBytes) {
   if (cache) {
     try {
       // drop older versions of the same model, then keep this one
-      const stem = url.split('/').pop().replace(/-v\d+\.onnx$/, '');
+      const stem = url.split('/').pop().replace(/-v\d+\.\w+$/, '');
       for (const k of await cache.keys()) if (k.url.indexOf('/' + stem + '-v') !== -1) await cache.delete(k);
       await cache.put(url, new Response(buf, { headers: { 'Content-Type': 'application/octet-stream' } }));
     } catch (_) { /* storage full: fine */ }
@@ -71,8 +71,10 @@ async function load(cfg) {
     ort.env.logLevel = 'error';
     let bytes = 0;
     const tick = (n) => { bytes += n; self.postMessage({ type: 'load', bytes }); };
-    const [d, r, c] = await Promise.all([fetchModel(cfg.det, tick), fetchModel(cfg.rec, tick), fetch(cfg.chars).then((x) => { if (!x.ok) throw new Error('load chars'); return x.json(); })]);
+    const [d, r, lm, c] = await Promise.all([fetchModel(cfg.det, tick), fetchModel(cfg.rec, tick), fetchModel(cfg.lm, tick).catch(() => null) /* reads without it too */, fetch(cfg.chars).then((x) => { if (!x.ok) throw new Error('load chars'); return x.json(); })]);
     CHARS = [''].concat(c);
+    LMC = CHARS.map((x) => (x ? lmClass(x) : 0));
+    if (lm) setLM(lm.buffer);
     const opt = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
     det = await ort.InferenceSession.create(d, opt);
     rec = await ort.InferenceSession.create(r, opt);
@@ -357,33 +359,81 @@ async function readBatch(list) {
 /* CTC decoding with a small beam: the same letter can be placed on neighbouring picture steps, so the
    chances of all placements are added up. Taking the best symbol of every step on its own doubles or
    drops letters where the model hesitates. Keeps the second choice too (used by the word fixer). */
-const BEAM = 8;
+const BEAM = 12;
+
+/* Language model: how likely a letter is after the five letters before it, counted from open Urdu
+   and Arabic books and word lists. Where the picture alone leaves two readings close together, the
+   one that makes a real word wins. Vowel marks are left out of the count; digits, Latin letters
+   and signs are one class each. File: 16-byte head, then a hash table (2-byte check, 1-byte chance,
+   1-byte back-off, both as -16 x natural log). */
+const LM_WEIGHT = 0.42, LM_BONUS = 0.7;           // share of the language model; make-up for its cost per letter
+let LM = null, LMC = [];
+const LM_ID = new Map([...' ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھءیےئؤأإآۂۃۓيكهةىٱ'].map((c, i) => [c, i + 1]));
+const lmClass = (c) => LM_ID.get(c) || (/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/.test(c) ? 0 : /[0-9٠-٩۰-۹]/.test(c) ? 61 : /[A-Za-z]/.test(c) ? 62 : 60);
+function setLM(buf) {
+  const h = new Uint32Array(buf, 0, 4), n = h[1];
+  if (h[0] !== 0x314d4c48) return;
+  LM = { n, order: h[2], key: new Uint16Array(buf, 16, n), p: new Uint8Array(buf, 16 + 2 * n, n), b: new Uint8Array(buf, 16 + 3 * n, n), memo: new Map() };
+}
+function lmFind(key) {
+  const hi = Math.floor(key / 16777216), lo = key - hi * 16777216;
+  let h = Math.imul(lo, 0x9E3779B1) ^ Math.imul(hi, 0x85EBCA6B);
+  h ^= h >>> 15; h = Math.imul(h, 0xC2B2AE35); h ^= h >>> 13;
+  const c = (((Math.imul(h, 0x27D4EB2F) ^ Math.imul(hi, 31)) >>> 8) & 0xffff) || 1;
+  let i = (h >>> 0) % LM.n;
+  while (LM.key[i]) { if (LM.key[i] === c) return i; i = i + 1 === LM.n ? 0 : i + 1; }
+  return -1;
+}
+/* Natural log of the chance of class c after ctx (the last len classes, packed 6 bits each). */
+function lmLog(ctx, len, c) {
+  const id = (ctx * 8 + len) * 64 + c, old = LM.memo.get(id);
+  if (old !== undefined) return old;
+  let s = 0, x = ctx;
+  for (let n = len; ; n--, x %= Math.pow(64, n)) {
+    const tag = Math.pow(64, n), i = lmFind((tag + x) * 64 + c);
+    if (i >= 0) { s -= LM.p[i] / 16; break; }
+    if (!n) { s -= 14; break; }
+    const j = lmFind(tag + x);                     // not seen after this many letters: try one fewer
+    if (j >= 0) s -= LM.b[j] / 16;
+  }
+  if (LM.memo.size > 200000) LM.memo.clear();
+  LM.memo.set(id, s);
+  return s;
+}
 function decode(d, off, T, C) {
-  let beam = [{ s: '', b: 1, n: 0, last: 0, node: null }];
+  // ctx, len: letters before, for the language model; cls: the last of them
+  let beam = [{ s: '', b: 1, n: 0, last: 0, node: null, ctx: 1, len: 1, cls: 1 }];
+  const wrap = LM ? Math.pow(64, LM.order - 1) : 0;
   for (let t = 0; t < T; t++) {
     const o = off + t * C;
     let m = 0;
     for (let c = 1; c < C; c++) if (d[o + c] > d[o + m]) m = c;
-    const mx = d[o + m]; let z = 0;
-    for (let c = 0; c < C; c++) z += Math.exp(d[o + c] - mx);
-    const top = [];                                  // symbols worth a try here: [symbol, chance]
-    for (let c = 0; c < C; c++) { const p = Math.exp(d[o + c] - mx) / z; if (p > 0.004) top.push([c, p]); }
+    const mx = d[o + m], near = [];                  // symbols worth a try here: [symbol, chance]
+    let z = 0;
+    for (let c = 0; c < C; c++) if (d[o + c] > mx - 12) { const e = Math.exp(d[o + c] - mx); z += e; if (e > 0.003) near.push([c, e]); }
+    const top = [];
+    for (const n of near) { n[1] /= z; if (n[1] > 0.003) top.push(n); }
     if (top.length === 1 && !top[0][0]) { beam.forEach((q) => { q.b += q.n; q.n = 0; }); continue; }
     top.sort((x, y) => y[1] - x[1]);
     const next = new Map();
-    const get = (s, last, node) => { let e = next.get(s); if (!e) { e = { s, b: 0, n: 0, last, node }; next.set(s, e); } return e; };
+    const get = (s, last, node, q) => { let e = next.get(s); if (!e) { e = { s, b: 0, n: 0, last, node, ctx: q.ctx, len: q.len, cls: q.cls }; next.set(s, e); } return e; };
     for (const q of beam) for (const [c, p] of top) {
-      if (!c) { get(q.s, q.last, q.node).b += (q.b + q.n) * p; continue; }
+      if (!c) { get(q.s, q.last, q.node, q).b += (q.b + q.n) * p; continue; }
       if (c === q.last) {                            // the same letter goes on
-        const e = get(q.s, q.last, q.node); e.n += q.n * p;
+        const e = get(q.s, q.last, q.node, q); e.n += q.n * p;
         if (e.node && (p > e.node.p || t / T > e.node.e - 1e-9)) e.node = Object.assign({}, e.node, { p: Math.max(p, e.node.p), e: p > 0.3 ? (t + 1) / T : e.node.e });
       }
       const from = c === q.last ? q.b : q.b + q.n;
       if (from * p < 1e-9) continue;
       const other = top.find((x) => x[0] && x[0] !== c);
-      const e = get(q.s + CHARS[c], c, null);
+      const e = get(q.s + CHARS[c], c, null, q), m = LM ? LMC[c] : 0;
+      let gain = 1;
+      if (m && !(m === q.cls && (m === 1 || m >= 60))) {      // a run of digits, signs or spaces counts once
+        gain = Math.exp(LM_WEIGHT * lmLog(q.ctx, q.len, m) + LM_BONUS);
+        e.cls = m; e.ctx = (q.ctx * 64 + m) % wrap; e.len = Math.min(LM.order - 1, q.len + 1);
+      }
       if (!e.node) e.node = { c: CHARS[c], p, a: other && other[1] > 0.08 ? CHARS[other[0]] : '', t: t / T, e: (t + 1) / T, prev: q.node };
-      e.n += from * p;
+      e.n += from * p * gain;
     }
     beam = Array.from(next.values()).sort((x, y) => y.b + y.n - x.b - x.n).slice(0, BEAM);
     const k = beam[0].b + beam[0].n; beam.forEach((q) => { q.b /= k; q.n /= k; });
