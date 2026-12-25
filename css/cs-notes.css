@@ -1,0 +1,91 @@
+/* Computer Science notes (Class 9 and 10): program code, output and binary working. */
+.art-body pre.cs-code{margin:8px 0 14px;padding:12px 14px;background:#F3F4F6;border:1px solid #D8DEE6;border-radius:8px;overflow-x:auto;white-space:pre;text-align:left;color:#1f2937;font:14px/1.55 "Courier New",Courier,monospace;-webkit-overflow-scrolling:touch}
+.art-body pre.cs-code code{font:inherit;color:inherit;background:none;border:0;padding:0;white-space:inherit}
+.art-body code.cs-in{font:.94em "Courier New",Courier,monospace;font-weight:600;color:#1f2937;background:#F3F4F6;border-radius:4px;padding:1px 5px}
+.art-body .cs-cap{margin:10px 0 4px;text-align:left}
+/* Phones: tables fit the screen instead of scrolling sideways, and phone copies of the figures use the full width. */
+.n-fig picture{display:block}
+@media(max-width:560px){
+ .c9-tw table{min-width:0;font-size:13px}
+ .c9-tw th,.c9-tw td{padding:6px 6px;overflow-wrap:break-word}
+ .c9-tw.cs-wide table{font-size:12px}.c9-tw.cs-wide th,.c9-tw.cs-wide td{padding:5px 3px}
+ .art-body pre.cs-code{font-size:12.5px;padding:10px}
+}
+
+/* Computer Science colour: violet (Chemistry and Biology are teal, Physics is blue). Only Computer Science notes pages load this file.
+   Green stays for correct answers. */
+:root{--p-blue:#5b21b6;--n-blue:#7c3aed;--n-blue-d:#5b21b6;--n-teal:#5b21b6}
+/* Blue parts of the shared notes style (buttons, quiz, icons, questions list) in violet. */
+.n-tabs a:hover{border-color:#c4b5fd}
+.n-formula{background:#f3f0ff;border:1px solid #ddd6fe}
+.c-blue{background:#ede9fe}
+.n-chs a[aria-current]{background:#f3f0ff}
+.n-b-formula{background:#f3f0ff;border-color:#ddd6fe}
+.n-show:focus-visible,.n-opt:focus-visible,.n-btn:focus-visible,.n-qnav a:focus-visible,.n-collapse:focus-visible,.n-tabs a:focus-visible,.n-jump a:focus-visible,.n-share a:focus-visible,.n-share button:focus-visible{outline:3px solid #c4b5fd}
+.n-pv a.n-nx small{color:#ede9fe}
+.n-eq{background:#f3f0ff;border:1px solid #ddd6fe}
+.mq-badge{background:#ede9fe;color:#5b21b6}
+.mq-stem{border-left:4px solid #7c3aed}
+.mcq-option:hover:not([disabled]){border-color:#7c3aed;background:#f3f0ff}
+.mcq-option.selected{border-color:#5b21b6;background:#ede9fe}
+.mcq-option.selected .ol{background:#5b21b6}
+.mq-btn-blue{background:#7c3aed}
+.mq-btn-blue:hover{background:#5b21b6}
+.mq-btn-ghost{color:#4c1d95 !important;border-color:#ddd6fe}
+.mq-btn-ghost:hover{background:#f3f0ff}
+.mq-exp{background:#f3f0ff;border-left:3px solid #7c3aed}
+.n-bar i{background:#7c3aed}
+.score-circle{background:conic-gradient(var(--score-color,#7c3aed) calc(var(--percentage,0) * 3.6deg),#f1f5f9 0deg)}
+.s-t{background:#f3f0ff}
+.s-t b{color:#4c1d95}
+.mq-wrong h4 a{color:#5b21b6 !important}
+.lg-a{background:#5b21b6}
+.lg-v{border:2px solid #c4b5fd;background:#f3f0ff}
+.question-number-btn.answered{background:#5b21b6;border-color:#5b21b6}
+.question-number-btn.visited{background:#f3f0ff;border-color:#c4b5fd}
+.mq-auto input{accent-color:#7c3aed}
+.n-opt[aria-pressed="true"]{background:#f3f0ff}
+.hb-hbtn:focus-visible,.hb-links a:focus-visible,.hb-ch summary:focus-visible{outline:2px solid #7c3aed}
+.hb-search input:focus{outline:2px solid #7c3aed;border-color:#7c3aed}
+.hb-num{background:#f3f0ff;color:#5b21b6}
+.hb-links a .ico{color:#7c3aed}
+.hb-links a:hover{border-color:#7c3aed;background:#f3f0ff}
+.hb-meta .ico{color:#7c3aed}
+.hb-rel a,.hb-calc a{color:#5b21b6 !important}
+.hb-calc a .ico{color:#7c3aed}
+.n-flist .n-eq,.n-b-ans .n-eq{background:#f3f0ff;border:1px solid #ddd6fe}
+.n-chs a[aria-current="page"]{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.25)}
+.n-ch10q a{color:#5b21b6}
+.fx-title::before{background:linear-gradient(135deg,#4c1d95,#7c3aed);box-shadow:0 8px 18px -8px rgba(124,58,237,.7)}
+.fx-item:hover{border-color:#c4b5fd !important}
+.fx-item[open]{border-color:#7c3aed !important;box-shadow:0 0 0 3px rgba(124,58,237,.1),0 14px 30px -20px rgba(124,58,237,.55)}
+.fx-item>summary:focus-visible{outline:3px solid #c4b5fd}
+.fx-n{background:#f3f0ff;border:1px solid #ddd6fe;color:#5b21b6}
+.fx-ic::before,.fx-ic::after{background:#5b21b6}
+.fx-item[open] .fx-ic{background:#7c3aed}
+.fx-a a{color:#5b21b6 !important}
+.art-hero.c9-hero,.hd.art-hero.c9-hero:not(footer){
+  background:
+    radial-gradient(60% 70% at 100% 0%,rgba(124,58,237,.22),transparent 70%),
+    radial-gradient(50% 60% at 0% 100%,rgba(99,102,241,.14),transparent 70%),
+    linear-gradient(180deg,#ddd6fe 0%,#e9e4ff 60%,#f3f0ff 100%) !important;
+  border-bottom:1px solid #c4b5fd}
+.c9-hero::before{background-image:linear-gradient(rgba(124,58,237,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.10) 1px,transparent 1px) !important}
+.c9-hero .art-crumbs a,.c9-plan a,.c9-note a{color:#5b21b6}
+.hb-num{background:#f3f0ff;color:#5b21b6}
+.n-tabs a[aria-current]{background:#2e1a5e;border-color:#2e1a5e}
+.n-chs a[aria-current="page"]{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.25);background:#f3f0ff}
+.c9-slo li::before,.c9-num,.c9-note{border-color:#7c3aed}
+.c9-gh,.c9-plan h3{color:#2e1a5e}
+.c9-tw th{background:#f3f0ff;color:#2e1a5e}
+.c9-res,.c9-note{background:#f3f0ff}
+.c-teal{background:#ede9fe}
+.n-ex .n-badge{background:#ede9fe;border-color:#c4b5fd}
+.art-body :is(section,article)>h2,.art-body>h2{border-left-color:#7c3aed}
+.art-toc a:hover,.art-toc a.on{background:#f3f0ff;color:#5b21b6 !important}
+.art-toc a.on{border-left-color:#7c3aed}
+.art-toc-m>summary::after{color:#7c3aed}
+.art-progress span{background:linear-gradient(90deg,#7c3aed,#f59e0b)}
+#main{--royal:#7c3aed;--royal-dark:#5b21b6}
+#main .art-body details[open]{border-color:#7c3aed !important}
+#main .art-crumbs a,#main .art-hero a:not([class*="btn"]),#main .art-body p a:not([class]),#main .art-body p a.underline{color:#5b21b6 !important}
