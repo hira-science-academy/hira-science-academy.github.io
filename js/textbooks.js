@@ -35,3 +35,13 @@
     chips.forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); run(); q.focus();
   });
 })();
+
+/* Embedded book: switch between English and Urdu. */
+(function () {
+  var box = document.getElementById('read'); if (!box) return;
+  function show(med) {
+    box.querySelectorAll('[data-med]').forEach(function (x) { x.hidden = x.dataset.med !== med; });
+    box.querySelectorAll('button[data-read]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.read === med)); });
+  }
+  document.querySelectorAll('[data-read]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.read); }); });
+})();
