@@ -150,6 +150,10 @@
       }
       const diffMs = e.getTime() - s.getTime();
       const diffDays = diffMs / 86400000;
+      if (diffDays < 1) {
+        previewEl.innerHTML = `Preview: <span style="color:#0b1220;">${hoursMinutes(Math.round(diffMs / 60000))}</span>`;
+        return;
+      }
       previewEl.innerHTML = `Preview: duration ≈ <span style="color:#0b1220;">${fmtNum(Math.round(diffDays * 1000) / 1000, 3)} days</span> (${Math.round(diffMs / 1000).toLocaleString()} seconds)`;
     }
 

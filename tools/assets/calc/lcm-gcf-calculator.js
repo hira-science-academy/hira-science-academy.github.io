@@ -28,8 +28,12 @@
     }
 
     /* ---------- Parse and validate ---------- */
+    /* Words of a pasted question, such as "Find the GCF and LCM of 20 and 190." */
+    const QUESTION_WORDS = /^(what|whats|is|are|find|calculate|the|of|for|and|or|numbers?|gcf|gcd|hcf|lcm|greatest|highest|least|lowest|common|factors?|divisors?|multiples?)$/i;
     function parseIntegers(str) {
-      const tokens = String(str).split(/[\s,]+/).filter(t => t !== '');
+      const tokens = String(str).split(/[\s,;&()=:?]+/)
+        .map(t => t.replace(/\.$/, ''))
+        .filter(t => t !== '' && !QUESTION_WORDS.test(t));
       const nums = [];
       const bad = [];
       tokens.forEach(tok => {

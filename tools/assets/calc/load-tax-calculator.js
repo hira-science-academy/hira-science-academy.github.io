@@ -117,8 +117,8 @@
 
       const taxAmount = rechargeAmount * TAX_RATE;
       const balanceAfterTax = rechargeAmount - taxAmount;
-      const salesTax = balanceAfterTax * 0.195;
-      const finalUsableBalance = balanceAfterTax - salesTax;
+      // The credited balance pays for the service plus 19.5% sales tax on it.
+      const finalUsableBalance = balanceAfterTax / 1.195;
 
       const answerHtml = answerBox(
         'Result',
