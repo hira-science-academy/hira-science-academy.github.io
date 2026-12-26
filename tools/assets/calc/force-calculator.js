@@ -37,7 +37,46 @@
       if (s.endsWith('.')) s = s.slice(0, -1);
       return s;
     }
-    function round2(x) { return Math.round(x * 100) / 100; }
+
+    /* Five decimals for everyday sizes, four significant figures for very small values. */
+    function sig(x) {
+      if (!Number.isFinite(x) || x === 0 || Math.abs(x) >= 0.01) return fmtNum(x, 5);
+      return String(Number(x.toPrecision(4)));
+    }
+
+    /* ============ Units ============ */
+    /* Every value is converted to SI (kg, m/s², N) before the formula is used. */
+    const UNITS = {
+      mass:  { kg: 1, g: 0.001, lb: 0.45359237 },
+      accel: { ms2: 1, fts2: 0.3048, g: 9.80665 },
+      force: { N: 1, kN: 1000, lbf: 4.4482216152605 }
+    };
+    const LABEL = { ms2: 'm/s²', fts2: 'ft/s²' };
+    const TEX = { ms2: '\\text{m/s}^2', fts2: '\\text{ft/s}^2' };
+    const label = (u) => LABEL[u] || u;
+    const tex = (u) => TEX[u] || `\\text{${u}}`;
+    const unitOf = (el) => document.getElementById(el.id + '-unit').value;
+    const outUnits = {
+      force: document.getElementById('f-out-unit'),
+      mass: document.getElementById('m-out-unit'),
+      accel: document.getElementById('a-out-unit')
+    };
+
+    function readSI(el, kind) { return parseNum(el.value.trim()) * UNITS[kind][unitOf(el)]; }
+    function inOut(si, kind) { return si / UNITS[kind][outUnits[kind].value]; }
+
+    /* "Convert to SI" step; empty when both values are already in SI units. */
+    function siStep(rows) {
+      const parts = rows.filter(([, el, kind]) => UNITS[kind][unitOf(el)] !== 1).map(([sym, el, kind]) => {
+        const si = Object.keys(UNITS[kind])[0];
+        return `\\( ${sym} = ${sig(parseNum(el.value))}\\ ${tex(unitOf(el))} = ${sig(readSI(el, kind))}\\ ${tex(si)} \\)`;
+      });
+      return parts.length ? `<li>Convert to SI: ${parts.join('; ')}.</li>` : '';
+    }
+    function outStep(si, kind) {
+      const u = outUnits[kind].value;
+      return UNITS[kind][u] === 1 ? '' : `<li>In ${label(u)}: <strong>${sig(inOut(si, kind))} ${label(u)}</strong>.</li>`;
+    }
 
     /* ============ Mode switching ============ */
     modeBtns.forEach(btn => {
@@ -63,37 +102,40 @@
         const mRaw = fMassEl.value.trim();
         const aRaw = fAccelEl.value.trim();
         if (mRaw === '' && aRaw === '') { previewEl.innerHTML = 'Preview: enter mass and acceleration'; return; }
-        const m = parseNum(mRaw);
-        const a = parseNum(aRaw);
+        const m = readSI(fMassEl, 'mass');
+        const a = readSI(fAccelEl, 'accel');
         if (!Number.isFinite(m) || !Number.isFinite(a)) { previewEl.innerHTML = 'Preview: enter valid numbers'; return; }
         if (m <= 0) { previewEl.innerHTML = 'Preview: mass must be greater than 0'; return; }
         const F = m * a;
-        previewEl.innerHTML = `Preview: F = <span style="color:#0b1220;">${fmtNum(round2(F), 3)} N</span>`;
+        previewEl.innerHTML = `Preview: F = <span style="color:#0b1220;">${sig(inOut(F, 'force'))} ${label(outUnits.force.value)}</span>`;
       } else if (mode === 'mass') {
         const FRaw = mForceEl.value.trim();
         const aRaw = mAccelEl.value.trim();
         if (FRaw === '' && aRaw === '') { previewEl.innerHTML = 'Preview: enter force and acceleration'; return; }
-        const F = parseNum(FRaw);
-        const a = parseNum(aRaw);
+        const F = readSI(mForceEl, 'force');
+        const a = readSI(mAccelEl, 'accel');
         if (!Number.isFinite(F) || !Number.isFinite(a)) { previewEl.innerHTML = 'Preview: enter valid numbers'; return; }
         if (a === 0) { previewEl.innerHTML = 'Preview: acceleration cannot be zero (division by zero)'; return; }
         const m = F / a;
-        previewEl.innerHTML = `Preview: m = <span style="color:#0b1220;">${fmtNum(round2(m), 3)} kg</span>`;
+        previewEl.innerHTML = `Preview: m = <span style="color:#0b1220;">${sig(inOut(m, 'mass'))} ${label(outUnits.mass.value)}</span>`;
       } else {
         const FRaw = aForceEl.value.trim();
         const mRaw = aMassEl.value.trim();
         if (FRaw === '' && mRaw === '') { previewEl.innerHTML = 'Preview: enter force and mass'; return; }
-        const F = parseNum(FRaw);
-        const m = parseNum(mRaw);
+        const F = readSI(aForceEl, 'force');
+        const m = readSI(aMassEl, 'mass');
         if (!Number.isFinite(F) || !Number.isFinite(m)) { previewEl.innerHTML = 'Preview: enter valid numbers'; return; }
         if (m <= 0) { previewEl.innerHTML = 'Preview: mass must be greater than 0'; return; }
         const a = F / m;
-        previewEl.innerHTML = `Preview: a = <span style="color:#0b1220;">${fmtNum(round2(a), 3)} m/s²</span>`;
+        previewEl.innerHTML = `Preview: a = <span style="color:#0b1220;">${sig(inOut(a, 'accel'))} ${label(outUnits.accel.value)}</span>`;
       }
     }
 
     [fMassEl, fAccelEl, mForceEl, mAccelEl, aForceEl, aMassEl].forEach(el => {
       el.addEventListener('input', renderPreview);
+    });
+    section.querySelectorAll('select').forEach(el => {
+      el.addEventListener('change', () => { clearAllErrors(section); hideResult(resultPanel); renderPreview(); });
     });
 
     /* ============ Calculate ============ */
@@ -112,8 +154,8 @@
       if (mRaw === '') { showError(fMassEl, 'Enter the mass.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (aRaw === '') { showError(fAccelEl, 'Enter the acceleration.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
-      const m = parseNum(mRaw);
-      const a = parseNum(aRaw);
+      const m = readSI(fMassEl, 'mass');
+      const a = readSI(fAccelEl, 'accel');
 
       if (!Number.isFinite(m)) { showError(fMassEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (!Number.isFinite(a)) { showError(fAccelEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
@@ -121,7 +163,6 @@
       if (m === 0) { showError(fMassEl, 'Mass must be greater than 0.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
       const F = m * a;
-      const Fr = round2(F);
 
       // Direction classification
       let directionText;
@@ -141,7 +182,7 @@
 
       const html = `
         <div class="result-label">Net force (F = ma)</div>
-        <div class="cgpa-big-value" style="${F < 0 ? 'color:#b91c1c;' : ''}">${fmtNum(Fr, 3)}<span class="cgpa-big-scale">N</span></div>
+        <div class="cgpa-big-value" style="${F < 0 ? 'color:#b91c1c;' : ''}">${sig(inOut(F, 'force'))}<span class="cgpa-big-scale">${label(outUnits.force.value)}</span></div>
         <p style="text-align:center;font-size:0.875rem;color:#64748b;margin-top:0.5rem;font-family:'JetBrains Mono',monospace;">Full precision: ${fmtNum(F, 6)} N</p>
         <div style="text-align:center;">
           <span class="status-badge ${F < 0 ? 'status-warn' : 'status-ok'}">${F < 0 ? '◆' : '✓'} ${F < 0 ? 'Negative — opposing direction' : 'Force computed'}</span>
@@ -149,15 +190,15 @@
 
         <div class="cgpa-summary">
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(m)}</div>
+            <div class="cgpa-summary-value">${sig(m)}</div>
             <div class="cgpa-summary-label">Mass (kg)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(a)}</div>
+            <div class="cgpa-summary-value">${sig(a)}</div>
             <div class="cgpa-summary-label">Accel (m/s²)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(Fr, 3)}</div>
+            <div class="cgpa-summary-value">${sig(F)}</div>
             <div class="cgpa-summary-label">Force (N)</div>
           </div>
           <div class="cgpa-summary-unit">
@@ -170,14 +211,16 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: \\( F = m a \\).</li>
-            <li>Substitute: \\( F = ${fmtNum(m)} \\times ${fmtNum(a)} \\).</li>
-            <li>Compute: \\( F = \\mathbf{${fmtNum(Fr, 3)} N} \\).</li>
+            ${siStep([['m', fMassEl, 'mass'], ['a', fAccelEl, 'accel']])}
+            <li>Substitute: \\( F = ${sig(m)} \\times ${sig(a)} \\).</li>
+            <li>Compute: \\( F = \\mathbf{${sig(F)}\\ \\text{N}} \\).</li>
+            ${outStep(F, 'force')}
             <li>Unit check: kg × m/s² = N ✓</li>
           </ol>
         </div>
 
         <div class="cgpa-context">
-          <p>🔹 Net force: <strong>${fmtNum(Fr, 3)} N</strong>.</p>
+          <p>🔹 Net force: <strong>${sig(F)} N</strong>.</p>
           <p>🔹 ${directionText}</p>
           <p>🔹 Scale: <strong>${scaleNote}</strong></p>
           ${absF >= 1 && absF < 20000 ? `<p>🔹 Equivalently, this is the weight of roughly <strong>${fmtNum(Math.abs(F) / 9.8, 2)} kg</strong> at Earth's surface.</p>` : ''}
@@ -197,15 +240,14 @@
       if (FRaw === '') { showError(mForceEl, 'Enter the force.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (aRaw === '') { showError(mAccelEl, 'Enter the acceleration.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
-      const F = parseNum(FRaw);
-      const a = parseNum(aRaw);
+      const F = readSI(mForceEl, 'force');
+      const a = readSI(mAccelEl, 'accel');
 
       if (!Number.isFinite(F)) { showError(mForceEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (!Number.isFinite(a)) { showError(mAccelEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (a === 0) { showError(mAccelEl, 'Acceleration cannot be zero (division by zero).'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
       const m = F / a;
-      const mr = round2(m);
 
       let statusClass = 'status-ok', statusArrow = '✓', statusText = 'Mass computed';
       if (m < 0) { statusClass = 'status-alert'; statusArrow = '⚠'; statusText = 'Negative mass — check sign of F'; }
@@ -214,7 +256,7 @@
 
       const html = `
         <div class="result-label">Mass (m = F / a)</div>
-        <div class="cgpa-big-value" style="${m < 0 ? 'color:#b91c1c;' : ''}">${fmtNum(mr, 3)}<span class="cgpa-big-scale">kg</span></div>
+        <div class="cgpa-big-value" style="${m < 0 ? 'color:#b91c1c;' : ''}">${sig(inOut(m, 'mass'))}<span class="cgpa-big-scale">${label(outUnits.mass.value)}</span></div>
         <p style="text-align:center;font-size:0.875rem;color:#64748b;margin-top:0.5rem;font-family:'JetBrains Mono',monospace;">Full precision: ${fmtNum(m, 6)} kg</p>
         <div style="text-align:center;">
           <span class="status-badge ${statusClass}">${statusArrow} ${statusText}</span>
@@ -222,19 +264,19 @@
 
         <div class="cgpa-summary">
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(F)}</div>
+            <div class="cgpa-summary-value">${sig(F)}</div>
             <div class="cgpa-summary-label">Force (N)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(a)}</div>
+            <div class="cgpa-summary-value">${sig(a)}</div>
             <div class="cgpa-summary-label">Accel (m/s²)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(mr, 3)}</div>
+            <div class="cgpa-summary-value">${sig(m)}</div>
             <div class="cgpa-summary-label">Mass (kg)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(m * 9.8, 2)}</div>
+            <div class="cgpa-summary-value">${sig(m * 9.8)}</div>
             <div class="cgpa-summary-label">Weight (N)</div>
           </div>
         </div>
@@ -243,15 +285,17 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: \\( F = m a \\to m = \\dfrac{F}{a} \\).</li>
-            <li>Substitute: \\( m = \\dfrac{${fmtNum(F)}}{${fmtNum(a)}} \\).</li>
-            <li>Compute: \\( m = \\mathbf{${fmtNum(mr, 3)} \\text{kg}} \\).</li>
+            ${siStep([['F', mForceEl, 'force'], ['a', mAccelEl, 'accel']])}
+            <li>Substitute: \\( m = \\dfrac{${sig(F)}}{${sig(a)}} \\).</li>
+            <li>Compute: \\( m = \\mathbf{${sig(m)}\\ \\text{kg}} \\).</li>
+            ${outStep(m, 'mass')}
             <li>Unit check: N / (m/s²) = (kg·m/s²) / (m/s²) = kg ✓</li>
           </ol>
         </div>
 
         <div class="cgpa-context">
-          <p>🔹 Mass: <strong>${fmtNum(mr, 3)} kg</strong>.</p>
-          <p>🔹 Weight at Earth's surface: W = mg = ${fmtNum(mr, 3)} × 9.8 = <strong>${fmtNum(m * 9.8, 2)} N</strong>.</p>
+          <p>🔹 Mass: <strong>${sig(m)} kg</strong>.</p>
+          <p>🔹 Weight at Earth's surface: W = mg = ${sig(m)} × 9.8 = <strong>${sig(m * 9.8)} N</strong>.</p>
           ${m < 0 ? '<p>⚠️ A negative mass is physically meaningless — this usually means the force and acceleration have opposite signs. Check the direction convention you used.</p>' : ''}
           ${m >= 0 && m < 0.01 ? '<p>◆ Very small mass — likely a sub-gram object (a small insect, dust particle, or small component).</p>' : ''}
           ${m >= 0.01 && m < 1 ? '<p>🔹 Light mass — on the order of a small book, phone, or apple.</p>' : ''}
@@ -274,8 +318,8 @@
       if (FRaw === '') { showError(aForceEl, 'Enter the force.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (mRaw === '') { showError(aMassEl, 'Enter the mass.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
-      const F = parseNum(FRaw);
-      const m = parseNum(mRaw);
+      const F = readSI(aForceEl, 'force');
+      const m = readSI(aMassEl, 'mass');
 
       if (!Number.isFinite(F)) { showError(aForceEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (!Number.isFinite(m)) { showError(aMassEl, 'Enter a valid number.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
@@ -283,7 +327,6 @@
       if (m === 0) { showError(aMassEl, 'Mass must be greater than 0 (division by zero).'); trackEvent(CALC_NAME, 'invalid_input'); return; }
 
       const a = F / m;
-      const ar = round2(a);
 
       let statusClass = 'status-ok', statusArrow = '✓', statusText = 'Acceleration computed';
       if (a < 0) { statusClass = 'status-warn'; statusArrow = '◆'; statusText = 'Negative — body decelerating'; }
@@ -295,7 +338,7 @@
 
       const html = `
         <div class="result-label">Acceleration (a = F / m)</div>
-        <div class="cgpa-big-value" style="${a < 0 ? 'color:#b91c1c;' : ''}">${fmtNum(ar, 3)}<span class="cgpa-big-scale">m/s²</span></div>
+        <div class="cgpa-big-value" style="${a < 0 ? 'color:#b91c1c;' : ''}">${sig(inOut(a, 'accel'))}<span class="cgpa-big-scale">${label(outUnits.accel.value)}</span></div>
         <p style="text-align:center;font-size:0.875rem;color:#64748b;margin-top:0.5rem;font-family:'JetBrains Mono',monospace;">Full precision: ${fmtNum(a, 6)} m/s²</p>
         <div style="text-align:center;">
           <span class="status-badge ${statusClass}">${statusArrow} ${statusText}</span>
@@ -303,15 +346,15 @@
 
         <div class="cgpa-summary">
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(F)}</div>
+            <div class="cgpa-summary-value">${sig(F)}</div>
             <div class="cgpa-summary-label">Force (N)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(m)}</div>
+            <div class="cgpa-summary-value">${sig(m)}</div>
             <div class="cgpa-summary-label">Mass (kg)</div>
           </div>
           <div class="cgpa-summary-unit">
-            <div class="cgpa-summary-value">${fmtNum(ar, 3)}</div>
+            <div class="cgpa-summary-value">${sig(a)}</div>
             <div class="cgpa-summary-label">Accel (m/s²)</div>
           </div>
           <div class="cgpa-summary-unit">
@@ -324,14 +367,16 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: \\( F = m a \\to a = \\dfrac{F}{m} \\).</li>
-            <li>Substitute: \\( a = \\dfrac{${fmtNum(F)}}{${fmtNum(m)}} \\).</li>
-            <li>Compute: \\( a = \\mathbf{${fmtNum(ar, 3)} \\,\\text{m/s}^{2}} \\).</li>
+            ${siStep([['F', aForceEl, 'force'], ['m', aMassEl, 'mass']])}
+            <li>Substitute: \\( a = \\dfrac{${sig(F)}}{${sig(m)}} \\).</li>
+            <li>Compute: \\( a = \\mathbf{${sig(a)} \\,\\text{m/s}^{2}} \\).</li>
+            ${outStep(a, 'accel')}
             <li>Unit check: N / kg = (kg·m/s²) / kg = m/s² ✓</li>
           </ol>
         </div>
 
         <div class="cgpa-context">
-          <p>🔹 Acceleration: <strong>${fmtNum(ar, 3)} m/s²</strong>.</p>
+          <p>🔹 Acceleration: <strong>${sig(a)} m/s²</strong>.</p>
           <p>🔹 This is <strong>${fmtNum(aOverG, 2)} ×</strong> the acceleration due to gravity (g = 9.8 m/s²).</p>
           ${a < 0 ? '<p>◆ Negative acceleration — the net force opposes the direction of motion, so the body is slowing down.</p>' : ''}
           ${a === 0 ? '<p>🔹 Zero acceleration — either there is no net force, or the mass is infinite. Real bodies at rest or in uniform motion have zero acceleration.</p>' : ''}
@@ -353,6 +398,7 @@
 
     resetBtn.addEventListener('click', () => {
       [fMassEl, fAccelEl, mForceEl, mAccelEl, aForceEl, aMassEl].forEach(el => { el.value = ''; });
+      section.querySelectorAll('select').forEach(el => { el.selectedIndex = 0; });
       mode = 'force';
       modeBtns.forEach(b => {
         const active = b.dataset.mode === 'force';

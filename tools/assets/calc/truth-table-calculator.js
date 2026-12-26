@@ -83,6 +83,7 @@ window.addEventListener('DOMContentLoaded', function () {
     /* ---------- TOKENIZER ---------- */
     function tokenize(str) {
       let s = str;
+      s = s.replace(/\s[vV]\s/g, ' ∨ ');   // p v q, the textbook way to type OR
       s = s.replace(/\bIFF\b/gi, '↔');
       s = s.replace(/\bIMPLIES\b/gi, '→');
       s = s.replace(/\bXOR\b/gi, '⊕');
@@ -97,12 +98,20 @@ window.addEventListener('DOMContentLoaded', function () {
       s = s.replace(/~/g, '¬').replace(/!/g, '¬');
 
       const tokens = [];
+      const names = {};   // p and P are the same variable, shown the way it was first typed
       let i = 0;
       while (i < s.length) {
         const c = s[i];
         if (c === ' ' || c === '\t' || c === '\n' || c === '\r') { i++; continue; }
-        if ('ABCDEabcde'.indexOf(c) !== -1) {
-          tokens.push({ type: 'var', value: c.toUpperCase() });
+        if (/[A-Za-z]/.test(c) && /[A-Za-z]/.test(s[i + 1] || '')) {
+          const word = s.slice(i).match(/^[A-Za-z]+/)[0];
+          throw new Error('Use one letter for each variable, and an operator between letters. Check "' + word + '".');
+        }
+        if (c === 'T' || c === 'F') { tokens.push({ type: 'const', value: c }); i++; continue; }
+        if (/[A-Za-z]/.test(c)) {
+          const key = c.toUpperCase();
+          if (!names[key]) names[key] = c;
+          tokens.push({ type: 'var', value: names[key] });
           i++; continue;
         }
         if ('¬∧∨⊕→↔'.indexOf(c) !== -1) {
@@ -169,6 +178,7 @@ window.addEventListener('DOMContentLoaded', function () {
         const t = peek();
         if (!t) throw new Error('Unexpected end of expression');
         if (t.type === 'var') { consume(); return { type: 'var', name: t.value }; }
+        if (t.type === 'const') { consume(); return { type: 'const', name: t.value }; }
         if (t.type === 'lparen') {
           consume();
           const inner = parseIff();
@@ -188,6 +198,7 @@ window.addEventListener('DOMContentLoaded', function () {
     /* ---------- EVALUATION ---------- */
     function evalTree(node, env) {
       if (node.type === 'var') return env[node.name] ? 1 : 0;
+      if (node.type === 'const') return node.name === 'T' ? 1 : 0;
       if (node.type === 'unary') return evalTree(node.arg, env) ? 0 : 1;
       const L = evalTree(node.left, env);
       const R = evalTree(node.right, env);
@@ -203,12 +214,12 @@ window.addEventListener('DOMContentLoaded', function () {
 
     /* ---------- SUBEXPRESSIONS ---------- */
     function nodeToString(node) {
-      if (node.type === 'var') return node.name;
+      if (node.type === 'var' || node.type === 'const') return node.name;
       if (node.type === 'unary') return '¬' + wrapIfBinary(node.arg);
       return wrapIfBinary(node.left) + ' ' + node.op + ' ' + wrapIfBinary(node.right);
     }
     function wrapIfBinary(node) {
-      if (node.type === 'var') return node.name;
+      if (node.type === 'var' || node.type === 'const') return node.name;
       if (node.type === 'unary') return nodeToString(node);
       return '(' + nodeToString(node) + ')';
     }
@@ -216,7 +227,7 @@ window.addEventListener('DOMContentLoaded', function () {
       const list = [];
       const seen = new Set();
       function walk(node) {
-        if (node.type === 'var') return;
+        if (node.type === 'var' || node.type === 'const') return;
         if (node.type === 'unary') walk(node.arg);
         else { walk(node.left); walk(node.right); }
         const str = nodeToString(node);
@@ -230,7 +241,7 @@ window.addEventListener('DOMContentLoaded', function () {
       function walk(node) {
         if (node.type === 'var') set.add(node.name);
         else if (node.type === 'unary') walk(node.arg);
-        else { walk(node.left); walk(node.right); }
+        else if (node.type === 'binary') { walk(node.left); walk(node.right); }
       }
       walk(tree);
       return Array.from(set).sort();
@@ -264,7 +275,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
       const vars = collectVars(tree);
       if (vars.length === 0) {
-        showError(exprInput, 'Expression must contain at least one variable (A–E).');
+        showError(exprInput, 'Expression must contain at least one variable, such as p or A.');
         trackEvent(CALC_NAME, 'invalid_input');
         return;
       }

@@ -16,6 +16,14 @@
     const resultPanel = document.getElementById('result-panel');
     const section     = document.querySelector('section[aria-label="Time duration calculator inputs"]');
 
+    const modeBtns    = document.querySelectorAll('.mode-toggle button');
+    const panelDates  = document.getElementById('panel-dates');
+    const panelTimes  = document.getElementById('panel-times');
+    const tStartEl    = document.getElementById('t-start');
+    const tEndEl      = document.getElementById('t-end');
+
+    let mode = 'dates';
+
     attachCopyButton(resultPanel, CALC_NAME);
 
     /* ============ Helpers ============ */
@@ -127,6 +135,7 @@
 
     /* ============ Preview ============ */
     function renderPreview() {
+      if (mode === 'times') { renderTimesPreview(); return; }
       const s = readStart();
       const e = readEnd();
       if (!startDateEl.value || !endDateEl.value) {
@@ -144,22 +153,92 @@
       previewEl.innerHTML = `Preview: duration ≈ <span style="color:#0b1220;">${fmtNum(Math.round(diffDays * 1000) / 1000, 3)} days</span> (${Math.round(diffMs / 1000).toLocaleString()} seconds)`;
     }
 
-    [startDateEl, startTimeEl, endDateEl, endTimeEl].forEach(el => {
+    [startDateEl, startTimeEl, endDateEl, endTimeEl, tStartEl, tEndEl].forEach(el => {
       el.addEventListener('input', renderPreview);
       el.addEventListener('change', renderPreview);
     });
+
+    /* ============ Times only ============ */
+    function toMinutes(value) {
+      const p = /^(\d{2}):(\d{2})/.exec(value);
+      return p ? Number(p[1]) * 60 + Number(p[2]) : NaN;
+    }
+    function elapsedMinutes(from, to) { return (to - from + 1440) % 1440; }
+    function clock12(min) {
+      const h = Math.floor(min / 60);
+      return `${h % 12 || 12}:${pad2(min % 60)} ${h < 12 ? 'AM' : 'PM'}`;
+    }
+    function hoursMinutes(min) {
+      const h = Math.floor(min / 60), m = min % 60;
+      if (!h) return `${m} min`;
+      return m ? `${h} h ${m} min` : `${h} h`;
+    }
+
+    function renderTimesPreview() {
+      const from = toMinutes(tStartEl.value), to = toMinutes(tEndEl.value);
+      if (Number.isNaN(from) || Number.isNaN(to)) { previewEl.innerHTML = 'Preview: enter a start time and an end time'; return; }
+      previewEl.innerHTML = `Preview: <span style="color:#0b1220;">${hoursMinutes(elapsedMinutes(from, to))}</span>${to < from ? ' (ends next day)' : ''}`;
+    }
+
+    function calculateTimes() {
+      const from = toMinutes(tStartEl.value), to = toMinutes(tEndEl.value);
+      if (Number.isNaN(from)) { showError(tStartEl, 'Enter a start time.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
+      if (Number.isNaN(to)) { showError(tEndEl, 'Enter an end time.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
+
+      const nextDay = to < from;
+      const total = elapsedMinutes(from, to);
+      const hours = Math.floor(total / 60), minutes = total % 60;
+      const decimal = fmtNum(total / 60, 4);
+      const tile = (value, label) => `<div class="cgpa-summary-unit"><div class="cgpa-summary-value">${value}</div><div class="cgpa-summary-label">${label}</div></div>`;
+
+      const html = `
+        <div class="result-label">Time elapsed</div>
+        <div class="cgpa-big-value">${hoursMinutes(total)}</div>
+        <p style="text-align:center;font-size:0.875rem;color:#475569;margin-top:0.5rem;">${clock12(from)} to ${clock12(to)}${nextDay ? ' the next day' : ''}</p>
+
+        <div class="cgpa-summary">
+          ${tile(decimal, 'Decimal hours')}${tile(total.toLocaleString('en-US'), 'Total minutes')}${tile((total * 60).toLocaleString('en-US'), 'Total seconds')}
+        </div>
+
+        <div class="steps-block">
+          <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
+          <ol>
+            <li>Start: ${clock12(from)} is ${from} minutes after midnight.</li>
+            <li>End: ${clock12(to)} is ${to} minutes after midnight${nextDay ? `. It is the next day, so add 1,440: ${to} + 1440 = ${to + 1440}` : ''}.</li>
+            <li>Subtract: ${nextDay ? to + 1440 : to} − ${from} = <strong>${total} minutes</strong>.</li>
+            <li>Divide by 60: ${total} ÷ 60 = ${hours} hours, remainder ${minutes} minutes.</li>
+            <li>In decimal hours: ${total} ÷ 60 ${total % 3 === 0 ? '=' : '≈'} <strong>${decimal}</strong>.</li>
+          </ol>
+        </div>
+      `;
+      showResult(resultPanel, html);
+      trackEvent(CALC_NAME, 'calculate');
+    }
+
+    function setMode(next) {
+      mode = next;
+      modeBtns.forEach(b => {
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      panelDates.classList.toggle('hidden', mode !== 'dates');
+      panelTimes.classList.toggle('hidden', mode !== 'times');
+      clearAllErrors(section);
+      hideResult(resultPanel);
+      renderPreview();
+    }
+    modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
     /* ============ Quick presets ============ */
     presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const now = new Date();
-        const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59);
         let start = new Date(now.getTime());
         let end = new Date(now.getTime());
         const preset = btn.dataset.preset;
         if (preset === 'today') {
           start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0);
-          end = new Date(endOfToday.getTime());
         } else if (preset === 'week') {
           start = new Date(now.getTime() - 7 * 86400000);
           end = new Date(now.getTime());
@@ -183,6 +262,7 @@
     /* ============ Calculate ============ */
     function calculate() {
       clearAllErrors(section);
+      if (mode === 'times') { calculateTimes(); return; }
 
       if (!startDateEl.value) { showError(startDateEl, 'Enter a start date.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       if (!endDateEl.value)   { showError(endDateEl,   'Enter an end date.');   trackEvent(CALC_NAME, 'invalid_input'); return; }
@@ -232,7 +312,6 @@
       if (bigValueParts.length === 0) bigValueParts.push('0 min');
 
       const bigValue = bigValueParts.join(' ');
-      const bigUnit = (dur.years || dur.months || dur.days) ? '' : (dur.hours ? 'hours' : 'minutes');
 
       // Context classification
       let ctxClass = 'status-ok';
@@ -308,7 +387,7 @@
 
       const html = `
         <div class="result-label">Duration</div>
-        <div class="cgpa-big-value">${escapeHtml(bigValue)}${bigUnit ? '<span class="cgpa-big-scale">' + bigUnit + '</span>' : ''}</div>
+        <div class="cgpa-big-value">${escapeHtml(bigValue)}</div>
         <p style="text-align:center;font-size:0.875rem;color:#64748b;margin-top:0.5rem;font-family:'JetBrains Mono',monospace;">${dur.years} y ${dur.months} m ${dur.days} d ${dur.hours} h ${dur.minutes} min ${dur.seconds} s</p>
         <div style="text-align:center;">
           <span class="status-badge ${ctxClass}">✓ ${escapeHtml(ctxLabel)}</span>
@@ -370,7 +449,9 @@
       startTimeEl.value = '00:00';
       endDateEl.value = '';
       endTimeEl.value = '00:00';
-      previewEl.innerHTML = 'Preview: enter start and end date-time';
+      tStartEl.value = '';
+      tEndEl.value = '';
+      renderPreview();
       clearAllErrors(section);
       hideResult(resultPanel);
       trackEvent(CALC_NAME, 'reset');

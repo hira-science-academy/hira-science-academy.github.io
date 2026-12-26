@@ -546,6 +546,27 @@
 <div class="tu-in">
 <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8" aria-label="Time duration calculator inputs">
 
+      <div class="mode-toggle" role="group" aria-label="What to enter">
+        <button type="button" data-mode="dates" class="is-active" aria-pressed="true">Dates and times</button>
+        <button type="button" data-mode="times" aria-pressed="false">Times only</button>
+      </div>
+
+      <div id="panel-times" class="hidden">
+        <div class="cgpa-group-label"><span class="cgpa-group-num">1</span> Enter two times</div>
+        <div class="cgpa-input-grid">
+          <div>
+            <label for="t-start" class="calc-label">Start time</label>
+            <input type="time" id="t-start" class="dt-input" value="09:15" step="60" />
+          </div>
+          <div>
+            <label for="t-end" class="calc-label">End time</label>
+            <input type="time" id="t-end" class="dt-input" value="17:40" step="60" />
+          </div>
+        </div>
+        <p class="times-note">If the end time is earlier than the start time, it is counted as the next day.</p>
+      </div>
+
+      <div id="panel-dates">
       <div class="cgpa-group-label"><span class="cgpa-group-num">1</span> Quick presets</div>
       <div class="quick-presets" role="group" aria-label="Quick date presets">
         <button type="button" data-preset="today">Today → Now</button>
@@ -576,6 +597,7 @@
           <label for="end-time" class="calc-label">End time</label>
           <input type="time" id="end-time" class="dt-input" value="00:00" step="60" />
         </div>
+      </div>
       </div>
 
       <div id="live-preview" style="font-family:'JetBrains Mono',monospace;font-size:0.875rem;color:#475569;margin-top:1rem;text-align:center;padding:0.5rem 0.75rem;background:#f8fafc;border-radius:0.5rem;border:1px dashed #cbd5e1;">
@@ -612,7 +634,7 @@
       <section>
         <h2 class="text-2xl font-bold text-gray-900 mb-3">What this time duration calculator does</h2>
         <p class="leading-relaxed text-justify">
-          This tool computes the elapsed time between two instants. You provide a start date and time, and an end date and time; the calculator returns the duration as a full calendar breakdown — years, months, days, hours, minutes and seconds — plus the total in each of the seven common time units (years, weeks, days, hours, minutes, seconds, milliseconds). It handles the tricky parts of calendar arithmetic correctly: months with different lengths, leap years, and the borrow case where the end day-of-month is smaller than the start day-of-month. The result is not just the raw subtraction of components — it is a calendar-accurate duration that matches how humans count elapsed time.
+          This tool computes the elapsed time between two instants. If you only have two clock times, such as 9:15 AM to 5:40 PM, choose <strong>Times only</strong> and no dates are needed. You provide a start date and time, and an end date and time; the calculator returns the duration as a full calendar breakdown — years, months, days, hours, minutes and seconds — plus the total in each of the seven common time units (years, weeks, days, hours, minutes, seconds, milliseconds). It handles the tricky parts of calendar arithmetic correctly: months with different lengths, leap years, and the borrow case where the end day-of-month is smaller than the start day-of-month. The result is not just the raw subtraction of components — it is a calendar-accurate duration that matches how humans count elapsed time.
         </p>
       </section>
 

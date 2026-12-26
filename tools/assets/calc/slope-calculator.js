@@ -1,7 +1,7 @@
 /* slope-calculator: calculator script moved out of the page (tools redesign, Dec 2026) */
 (function () {
     'use strict';
-    const { trackEvent, bindEnterKey, parseNum,
+    const { trackEvent, bindEnterKey,
             showError, clearAllErrors, showResult, hideResult } = ToolsCommon;
     const CALC_NAME = 'slope-calculator';
 
@@ -64,13 +64,20 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fail); else fail();
     });
 
+    /* Coordinates typed as fractions are shown as fractions, other numbers as decimals. */
+    function coordFormat(rawValues) {
+      if (!rawValues.some(FractionInput.isFraction)) return fmtNum;
+      return (x) => FractionInput.text(x) || fmtNum(x);
+    }
+
     function renderPreview() {
       const x1s = x1El.value.trim(), y1s = y1El.value.trim();
       const x2s = x2El.value.trim(), y2s = y2El.value.trim();
-      const x1 = parseNum(x1s), y1 = parseNum(y1s), x2 = parseNum(x2s), y2 = parseNum(y2s);
+      const x1 = FractionInput.parse(x1s), y1 = FractionInput.parse(y1s), x2 = FractionInput.parse(x2s), y2 = FractionInput.parse(y2s);
       if (x1s === '' && y1s === '' && x2s === '' && y2s === '') { previewEl.innerHTML = 'Preview: fill the four coordinates'; return; }
-      const p1 = (x1s !== '' && y1s !== '' && Number.isFinite(x1) && Number.isFinite(y1)) ? `(${fmtNum(x1)}, ${fmtNum(y1)})` : '(x₁, y₁)';
-      const p2 = (x2s !== '' && y2s !== '' && Number.isFinite(x2) && Number.isFinite(y2)) ? `(${fmtNum(x2)}, ${fmtNum(y2)})` : '(x₂, y₂)';
+      const show = coordFormat([x1s, y1s, x2s, y2s]);
+      const p1 = (x1s !== '' && y1s !== '' && Number.isFinite(x1) && Number.isFinite(y1)) ? `(${show(x1)}, ${show(y1)})` : '(x₁, y₁)';
+      const p2 = (x2s !== '' && y2s !== '' && Number.isFinite(x2) && Number.isFinite(y2)) ? `(${show(x2)}, ${show(y2)})` : '(x₂, y₂)';
       previewEl.innerHTML = `Points: <span style="color:#0b1220;">${p1}</span> and <span style="color:#0b1220;">${p2}</span>`;
     }
     [x1El, y1El, x2El, y2El].forEach(el => el.addEventListener('input', renderPreview));
@@ -119,39 +126,40 @@
       readings.forEach(r => { if (r.el.value.trim() === '') { showError(r.el, `Enter ${r.name}.`); allFilled = false; } });
       if (!allFilled) { trackEvent(CALC_NAME, 'invalid_input'); return; }
 
-      const x1 = parseNum(x1El.value), y1 = parseNum(y1El.value);
-      const x2 = parseNum(x2El.value), y2 = parseNum(y2El.value);
+      const x1 = FractionInput.parse(x1El.value), y1 = FractionInput.parse(y1El.value);
+      const x2 = FractionInput.parse(x2El.value), y2 = FractionInput.parse(y2El.value);
       if (![x1, y1, x2, y2].every(Number.isFinite)) {
-        readings.forEach(r => { if (!Number.isFinite(parseNum(r.el.value))) showError(r.el, 'Enter a valid number.'); });
+        readings.forEach(r => { if (!Number.isFinite(FractionInput.parse(r.el.value))) showError(r.el, 'Enter a number or a fraction such as 1/2.'); });
         trackEvent(CALC_NAME, 'invalid_input'); return;
       }
 
+      const show = coordFormat([x1El.value, y1El.value, x2El.value, y2El.value]);
       const run = x2 - x1, rise = y2 - y1, EPS = 1e-12;
 
       if (Math.abs(run) < EPS) {
         if (Math.abs(rise) < EPS) { showError(x2El, 'The two points are identical — no unique line passes through a single point.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
         
-        const eqLatex = `x = ${fmtNum(x1)}`;
+        const eqLatex = `x = ${show(x1)}`;
         const eqHTML = katex.renderToString(eqLatex, { throwOnError: false });
         
-        const step2Math = katex.renderToString(`${fmtNum(y2)} - (${fmtNum(y1)}) = ${fmtNum(rise)}`, { throwOnError: false });
+        const step2Math = katex.renderToString(`${show(y2)} - (${show(y1)}) = ${show(rise)}`, { throwOnError: false });
         const step4Math = katex.renderToString(`\\text{undefined}`, { throwOnError: false });
 
         const html = `
           <div class="result-label">Slope</div>
           <div class="slope-result-value" style="color:#0ea5e9;">Undefined (vertical line)</div>
           <div class="slope-summary">
-            <div class="slope-summary-unit"><div class="slope-summary-value">${fmtNum(rise)}</div><div class="slope-summary-label">Rise (Δy)</div></div>
+            <div class="slope-summary-unit"><div class="slope-summary-value">${show(rise)}</div><div class="slope-summary-label">Rise (Δy)</div></div>
             <div class="slope-summary-unit"><div class="slope-summary-value">0</div><div class="slope-summary-label">Run (Δx)</div></div>
             <div class="slope-summary-unit"><div class="slope-summary-value">undefined</div><div class="slope-summary-label">Slope m</div></div>
           </div>
           <div class="steps-block">
             <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
             <ol>
-              <li>Point 1: (${fmtNum(x1)}, ${fmtNum(y1)}), Point 2: (${fmtNum(x2)}, ${fmtNum(y2)}).</li>
+              <li>Point 1: (${show(x1)}, ${show(y1)}), Point 2: (${show(x2)}, ${show(y2)}).</li>
               <li>Rise: y₂ − y₁ = ${step2Math}.</li>
               <li>Run: x₂ − x₁ = 0.</li>
-              <li>Slope m = rise / run = ${fmtNum(rise)} / 0 → ${step4Math}.</li>
+              <li>Slope m = rise / run = ${show(rise)} / 0 → ${step4Math}.</li>
               <li>Division by zero is not allowed, so the line has no numerical slope.</li>
             </ol>
           </div>
@@ -164,58 +172,60 @@
         resultPanel.innerHTML = html; showResult(resultPanel, html); trackEvent(CALC_NAME, 'calculate'); announce('Result: Undefined slope'); revealResult(); return;
       }
 
-      const m = rise / run;
-      const b = y1 - m * x1;
+      const m = (rise / run) || 0;   // || 0 turns -0 into 0
+      const b = (y1 - m * x1) || 0;
       const mFrac = decimalToFraction(m);
-      const mExactHTML = (mFrac && Math.abs(mFrac.n) < 1e9 && mFrac.d < 1e9) ? (mFrac.d === 1 ? String(mFrac.n) : fracHTML(mFrac.n, mFrac.d, true)) : fmtNum(m);
+      const mExactHTML = (mFrac && Math.abs(mFrac.n) < 1e9 && mFrac.d < 1e9) ? (mFrac.d === 1 ? String(mFrac.n) : fracHTML(mFrac.n, mFrac.d, true)) : show(m);
       const bFrac = decimalToFraction(b);
-      const bExactHTML = (bFrac && Math.abs(bFrac.n) < 1e9 && bFrac.d < 1e9) ? (bFrac.d === 1 ? String(bFrac.n) : fracHTML(bFrac.n, bFrac.d, false)) : fmtNum(b);
+      const bExactHTML = (bFrac && Math.abs(bFrac.n) < 1e9 && bFrac.d < 1e9) ? (bFrac.d === 1 ? String(bFrac.n) : fracHTML(bFrac.n, bFrac.d, false)) : show(b);
       const isHorizontal = Math.abs(rise) < EPS;
 
       let lineEqText;
-      if (isHorizontal) { lineEqText = `y = ${fmtNum(y1)}`; }
+      if (isHorizontal) { lineEqText = `y = ${show(y1)}`; }
       else {
         let mPart;
-        if (mFrac && mFrac.d === 1) { if (m === 1) mPart = 'x'; else if (m === -1) mPart = '−x'; else mPart = `${fmtNum(m)}x`; }
+        if (mFrac && mFrac.d === 1) { if (m === 1) mPart = 'x'; else if (m === -1) mPart = '−x'; else mPart = `${show(m)}x`; }
         else {
           if (mFrac && Math.abs(mFrac.n) < 1e9 && mFrac.d < 1e9) {
             const numAbs = Math.abs(mFrac.n);
             mPart = fracHTML(numAbs, mFrac.d, false) + 'x';
             if (mFrac.n < 0) mPart = '−' + mPart;
-          } else mPart = `${fmtNum(m)}x`;
+          } else mPart = `${show(m)}x`;
         }
         let bPart = '';
         if (Math.abs(b) < EPS) bPart = '';
         else {
-          const bAbs = bFrac && bFrac.d === 1 ? fmtNum(Math.abs(b)) : (bFrac && Math.abs(bFrac.n) < 1e9 && bFrac.d < 1e9 ? fracHTML(Math.abs(bFrac.n), bFrac.d, false) : fmtNum(Math.abs(b)));
+          const bAbs = bFrac && bFrac.d === 1 ? show(Math.abs(b)) : (bFrac && Math.abs(bFrac.n) < 1e9 && bFrac.d < 1e9 ? fracHTML(Math.abs(bFrac.n), bFrac.d, false) : show(Math.abs(b)));
           bPart = (b < 0 ? ' − ' : ' + ') + bAbs;
         }
         lineEqText = `y = ${mPart}${bPart}`;
       }
 
-      const plainEq = isHorizontal ? `y = ${fmtNum(y1)}` : `y = ${fmtNum(m)}x ${b < 0 ? '- ' + fmtNum(Math.abs(b)) : '+ ' + fmtNum(b)}`;
+      const plainEq = isHorizontal ? `y = ${show(y1)}` : `y = ${show(m)}x ${b < 0 ? '- ' + show(Math.abs(b)) : '+ ' + show(b)}`;
+
+      const mTex = (mFrac && mFrac.d !== 1 && mFrac.d < 1e6) ? `${mFrac.n < 0 ? '-' : ''}\\dfrac{${Math.abs(mFrac.n)}}{${mFrac.d}}` : show(m);
 
       // Pre-render math for steps and context
-      const step2Math = katex.renderToString(`${fmtNum(y2)} - (${fmtNum(y1)}) = ${fmtNum(rise)}`, { throwOnError: false });
-      const step3Math = katex.renderToString(`${fmtNum(x2)} - (${fmtNum(x1)}) = ${fmtNum(run)}`, { throwOnError: false });
-      const step4Math = katex.renderToString(`\\dfrac{${fmtNum(rise)}}{${fmtNum(run)}} = ${fmtNum(m)}`, { throwOnError: false });
-      const step5Math = katex.renderToString(`${fmtNum(y1)} - (${fmtNum(m)})(${fmtNum(x1)}) = ${fmtNum(b)}`, { throwOnError: false });
-      const step6Math = katex.renderToString(`${lineEqText}`, { throwOnError: false });
-      const step7Math = katex.renderToString(`${fmtNum(m)} \\times ${fmtNum(x2)} + ${fmtNum(b)} = ${fmtNum(m * x2 + b)}`, { throwOnError: false });
+      const step2Math = katex.renderToString(`${show(y2)} - (${show(y1)}) = ${show(rise)}`, { throwOnError: false });
+      const step3Math = katex.renderToString(`${show(x2)} - (${show(x1)}) = ${show(run)}`, { throwOnError: false });
+      const step4Math = katex.renderToString(`\\dfrac{${show(rise)}}{${show(run)}} = ${mTex}`, { throwOnError: false });
+      const step5Math = katex.renderToString(`${show(y1)} - (${show(m)})(${show(x1)}) = ${show(b)}`, { throwOnError: false });
+      const step6Math = lineEqText;
+      const step7Math = katex.renderToString(`(${show(m)})(${show(x2)}) + (${show(b)}) = ${show(m * x2 + b)}`, { throwOnError: false });
 
       const html = `
         <div class="result-label">Slope</div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:.25rem;">
-          <button type="button" class="copy-btn" data-copy="m = ${fmtNum(m)}; ${plainEq}" aria-label="Copy slope and equation">Copy answer</button>
+          <button type="button" class="copy-btn" data-copy="m = ${show(m)}; ${plainEq}" aria-label="Copy slope and equation">Copy answer</button>
         </div>
         <div class="slope-result-value">m = ${mExactHTML}</div>
         ${!Number.isInteger(m) ? `<p style="text-align:center;font-size:0.9375rem;color:#64748b;font-family:'JetBrains Mono',monospace;margin-top:0.35rem;">≈ ${fmtNum(m)}</p>` : ''}
 
         <div class="slope-summary">
-          <div class="slope-summary-unit"><div class="slope-summary-value">${fmtNum(rise)}</div><div class="slope-summary-label">Rise (Δy)</div></div>
-          <div class="slope-summary-unit"><div class="slope-summary-value">${fmtNum(run)}</div><div class="slope-summary-label">Run (Δx)</div></div>
-          <div class="slope-summary-unit"><div class="slope-summary-value">${isHorizontal ? '0 (horizontal)' : (mFrac && mFrac.d === 1 ? fmtNum(m) : (mFrac ? mFrac.n + '/' + mFrac.d : fmtNum(m)))}</div><div class="slope-summary-label">Slope m</div></div>
-          <div class="slope-summary-unit"><div class="slope-summary-value">${bFrac && bFrac.d === 1 ? fmtNum(b) : (bFrac ? bFrac.n + '/' + bFrac.d : fmtNum(b))}</div><div class="slope-summary-label">y-intercept b</div></div>
+          <div class="slope-summary-unit"><div class="slope-summary-value">${show(rise)}</div><div class="slope-summary-label">Rise (Δy)</div></div>
+          <div class="slope-summary-unit"><div class="slope-summary-value">${show(run)}</div><div class="slope-summary-label">Run (Δx)</div></div>
+          <div class="slope-summary-unit"><div class="slope-summary-value">${isHorizontal ? '0 (horizontal)' : (mFrac && mFrac.d === 1 ? show(m) : (mFrac ? mFrac.n + '/' + mFrac.d : show(m)))}</div><div class="slope-summary-label">Slope m</div></div>
+          <div class="slope-summary-unit"><div class="slope-summary-value">${bFrac && bFrac.d === 1 ? show(b) : (bFrac ? bFrac.n + '/' + bFrac.d : show(b))}</div><div class="slope-summary-label">y-intercept b</div></div>
           <div class="slope-summary-unit"><div class="slope-summary-value">${fmtNum(Math.atan(m) * 180 / Math.PI, 4)}°</div><div class="slope-summary-label">Angle with x-axis</div></div>
           <div class="slope-summary-unit"><div class="slope-summary-value">${isHorizontal ? 'Horizontal' : 'Sloped'}</div><div class="slope-summary-label">Type</div></div>
         </div>
@@ -223,8 +233,8 @@
         <div class="graph-canvas-wrap">
           <canvas id="graph-canvas" aria-label="Graph of the line through the two points"></canvas>
           <div class="graph-legend">
-            <span><span class="legend-dot" style="background:#0ea5e9;"></span>Point 1 (${fmtNum(x1)}, ${fmtNum(y1)})</span>
-            <span><span class="legend-dot" style="background:#8b5cf6;"></span>Point 2 (${fmtNum(x2)}, ${fmtNum(y2)})</span>
+            <span><span class="legend-dot" style="background:#0ea5e9;"></span>Point 1 (${show(x1)}, ${show(y1)})</span>
+            <span><span class="legend-dot" style="background:#8b5cf6;"></span>Point 2 (${show(x2)}, ${show(y2)})</span>
             <span><span class="legend-dot" style="background:#10b981;"></span>Line ${lineEqText}</span>
           </div>
         </div>
@@ -232,18 +242,18 @@
         <div class="steps-block">
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
-            <li>Point 1: (${fmtNum(x1)}, ${fmtNum(y1)}), Point 2: (${fmtNum(x2)}, ${fmtNum(y2)}).</li>
+            <li>Point 1: (${show(x1)}, ${show(y1)}), Point 2: (${show(x2)}, ${show(y2)}).</li>
             <li>Rise: y₂ − y₁ = ${step2Math}.</li>
             <li>Run: x₂ − x₁ = ${step3Math}.</li>
             <li>Slope: m = rise / run = ${step4Math}.</li>
             <li>y-intercept: b = y₁ − m·x₁ = ${step5Math}.</li>
             <li>Line equation (slope-intercept form): <strong>${step6Math}</strong>.</li>
-            <li>Substitution check: plug in (${fmtNum(x2)}, ${fmtNum(y2)}): ${step7Math}, expected ${fmtNum(y2)} ${Math.abs(m * x2 + b - y2) < 1e-9 ? '✓' : '⚠'}.</li>
+            <li>Substitution check: plug in (${show(x2)}, ${show(y2)}): ${step7Math}, expected ${show(y2)} ${Math.abs(m * x2 + b - y2) < 1e-9 ? '✓' : '⚠'}.</li>
           </ol>
         </div>
 
         <div class="slope-context">
-          <p>🔹 Slope m = <strong>${fmtNum(m)}</strong>, y-intercept b = <strong>${fmtNum(b)}</strong>.</p>
+          <p>🔹 Slope m = <strong>${show(m)}</strong>, y-intercept b = <strong>${show(b)}</strong>.</p>
           <p>🔹 Line equation: <strong>${lineEqText}</strong>.</p>
           ${isHorizontal ? '<p>🔹 The line is horizontal — slope is exactly 0.</p>' : ''}
           <p>🔹 Angle with the positive x-axis: <strong>${fmtNum(Math.atan(m) * 180 / Math.PI, 4)}°</strong>.</p>
@@ -254,7 +264,7 @@
       showResult(resultPanel, html);
       requestAnimationFrame(() => drawGraph(x1, y1, x2, y2, m, b));
       trackEvent(CALC_NAME, 'calculate');
-      announce('Slope: ' + fmtNum(m));
+      announce('Slope: ' + show(m));
       revealResult();
     }
 
@@ -300,6 +310,7 @@
 
     calcBtn.addEventListener('click', calculate);
     bindEnterKey(section, calcBtn);
+    FractionInput.bindKeys(document.getElementById('frac-keys'), [x1El, y1El, x2El, y2El]);
     resetBtn.addEventListener('click', () => { [x1El, y1El, x2El, y2El].forEach(el => { el.value = ''; }); renderPreview(); clearAllErrors(section); hideResult(resultPanel); trackEvent(CALC_NAME, 'reset'); });
 
     let resizeTimer;

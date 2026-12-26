@@ -38,9 +38,12 @@
     let mode = 'ke';
 
     /* ============ Unit conversions ============ */
-    const MASS_TO_KG = { kg: 1, g: 0.001 };
-    const VEL_TO_MS  = { ms: 1, kmh: 1000 / 3600 };
-    const KE_TO_J    = { J: 1, kJ: 1000 };
+    const MASS_TO_KG = { kg: 1, g: 0.001, lb: 0.45359237 };
+    const VEL_TO_MS  = { ms: 1, kmh: 1000 / 3600, mph: 0.44704, fts: 0.3048 };
+    const KE_TO_J    = { J: 1, kJ: 1000, ftlbf: 1.3558179483314004 };
+    const VEL_LABEL  = { ms: 'm/s', kmh: 'km/h', mph: 'mph', fts: 'ft/s' };
+    const KE_LABEL   = { J: 'J', kJ: 'kJ', ftlbf: 'ft·lbf' };
+    const KE_TEX     = { J: '\\text{J}', kJ: '\\text{kJ}', ftlbf: '\\text{ft}\\cdot\\text{lbf}' };
 
     function massToKg(v, u) { return v * MASS_TO_KG[u]; }
     function velToMs(v, u) { return v * VEL_TO_MS[u]; }
@@ -131,8 +134,8 @@
         const mKg = massToKg(m, keMassUnit.value);
         const vMs = velToMs(v, keVelUnit.value);
         const j = 0.5 * mKg * vMs * vMs;
-        const shown = keOut.value === 'J' ? j : j / 1000;
-        previewEl.innerHTML = `Preview: KE = <span style="color:#0b1220;">${smartFmt(shown)} ${keOut.value}</span>`;
+        const shown = j / KE_TO_J[keOut.value];
+        previewEl.innerHTML = `Preview: KE = <span style="color:#0b1220;">${smartFmt(shown)} ${KE_LABEL[keOut.value]}</span>`;
       } else if (mode === 'mass') {
         const keRaw = mKE.value.trim(), vRaw = mVel.value.trim();
         if (!keRaw && !vRaw) { previewEl.innerHTML = 'Preview: enter kinetic energy and velocity'; return; }
@@ -143,7 +146,7 @@
         if (vMs === 0) { previewEl.innerHTML = 'Preview: velocity must be non-zero (division by zero)'; return; }
         const j = keToJ(k, mKEUnit.value);
         const mKg = (2 * j) / (vMs * vMs);
-        const shown = mOut.value === 'kg' ? mKg : mKg * 1000;
+        const shown = mKg / MASS_TO_KG[mOut.value];
         previewEl.innerHTML = `Preview: m = <span style="color:#0b1220;">${smartFmt(shown)} ${mOut.value}</span>`;
       } else {
         const keRaw = vKE.value.trim(), mRaw = vMass.value.trim();
@@ -157,8 +160,8 @@
         const v2 = (2 * j) / mKg;
         if (v2 < 0) { previewEl.innerHTML = 'Preview: negative under the root — check inputs'; return; }
         const vMs = Math.sqrt(v2);
-        const shown = vOut.value === 'ms' ? vMs : vMs * 3.6;
-        const unit = vOut.value === 'ms' ? 'm/s' : 'km/h';
+        const shown = vMs / VEL_TO_MS[vOut.value];
+        const unit = VEL_LABEL[vOut.value];
         previewEl.innerHTML = `Preview: v = <span style="color:#0b1220;">${smartFmt(shown)} ${unit}</span>`;
       }
     }
@@ -193,8 +196,8 @@
       const vMs = velToMs(v, keVelUnit.value);
       const j = 0.5 * mKg * vMs * vMs;
       const kJ = j / 1000;
-      const outUnit = keOut.value;
-      const shown = outUnit === 'J' ? j : kJ;
+      const outUnit = KE_LABEL[keOut.value];
+      const shown = j / KE_TO_J[keOut.value];
 
       const scale = keScale(j);
       const comp = keComparison(j);
@@ -228,7 +231,7 @@
 
         <div class="cgpa-summary">
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(m, 4)}</div><div class="cgpa-summary-label">m (${keMassUnit.value})</div></div>
-          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(v, 4)}</div><div class="cgpa-summary-label">v (${keVelUnit.value})</div></div>
+          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(v, 4)}</div><div class="cgpa-summary-label">v (${VEL_LABEL[keVelUnit.value]})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(shown)}</div><div class="cgpa-summary-label">KE (${outUnit})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(vMsAbs)}</div><div class="cgpa-summary-label">v (m/s)</div></div>
         </div>
@@ -237,7 +240,7 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: \\( \\text{KE} = \\dfrac{1}{2} \\times m \\times v^{2} \\).</li>
-            <li>Convert to SI: \\( m = ${fmtNum(m, 4)} ${keMassUnit.value} = ${smartFmt(mKg)} \\text{kg} ;\\; v = ${fmtNum(v, 4)} ${keVelUnit.value} = ${smartFmt(vMsAbs)} \\,\\text{m/s} \\).</li>
+            <li>Convert to SI: \\( m = ${fmtNum(m, 4)} \\,\\text{${keMassUnit.value}} = ${smartFmt(mKg)} \\text{kg} ;\\; v = ${fmtNum(v, 4)} \\,\\text{${VEL_LABEL[keVelUnit.value]}} = ${smartFmt(vMsAbs)} \\,\\text{m/s} \\).</li>
             <li>Square the velocity: \\( v^{2} = \\left(${smartFmt(vMsAbs)}\\right)^{2} = \\mathbf{\\dfrac{${smartFmt(vMsAbs * vMsAbs)} m^{2}}{s^{2}}} \\).</li>
             <li>Compute KE: \\( 0.5 \\times ${smartFmt(mKg)} \\times ${smartFmt(vMsAbs * vMsAbs)} = \\mathbf{${smartFmt(j)} J} \\).</li>
             <li>In kJ: ${smartFmt(j)} / 1000 = <strong>${smartFmt(kJ)} kJ</strong>.</li>
@@ -271,7 +274,7 @@
       const mKg = (2 * j) / (vMsAbs * vMsAbs);
       const mG = mKg * 1000;
       const outUnit = mOut.value;
-      const shown = outUnit === 'kg' ? mKg : mG;
+      const shown = mKg / MASS_TO_KG[outUnit];
 
       let ctx = [];
       ctx.push(`🔹 Mass: <strong>${smartFmt(shown)} ${outUnit}</strong> (= ${smartFmt(mKg)} kg · ${smartFmt(mG)} g).`);
@@ -291,8 +294,8 @@
         </div>
 
         <div class="cgpa-summary">
-          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(k, 4)}</div><div class="cgpa-summary-label">KE (${mKEUnit.value})</div></div>
-          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(v, 4)}</div><div class="cgpa-summary-label">v (${mVelUnit.value})</div></div>
+          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(k, 4)}</div><div class="cgpa-summary-label">KE (${KE_LABEL[mKEUnit.value]})</div></div>
+          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(v, 4)}</div><div class="cgpa-summary-label">v (${VEL_LABEL[mVelUnit.value]})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(shown)}</div><div class="cgpa-summary-label">m (${outUnit})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(mKg)}</div><div class="cgpa-summary-label">m (kg)</div></div>
         </div>
@@ -301,7 +304,7 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: KE = ½mv² → m = 2 × KE / v².</li>
-            <li>Convert to SI: \\( \\text{KE} = ${fmtNum(k, 4)} ${mKEUnit.value} = ${smartFmt(j)} J ;\\; v = ${fmtNum(v, 4)} ${mVelUnit.value} = ${smartFmt(vMsAbs)} \\,\\text{m/s} \\).</li>
+            <li>Convert to SI: \\( \\text{KE} = ${fmtNum(k, 4)} \\,${KE_TEX[mKEUnit.value]} = ${smartFmt(j)} J ;\\; v = ${fmtNum(v, 4)} \\,\\text{${VEL_LABEL[mVelUnit.value]}} = ${smartFmt(vMsAbs)} \\,\\text{m/s} \\).</li>
             <li>Square the velocity: \\( v^{2} = \\left(${smartFmt(vMsAbs)}\\right)^{2} = \\mathbf{\\dfrac{${smartFmt(vMsAbs * vMsAbs)} m^{2}}{s^{2}}} \\).</li>
             <li>Mass in kg: \\( \\dfrac{2 \\times ${smartFmt(j)}}{${smartFmt(vMsAbs * vMsAbs)}} = \\mathbf{${smartFmt(mKg)} \\text{kg}} \\).</li>
             <li>In g: \\( ${smartFmt(mKg)} \\times 1000 = \\mathbf{${smartFmt(mG)} g} \\).</li>
@@ -334,9 +337,8 @@
       if (v2 < 0) { showError(vKE, 'Negative value under the root — check inputs.'); trackEvent(CALC_NAME, 'invalid_input'); return; }
       const vMs = Math.sqrt(v2);
       const vKmh = vMs * 3.6;
-      const outUnit = vOut.value;
-      const shown = outUnit === 'ms' ? vMs : vKmh;
-      const shownUnit = outUnit === 'ms' ? 'm/s' : 'km/h';
+      const shown = vMs / VEL_TO_MS[vOut.value];
+      const shownUnit = VEL_LABEL[vOut.value];
 
       let ctx = [];
       ctx.push(`🔹 Velocity: <strong>${smartFmt(shown)} ${shownUnit}</strong> (= ${smartFmt(vMs)} m/s · ${smartFmt(vKmh)} km/h).`);
@@ -357,7 +359,7 @@
         </div>
 
         <div class="cgpa-summary">
-          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(k, 4)}</div><div class="cgpa-summary-label">KE (${vKEUnit.value})</div></div>
+          <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(k, 4)}</div><div class="cgpa-summary-label">KE (${KE_LABEL[vKEUnit.value]})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${fmtNum(m, 4)}</div><div class="cgpa-summary-label">m (${vMassUnit.value})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(shown)}</div><div class="cgpa-summary-label">v (${shownUnit})</div></div>
           <div class="cgpa-summary-unit"><div class="cgpa-summary-value">${smartFmt(vMs)}</div><div class="cgpa-summary-label">v (m/s)</div></div>
@@ -367,7 +369,7 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: KE = ½mv² → v = √(2 × KE / m).</li>
-            <li>Convert to SI: \\( \\text{KE} = ${fmtNum(k, 4)} ${vKEUnit.value} = ${smartFmt(j)} J ;\\; m = ${fmtNum(m, 4)} ${vMassUnit.value} = ${smartFmt(mKg)} \\text{kg} \\).</li>
+            <li>Convert to SI: \\( \\text{KE} = ${fmtNum(k, 4)} \\,${KE_TEX[vKEUnit.value]} = ${smartFmt(j)} J ;\\; m = ${fmtNum(m, 4)} \\,\\text{${vMassUnit.value}} = ${smartFmt(mKg)} \\text{kg} \\).</li>
             <li>Compute 2 × KE / m: (2 × ${smartFmt(j)}) / ${smartFmt(mKg)} = <strong>${smartFmt(v2)} m²/s²</strong>.</li>
             <li>Take the square root: \\( v = \\sqrt{${smartFmt(v2)}} = \\mathbf{${smartFmt(vMs)} \\,\\text{m/s}} \\).</li>
             <li>In km/h: \\( ${smartFmt(vMs)} \\times 3.6 = \\mathbf{${smartFmt(vKmh)} \\,\\text{km/h}} \\).</li>

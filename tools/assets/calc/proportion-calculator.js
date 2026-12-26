@@ -1,7 +1,7 @@
 /* proportion-calculator: calculator script moved out of the page (tools redesign, Dec 2026) */
 (function () {
     'use strict';
-    const { trackEvent, bindEnterKey, attachCopyButton, parseNum, gcd,
+    const { trackEvent, bindEnterKey, attachCopyButton,
             showError, clearAllErrors, showResult, hideResult } = ToolsCommon;
     const CALC_NAME = 'proportion-calculator';
 
@@ -32,17 +32,24 @@
 
       return {
         aRaw, bRaw, cRaw, xRaw,
-        a: parseNum(aRaw),
-        b: parseNum(bRaw),
-        c: parseNum(cRaw),
-        x: parseNum(xRaw),
+        a: FractionInput.parse(aRaw),
+        b: FractionInput.parse(bRaw),
+        c: FractionInput.parse(cRaw),
+        x: FractionInput.parse(xRaw),
         blank,
         blanks,
         filledCount: 4 - blanks
       };
     }
 
+    /* True when a value was typed as a fraction, so the working is shown in fractions too. */
+    let asFractions = false;
+
     function fmtNumber(n) {
+      return (asFractions && FractionInput.text(n)) || fmtDecimal(n);
+    }
+
+    function fmtDecimal(n) {
       if (!Number.isFinite(n)) return '—';
       if (Number.isInteger(n)) return String(n);
       let s = n.toFixed(6).replace(/0+$/, '');
@@ -55,19 +62,19 @@
       return n / d;
     }
 
+    /* Lowest whole-number terms, also for decimals and fractions (0.5 : 3 gives 1 : 6). */
     function simplifyRatio(n, d) {
       if (d === 0) return null;
-      if (n === 0) return { n: 0, d: 1 };
-      const g = gcd(Math.abs(n), Math.abs(d)) || 1;
-      let sn = n / g, sd = d / g;
-      if (sd < 0) { sn = -sn; sd = -sd; }
-      return { n: sn, d: sd };
+      const f = FractionInput.toFraction(n / d);
+      if (f) return f;
+      return { n: fmtDecimal(n), d: fmtDecimal(d) };
     }
 
     /* ---------- Main ---------- */
     function calculate() {
       clearAllErrors(section);
       const r = readAll();
+      asFractions = [r.aRaw, r.bRaw, r.cRaw, r.xRaw].some(FractionInput.isFraction);
 
       /* Case 0 — all four blank */
       if (r.blanks === 4) {
@@ -105,10 +112,10 @@
 
       // Validate non-blank fields are numeric
       let invalid = false;
-      if (present.a !== null && !Number.isFinite(present.a)) { showError(aEl, 'Enter a valid number.'); invalid = true; }
-      if (present.b !== null && !Number.isFinite(present.b)) { showError(bEl, 'Enter a valid number.'); invalid = true; }
-      if (present.c !== null && !Number.isFinite(present.c)) { showError(cEl, 'Enter a valid number.'); invalid = true; }
-      if (present.x !== null && !Number.isFinite(present.x)) { showError(xEl, 'Enter a valid number.'); invalid = true; }
+      if (present.a !== null && !Number.isFinite(present.a)) { showError(aEl, 'Enter a number or a fraction such as 1/2.'); invalid = true; }
+      if (present.b !== null && !Number.isFinite(present.b)) { showError(bEl, 'Enter a number or a fraction such as 1/2.'); invalid = true; }
+      if (present.c !== null && !Number.isFinite(present.c)) { showError(cEl, 'Enter a number or a fraction such as 1/2.'); invalid = true; }
+      if (present.x !== null && !Number.isFinite(present.x)) { showError(xEl, 'Enter a number or a fraction such as 1/2.'); invalid = true; }
       if (invalid) { trackEvent(CALC_NAME, 'invalid_input'); return; }
 
       let solvedValue;
@@ -158,6 +165,11 @@
       const cDisp = fmtNumber(present.c);
       const xDisp = fmtNumber(present.x);
 
+      // Exact fraction next to a decimal answer, or the decimal next to a fraction
+      const exact = FractionInput.toFraction(solvedValue);
+      const otherForm = (!exact || exact.d === 1 || exact.d > 10000) ? ''
+        : asFractions ? '≈ ' + fmtDecimal(solvedValue) : 'Exact fraction: ' + exact.n + '/' + exact.d;
+
       // Simplify both ratios for the check
       const simp1 = simplifyRatio(present.a, present.b);
       const simp2 = simplifyRatio(present.c, present.x);
@@ -171,6 +183,7 @@
       const html = `
         <div class="result-label">Solved Value</div>
         <div class="prop-result-value">${solvedName} = ${fmtNumber(solvedValue)}</div>
+        ${otherForm ? `<p style="text-align:center;font-size:0.9375rem;color:#475569;margin-top:0.35rem;">${otherForm}</p>` : ''}
 
         <div class="prop-summary">
           <div class="prop-summary-unit">
@@ -182,11 +195,11 @@
             <div class="prop-summary-label">Second ratio</div>
           </div>
           <div class="prop-summary-unit">
-            <div class="prop-summary-value">${fmtNumber(dec1)}</div>
+            <div class="prop-summary-value">${fmtDecimal(dec1)}</div>
             <div class="prop-summary-label">Decimal 1</div>
           </div>
           <div class="prop-summary-unit">
-            <div class="prop-summary-value">${fmtNumber(dec2)}</div>
+            <div class="prop-summary-value">${fmtDecimal(dec2)}</div>
             <div class="prop-summary-label">Decimal 2</div>
           </div>
           <div class="prop-summary-unit">
@@ -220,7 +233,7 @@
     function verifyProportion(r) {
       if (!Number.isFinite(r.a) || !Number.isFinite(r.b) ||
           !Number.isFinite(r.c) || !Number.isFinite(r.x)) {
-        showError(aEl, 'All four fields must be valid numbers to verify.');
+        showError(aEl, 'All four fields must be numbers or fractions to verify.');
         trackEvent(CALC_NAME, 'invalid_input');
         return;
       }
@@ -260,11 +273,11 @@
             <div class="prop-summary-label">= Right</div>
           </div>
           <div class="prop-summary-unit">
-            <div class="prop-summary-value">${fmtNumber(dec1)}</div>
+            <div class="prop-summary-value">${fmtDecimal(dec1)}</div>
             <div class="prop-summary-label">a ÷ b</div>
           </div>
           <div class="prop-summary-unit">
-            <div class="prop-summary-value">${fmtNumber(dec2)}</div>
+            <div class="prop-summary-value">${fmtDecimal(dec2)}</div>
             <div class="prop-summary-label">c ÷ x</div>
           </div>
         </div>
@@ -283,7 +296,7 @@
         <div class="prop-context">
           <p>🔹 Ratio 1 simplified: <strong>${simp1 ? simp1.n + ' : ' + simp1.d : '—'}</strong>.</p>
           <p>🔹 Ratio 2 simplified: <strong>${simp2 ? simp2.n + ' : ' + simp2.d : '—'}</strong>.</p>
-          <p>🔹 Decimal values: ${fmtNumber(dec1)} and ${fmtNumber(dec2)}. ${Math.abs(dec1 - dec2) < 1e-9 ? 'They match.' : 'They differ.'}</p>
+          <p>🔹 Decimal values: ${fmtDecimal(dec1)} and ${fmtDecimal(dec2)}. ${Math.abs(dec1 - dec2) < 1e-9 ? 'They match.' : 'They differ.'}</p>
         </div>
       `;
 
@@ -293,6 +306,8 @@
     }
 
     /* ---------- Steps builder for the solve case ---------- */
+    /* A fraction before a letter needs brackets: (1/2)x, not 1/2x. */
+    function coefficient(text) { return text.includes('/') ? `(${text})` : text; }
     function buildSteps(unknown, p) {
       const a = fmtNumber(p.a), b = fmtNumber(p.b), c = fmtNumber(p.c), x = fmtNumber(p.x);
 
@@ -301,7 +316,7 @@
           <ol>
             <li>Proportion: a : b = c : x, with a = ${a}, b = ${b}, c = ${c}.</li>
             <li>Cross-multiply: ${a} × x = ${b} × ${c}.</li>
-            <li>Simplify the right side: ${a}x = ${fmtNumber(p.b * p.c)}.</li>
+            <li>Simplify the right side: ${coefficient(a)}x = ${fmtNumber(p.b * p.c)}.</li>
             <li>Divide both sides by ${a}: x = ${fmtNumber(p.b * p.c)} ÷ ${a}.</li>
             <li><strong>x = ${x}</strong></li>
           </ol>
@@ -312,7 +327,7 @@
           <ol>
             <li>Proportion: a : b = c : x, with b = ${b}, c = ${c}, x = ${x}.</li>
             <li>Cross-multiply: a × ${x} = ${b} × ${c}.</li>
-            <li>Simplify the right side: ${x}a = ${fmtNumber(p.b * p.c)}.</li>
+            <li>Simplify the right side: ${coefficient(x)}a = ${fmtNumber(p.b * p.c)}.</li>
             <li>Divide both sides by ${x}: a = ${fmtNumber(p.b * p.c)} ÷ ${x}.</li>
             <li><strong>a = ${a}</strong></li>
           </ol>
@@ -323,7 +338,7 @@
           <ol>
             <li>Proportion: a : b = c : x, with a = ${a}, c = ${c}, x = ${x}.</li>
             <li>Cross-multiply: ${a} × ${x} = b × ${c}.</li>
-            <li>Simplify the left side: ${fmtNumber(p.a * p.x)} = ${c}b.</li>
+            <li>Simplify the left side: ${fmtNumber(p.a * p.x)} = ${coefficient(c)}b.</li>
             <li>Divide both sides by ${c}: b = ${fmtNumber(p.a * p.x)} ÷ ${c}.</li>
             <li><strong>b = ${b}</strong></li>
           </ol>
@@ -334,7 +349,7 @@
         <ol>
           <li>Proportion: a : b = c : x, with a = ${a}, b = ${b}, x = ${x}.</li>
           <li>Cross-multiply: ${a} × ${x} = ${b} × c.</li>
-          <li>Simplify the left side: ${fmtNumber(p.a * p.x)} = ${b}c.</li>
+          <li>Simplify the left side: ${fmtNumber(p.a * p.x)} = ${coefficient(b)}c.</li>
           <li>Divide both sides by ${b}: c = ${fmtNumber(p.a * p.x)} ÷ ${b}.</li>
           <li><strong>c = ${c}</strong></li>
         </ol>
@@ -344,6 +359,7 @@
     /* ---------- Wiring ---------- */
     calcBtn.addEventListener('click', calculate);
     bindEnterKey(section, calcBtn);
+    FractionInput.bindKeys(document.getElementById('frac-keys'), [aEl, bEl, cEl, xEl]);
 
     resetBtn.addEventListener('click', () => {
       [aEl, bEl, cEl, xEl].forEach(el => { el.value = ''; });
