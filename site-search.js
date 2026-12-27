@@ -89,7 +89,9 @@
       slot.appendChild(b);
     });
 
-    document.querySelectorAll('[data-site-search]').forEach(function (el) {
+    // Header search buttons (data-search-open) use this window too, unless the page has its own box run by js/hira.js
+    var ownBox = document.getElementById('site-search') && document.getElementById('pf-search');
+    document.querySelectorAll(ownBox ? '[data-site-search]' : '[data-site-search], [data-search-open]').forEach(function (el) {
       el.addEventListener('click', function () { open(el); });
     });
 
