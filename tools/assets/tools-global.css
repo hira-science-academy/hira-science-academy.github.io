@@ -171,9 +171,12 @@ body.tu-page {
 .tu-rail { display: none; }
 @media (min-width: 1200px) {
   .tu-rail { display: block; position: absolute; top: 0; width: 160px; min-height: 600px; }
-  .tu-rail--right { left: calc(50% + 24rem + 24px); }
+  .tu-rail--right { left: calc(50% + 24rem + 24px); bottom: 0; }
+  /* only the right rail follows the page: one sticky ad at a time */
+  .tu-rail--right > div { position: sticky; top: calc(var(--header-h, 68px) + 16px); }
   .tu-rail--left { right: calc(50% + 24rem + 24px); }
   .tu-rail .tu-ad { min-height: 600px; border-top: 0; }
+  .tu-rail .tu-ad ins.adsbygoogle { min-width: 0; width: 100%; } /* ad fits the 160px rail, never cut off */
   .tu-rail-wide { display: none; }
 }
 @media (min-width: 1440px) {
@@ -224,6 +227,8 @@ body.tu-page {
 .tu-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .tu-page [hidden] { display: none !important; }
 .tu-page mjx-container[display="true"], .tu-page .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+/* Where the sticky side ad shows, the back-to-top button sits above the WhatsApp button, never on the ad */
+@media (min-width: 1200px) { .tu-page .to-top { right: auto; left: 12px; bottom: 82px; } }
 @media print { .tu-ad, .tu-rail, .tu-page .site-header, .tu-page .site-footer, .tu-page .float-wa, .tu-page .to-top, .tool-hero .breadcrumb { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .tu-page *, .tu-page *::before, .tu-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
@@ -416,10 +421,10 @@ body.tu-page {
 .tu-legacy .ad-label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tu-muted, #64748b); text-align: center; }
 /* wide tables (e.g. truth tables with many variables) scroll inside their box instead of widening the page */
 .tu-legacy table.truth-table { display: block; max-width: 100%; overflow-x: auto; }
-/* PDF tools: same column widths as before so the side ads (outside the column, not sticky) fit beside it */
+/* PDF tools: same column widths as before so the side ads (outside the column) that follow the page down fit beside it */
 .tu-wrap.tu-legacy.pdf-main { position: relative; max-width: 48rem; }
 .tu-wrap.tu-legacy.pdf-main--wide { max-width: 64rem; }
-.tu-legacy .pdf-side-inner { position: static; }
+.tu-legacy .pdf-side-inner { position: sticky; top: calc(var(--header-h, 68px) + 16px); }
 /* KaTeX's hidden MathML copy is absolutely positioned: keep it inside horizontal scroll boxes */
 .tu-wrap .overflow-x-auto { position: relative; }
 
