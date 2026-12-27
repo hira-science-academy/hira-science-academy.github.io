@@ -76,6 +76,7 @@
     ['force-calculator', 'Force Calculator (F = ma)', 'physics', '', 'atom', 'force f=ma newton mass acceleration', 'Force from mass and acceleration.'],
     ['speed-distance-time-calculator', 'Speed, Distance & Time Calculator', 'physics', '', 'atom', 'speed distance time velocity', 'Find any one when the other two are known.'],
     ['acceleration-calculator', 'Acceleration Calculator', 'physics', '', 'atom', 'acceleration velocity change time', 'Acceleration from change in velocity.'],
+    ['suvat-calculator', 'SUVAT Calculator', 'physics', '', 'atom', 'suvat equations of motion kinematics displacement velocity acceleration time', 'Any three of s, u, v, a, t give the other two.'],
     ['density-calculator', 'Density Calculator', 'physics', '', 'atom', 'density mass volume rho', 'Density, mass or volume.'],
     ['pressure-calculator', 'Pressure Calculator', 'physics', '', 'atom', 'pressure force area pascal', 'Pressure, force or area with units.'],
     ['work-calculator', 'Work Calculator', 'physics', '', 'atom', 'work force displacement joule angle', 'Mechanical work from force and displacement.'],
