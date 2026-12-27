@@ -1,5 +1,5 @@
 'use strict';
-/* InPage (legacy Urdu) text to Unicode Urdu. Pure functions, no page code; runs in the browser and in Node.
+/* InPage (legacy Urdu) text to Unicode Urdu, and Unicode Urdu back to InPage text. Pure functions, no page code; runs in the browser and in Node.
    InPage 2.x writes each Urdu character as two bytes: 0x04 and a code. On the Windows clipboard the code byte
    becomes the character that the active Windows code page (1252 or 1256) gives it, so both are read here. */
 (function (root) {
@@ -28,12 +28,14 @@
     'A0 60C A2 A3 A4 A5 A6 A7 A8 A9 6BE AB AC AD AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 61B BB BC BD BE 61F ' +
     '6C1 621 622 623 624 625 626 627 628 629 62A 62B 62C 62D 62E 62F 630 631 632 633 634 635 636 D7 637 638 639 63A 640 641 642 643 ' +
     'E0 644 E2 645 646 647 648 E7 E8 E9 EA EB 649 64A EE EF 64B 64C 64D 64E F4 64F 650 F7 651 F9 652 FB FC 200E 200F 6D2';
-  var BYTE = Object.create(null), W1252 = Object.create(null), C1256 = [];
+  var BYTE = Object.create(null), W1252 = Object.create(null), C1256 = [], C1252 = [];
   for (var n0 = 0; n0 < 256; n0++) { BYTE[String.fromCharCode(n0)] = n0; W1252[String.fromCharCode(n0)] = n0; }
-  P1252.split(' ').forEach(function (h, k) { var c = String.fromCharCode(parseInt(h, 16)); BYTE[c] = W1252[c] = 0x80 + k; });
+  P1252.split(' ').forEach(function (h, k) { var c = String.fromCharCode(parseInt(h, 16)); BYTE[c] = W1252[c] = 0x80 + k; C1252[k] = c; });
+  for (n0 = 0xA0; n0 < 256; n0++) C1252[n0 - 0x80] = String.fromCharCode(n0);
   P1256.split(' ').forEach(function (h, k) { var c = String.fromCharCode(parseInt(h, 16)); C1256[k] = c; if (BYTE[c] === undefined) BYTE[c] = 0x80 + k; });
 
   var LETTER = '[\u0620-\u063A\u0641-\u064A\u0671-\u06D3\u06D5]', VOWEL = '[\u064B-\u065F\u0670]';
+  var JOINS = new RegExp('^' + VOWEL + '*' + LETTER);
   function rx(s) { return new RegExp(s, 'g'); }
   function isArabic(c) { return c >= '\u0600' && c <= '\u06FF'; }
 
@@ -71,7 +73,7 @@
       .replace(rx('\u06BA(?=' + LETTER + ')'), '\u06BA ');
     if (o.fixNumbers !== false) {
       /* InPage keeps numbers in the order they are drawn from the right: 6202 for 2026 */
-      t = t.replace(/[\u06F0-\u06F9]+(?:[\/.,:\-+][\u06F0-\u06F9]+)*/g, function (n) { return n.split('').reverse().join(''); });
+      t = t.replace(NUMBER, function (n) { return n.split('').reverse().join(''); });
       t = t.replace(/([\u06F0-\u06F9]+)[ ]?\u0601/g, '\u0601$1');      /* the year sign comes first in Unicode */
     }
     return t;
@@ -144,6 +146,78 @@
     return r;
   }
 
-  var api = { convert: convert, detect: detect, MAP: MAP };
+  /* ---------- Unicode to InPage ---------- */
+  /* Unicode character -> code byte, turned round from MAP. Where MAP has two codes for one character, the usual one is named here. */
+  var CODE = Object.create(null);
+  Object.keys(MAP).forEach(function (b) { if (MAP[b] && CODE[MAP[b]] === undefined) CODE[MAP[b]] = +b; });
+  [[0x651, 0xAD], [0x654, 0xBF], [0x655, 0xC3], [0x657, 0xBE], [0x60C, 0xED], [0x614, 0xCF], [0x2F, 0xDF]]
+    .forEach(function (p) { CODE[String.fromCharCode(p[0])] = p[1]; });
+  /* letters that InPage writes as a letter and a mark */
+  var PAIR = { '\u0622': [0x81, 0xB3], '\u0623': [0x81, 0xBF], '\u0625': [0x81, 0xC3], '\u0624': [0xA2, 0xBF],
+    '\u0626': [0xA4, 0xBF], '\u06C2': [0xA6, 0xBF], '\u06D3': [0xA5, 0xBF] };
+  /* Arabic keyboard letters and signs -> the ones that InPage has */
+  var URDU = { '\u064A': '\u06CC', '\u0649': '\u06CC', '\u0643': '\u06A9', '\u0647': '\u06C1', '\u06D5': '\u06C1',
+    '\u06C0': '\u06C2', '\u0629': '\u06C3', '\u066A': '%', '\u066B': '.', '\u066C': ',', '\u00A0': ' ' };
+  var NUMBER = /[\u06F0-\u06F9]+(?:[\/.,:\-+][\u06F0-\u06F9]+)*/g;
+
+  /* For every position: is a sign, space or digit here part of an English phrase? It follows the letter before it
+     (an opening bracket follows the letter after it), or the other side at the start or end of a line. */
+  function englishSpots(s) {
+    var n = s.length, before = [], after = [], spots = [], i, last;
+    function side(c, old) { return c === '\n' ? 0 : /[A-Za-z\u00C0-\u024F]/.test(c) ? 1 : /[\u0620-\u065F\u066E-\u06D5\u06FA-\u06FF]/.test(c) ? 2 : old; }
+    for (i = 0, last = 0; i < n; i++) { before[i] = last; last = side(s.charAt(i), last); }
+    for (i = n - 1, last = 0; i >= 0; i--) { after[i] = last; last = side(s.charAt(i), last); }
+    for (i = 0; i < n; i++) spots[i] = (/[(\[]/.test(s.charAt(i)) ? after[i] || before[i] : before[i] || after[i]) === 1;
+    return spots;
+  }
+
+  function toInpage(input, o) {
+    o = o || {};
+    var s = String(input).replace(/\r\n?/g, '\n'), r = { kind: 'inpage-out', text: '', lost: {}, bad: 0 };
+    if (s.indexOf(MARK) !== -1 || detect(s) === 'inpage') { r.kind = 'inpage'; return r; }
+    s = s.replace(/[\uFB50-\uFDFF\uFE70-\uFEFC]/g, function (c) { return CODE[c] !== undefined || !c.normalize ? c : c.normalize('NFKC'); });
+    if (s.normalize) s = s.normalize('NFC');
+    s = s.replace(/[\u064A\u0649\u0643\u0647\u06D5\u06C0\u0629\u066A-\u066C\u00A0]/g, function (c) { return URDU[c]; });
+    /* InPage has no "do not join" sign: a space does that job, except after a letter that never joins */
+    s = s.replace(/([\u0600-\u06FF])\u200C(?=[\u0600-\u06FF])/g, function (m, c) { return /[\u0622-\u0625\u0627\u062F-\u0632\u0648\u0688\u0691\u0698\u06BA\u06D2\u06D3]/.test(c) ? c : c + ' '; })
+      .replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '');
+    if (!/[\u0620-\u064A\u066E-\u06D3]/.test(s)) { r.kind = 'none'; return r; }
+    s = clean(s, { noKashida: o.noKashida, noVowels: o.noVowels });
+
+    var eng = englishSpots(s), t = '';
+    for (var k = 0; k < s.length; k++) {
+      var c0 = s.charAt(k), d = c0.charCodeAt(0);
+      d = d >= 0x660 && d <= 0x669 ? d - 0x660 : d >= 0x6F0 && d <= 0x6F9 ? d - 0x6F0 : d >= 0x30 && d <= 0x39 && !eng[k] ? d - 0x30 : -1;
+      t += d < 0 ? c0 : o.englishDigits ? String(d) : String.fromCharCode(0x6F0 + d);
+    }
+    if (o.fixNumbers !== false) {
+      /* InPage has the year sign after its number, and the number itself from the right. The length stays the same. */
+      t = t.replace(/\u0601([\u06F0-\u06F9]+)/g, '$1\u0601').replace(NUMBER, function (n) { return n.split('').reverse().join(''); });
+    }
+
+    var page = String(o.codePage) === '1256' ? C1256 : C1252, out = '';
+    function put(b) { out += MARK + (b < 0x80 ? String.fromCharCode(b) : page[b - 0x80]); }
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i), next = t.slice(i + 1, i + 12);
+      if (c === '\n' || c === '\t') { out += c; continue; }
+      if (c < '\u0080') {
+        if (eng[i] || /[A-Za-z0-9]/.test(c)) { out += c; continue; }
+        if (c === '?') c = '\u061F'; else if (c === ';') c = '\u061B';
+        if (CODE[c] !== undefined) put(CODE[c]); else out += c;
+        continue;
+      }
+      /* InPage joins a plain hamza to the next letter; before waw that would read as waw with hamza */
+      if (c === '\u0626' && JOINS.test(next) && !/^[\u064B-\u065F\u0670]*[\u0648\u0624]/.test(next)) { put(0xA3); continue; }
+      if (PAIR[c]) { PAIR[c].forEach(put); continue; }
+      if (CODE[c] !== undefined) { put(CODE[c]); continue; }
+      if (!isArabic(c) && page.indexOf(c) !== -1) { out += c; continue; }
+      if (c >= '\uD800' && c <= '\uDBFF' && i + 1 < t.length) c += t.charAt(++i);
+      r.lost[c] = (r.lost[c] || 0) + 1; r.bad++; out += '?';
+    }
+    r.text = out;
+    return r;
+  }
+
+  var api = { convert: convert, toInpage: toInpage, detect: detect, MAP: MAP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.InpageConvert = api;
 })(typeof self !== 'undefined' ? self : this);
