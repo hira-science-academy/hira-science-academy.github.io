@@ -587,7 +587,7 @@
   /* ---------- Events ---------- */
   fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); }));
   ['dragleave', 'dragend'].forEach((t) => dropzone.addEventListener(t, () => dropzone.classList.remove('is-drag')));
   dropzone.addEventListener('drop', (e) => {
@@ -602,7 +602,7 @@
     state.items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
     hideResult(resultPanel); render();
   });
-  clearBtn.addEventListener('click', () => { clearAll(); trackEvent(CALC_NAME, 'reset'); dropzone.focus(); });
+  clearBtn.addEventListener('click', () => { clearAll(); trackEvent(CALC_NAME, 'reset'); ($('pick-btn') || dropzone).focus(); });
   createBtn.addEventListener('click', createPdf);
   [pageSizeEl, orientEl, marginEl, qualityEl].forEach((el) => el.addEventListener('change', () => { updateOptionUi(); hideResult(resultPanel); }));
 

@@ -364,7 +364,7 @@
     state.run++; state.running = false; clearAll(); setBusy(false); progress.hidden = true; cancelBtn.hidden = true;
     nameEl.value = 'merged'; sizeEl.value = 'a4'; orientEl.value = 'auto'; marginEl.value = 'none'; optEl.value = 'original';
     T.track(TOOL, 'pdf_merge_reset');
-    dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' }); dropzone.focus();
+    dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' }); ($('pick-btn') || dropzone).focus();
   }
 
   /* ---------- Events ---------- */
@@ -372,7 +372,7 @@
   addInput.addEventListener('change', () => { addFiles(addInput.files); addInput.value = ''; });
   $('add-btn').addEventListener('click', () => addInput.click());
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); }));
   ['dragleave', 'dragend'].forEach((t) => dropzone.addEventListener(t, () => dropzone.classList.remove('is-drag')));
   dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('is-drag'); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });

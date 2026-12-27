@@ -350,13 +350,13 @@
     updatePanels();
     T.track(TOOL, 'pdf_split_reset');
     dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    dropzone.focus();
+    ($('pick-btn') || dropzone).focus();
   }
 
   /* ---------- Events ---------- */
   fileInput.addEventListener('change', () => { const f = fileInput.files; handleFile(f && f[0], f ? f.length : 0); fileInput.value = ''; });
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); }));
   ['dragleave', 'dragend'].forEach((t) => dropzone.addEventListener(t, () => dropzone.classList.remove('is-drag')));
   dropzone.addEventListener('drop', (e) => {

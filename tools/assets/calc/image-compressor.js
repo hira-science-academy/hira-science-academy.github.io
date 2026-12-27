@@ -625,7 +625,7 @@
   });
 
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => {
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
   });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => {
@@ -723,7 +723,7 @@
     setTarget('off');
     if (state.decoded === null) qualityEl.disabled = false;
     trackEvent(CALC_NAME, 'reset');
-    dropzone.focus();
+    ($('pick-btn') || dropzone).focus();
   });
 
   window.addEventListener('pagehide', releaseImage);

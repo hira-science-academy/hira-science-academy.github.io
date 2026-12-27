@@ -407,7 +407,7 @@
   }
   function startOver() {
     state.loadToken++; resetAll(false); clearError(); T.track(TOOL, 'pdf_watermark_reset');
-    dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' }); dropzone.focus();
+    dropzone.scrollIntoView({ behavior: 'smooth', block: 'center' }); ($('pick-btn') || dropzone).focus();
   }
 
   /* ---------- Controls ---------- */
@@ -441,7 +441,7 @@
 
   fileInput.addEventListener('change', () => { const f = fileInput.files; handleFile(f && f[0], f ? f.length : 0); fileInput.value = ''; });
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); }));
   ['dragleave', 'dragend'].forEach((t) => dropzone.addEventListener(t, () => dropzone.classList.remove('is-drag')));
   dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('is-drag'); const f = e.dataTransfer && e.dataTransfer.files; if (f && f.length) handleFile(f[0], f.length); });

@@ -449,7 +449,7 @@
     fileInput.value = '';
   });
   dropzone.addEventListener('click', () => fileInput.click());
-  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('keydown', (e) => { if (e.target !== dropzone) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
   ['dragenter', 'dragover'].forEach((t) => dropzone.addEventListener(t, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); }));
   ['dragleave', 'dragend'].forEach((t) => dropzone.addEventListener(t, () => dropzone.classList.remove('is-drag')));
   dropzone.addEventListener('drop', (e) => {
@@ -481,7 +481,7 @@
     cancelBtn.hidden = true; setBusy(false);
     updateUi();
     trackEvent(CALC_NAME, 'reset');
-    dropzone.focus();
+    ($('pick-btn') || dropzone).focus();
   });
 
   window.addEventListener('pagehide', () => { state.results.forEach((r) => URL.revokeObjectURL(r.url)); destroyPdf(); });

@@ -107,7 +107,7 @@
           fileInfo.style.display = 'block';
           settingsCard.style.display = 'block';
           resultPanel.classList.remove('is-visible'); resultPanel.innerHTML = '';
-          if (dropzoneText) dropzoneText.textContent = '✓ Photo loaded. Click to choose a different one.';
+          if (dropzoneText) dropzoneText.textContent = '✓ Photo loaded. You can choose a different one.';
           trackEvent(CALC_NAME, 'file_loaded');
         };
         img.onerror = () => alert('Could not load the image. Please try a different file.');
@@ -192,7 +192,7 @@
       targetKbEl.value = 20; if (minKbEl) minKbEl.value = 12;
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('is-active'));
       document.querySelector('.preset-btn[data-target="20"]').classList.add('is-active');
-      if (dropzoneText) dropzoneText.textContent = 'Click to choose a photo, or drag and drop';
+      if (dropzoneText) dropzoneText.textContent = 'Choose your photo';
       if (answerLive) answerLive.textContent = '';
       trackEvent(CALC_NAME, 'reset');
     });
