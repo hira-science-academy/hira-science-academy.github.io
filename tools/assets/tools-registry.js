@@ -115,6 +115,7 @@
     ['image-compressor', 'Image Compressor', 'image', '', 'image', 'image compressor compress jpg png webp reduce photo size resize quality kb mb', 'Compress JPG, PNG and WebP in your browser.'],
     ['picture-resizer-bise', 'Picture Resizer for BISE Forms', 'image', '', 'image', 'picture resizer photo resize compress bise gujranwala registration form 130x130 jpg 20kb punjab board', 'Resize photos to 130×130 px JPG under 20 KB.'],
     ['load-tax-calculator', 'Load Tax & Package Calculator', 'other', '', 'phone', 'load tax package recharge jazz telenor zong ufone 13.04 percent pakistan mobile balance', 'Mobile recharge tax (13.04%) and exact reload amount.'],
+    ['inpage-to-unicode', 'InPage to Unicode Converter', 'other', '', 'convert', 'inpage to unicode converter inpage urdu text convert legacy unicode word whatsapp', 'Text copied from InPage to normal Urdu text.'],
     ['us-paycheck-calculator', 'US Paycheck Calculator', 'us', '', 'home', 'paycheck calculator take home pay net pay salary after tax federal withholding fica social security medicare 2026', 'Take-home pay after federal tax, FICA and state tax.'],
     ['hourly-wage-calculator', 'US Hourly Wage Calculator', 'us', '', 'home', 'hourly to salary salary to hourly wage converter annual weekly biweekly monthly pay usa', 'Convert hourly pay to weekly, monthly and yearly pay.'],
     ['overtime-pay-calculator', 'US Overtime Pay Calculator', 'us', '', 'home', 'overtime calculator time and a half double time flsa 40 hours weekly pay usa', 'Time-and-a-half and double-time pay for a week.'],
