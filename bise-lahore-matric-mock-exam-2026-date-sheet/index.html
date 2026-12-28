@@ -746,24 +746,10 @@
 <!-- WhatsApp floating button -->
 
 
-<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<button type="button" class="back-to-top" id="backToTop" style="display:none" aria-label="Back to top">↑</button>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  // Mobile menu
-  var btn = document.getElementById('mobile-menu-button');
-  var menu = document.getElementById('mobile-menu');
-  var iconOpen = document.getElementById('icon-open');
-  var iconClose = document.getElementById('icon-close');
-  function setMenu(open) {
-    menu.classList.toggle('open', open);
-    btn.setAttribute('aria-expanded', String(open));
-    iconOpen.classList.toggle('hidden', open);
-    iconClose.classList.toggle('hidden', !open);
-  }
-  btn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
   // Back to top
   var top = document.getElementById('backToTop');
   window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 300); }, { passive: true });
