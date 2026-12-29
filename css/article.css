@@ -168,7 +168,10 @@ p.card-title { text-align: left; text-align-last: auto; -webkit-hyphens: manual;
 /* Sidebar rail ad: static container, sticky on desktop only, never animated */
 .side-rail { display: none; flex: 1; }
 @media (min-width: 1024px) { .side-rail { display: block; } }
-.side-rail-inner { position: sticky; top: calc(var(--header-h) + 16px); padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--card-radius); text-align: center; }
+.side-rail-inner { position: sticky; top: calc(var(--header-h) + 16px); margin-top: 12px; text-align: center; }
+.side-rail-inner .ad-label { font-weight: 600; letter-spacing: normal; text-transform: none; color: #64748b; }
+/* no empty box or label when Google has no ad */
+.side-rail-inner:has(ins[data-ad-status="unfilled"]) { display: none; }
 
 /* Ad slots between article blocks (hira.css .ad-slot, tighter inside the article) */
 .art .ad-slot { margin: 28px auto; padding: 0; }
