@@ -20,6 +20,9 @@
     var p = data.subjects[state.s][state.t];
     press(tiles, 's', state.s); press(types, 't', state.t);
     view(p.id, p.title, p.line);
+    var n = box.querySelector('.cp-tile[data-s="' + state.s + '"]').textContent.trim(), k = data.cls.slice(-2), a = $('cp-page');
+    a.href = { 'smart-syllabus': '/smart-syllabus/' + k + 'th-class/' + state.s + '.html', 'pairing-scheme': '/class' + k + '-' + state.s + '-pairing-scheme.html', 'model-paper': '/model-papers/' + k + 'th-class/' + state.s + '.html' }[state.t];
+    a.textContent = 'Open the ' + n + ' ' + state.t.replace('-', ' ') + ' page'; a.parentNode.hidden = false;
     if (!user) return;
     if (window.gtag) gtag('event', 'paper_view', { paper_id: data.cls + '-' + state.s + '-' + state.t });
     try { history.replaceState(null, '', location.pathname + '?subject=' + state.s + '&pdf=' + state.t); } catch (e) {}
@@ -27,7 +30,7 @@
   tiles.forEach(function (b) { b.addEventListener('click', function () { state.s = b.dataset.s; show(true); }); });
   types.forEach(function (b) { b.addEventListener('click', function () { state.t = b.dataset.t; show(true); }); });
   $('cp-all').addEventListener('click', function () {
-    press(tiles, 's', ''); press(types, 't', ''); view(data.full.id, data.full.title, data.full.line);
+    press(tiles, 's', ''); press(types, 't', ''); view(data.full.id, data.full.title, data.full.line); $('cp-page').parentNode.hidden = true;
     $('cp-title').scrollIntoView({ block: 'center' });
   });
   var q = new URLSearchParams(location.search), s = q.get('subject'), t = q.get('pdf');
