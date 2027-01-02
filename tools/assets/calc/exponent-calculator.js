@@ -154,7 +154,10 @@
 
       /* -------- Context lines -------- */
       const contextLines = [];
-      contextLines.push(`🔹 Expression: <strong>${fmtNumber(a)}</strong> raised to the power <strong>${fmtNumber(n)}</strong>.`);
+      /* Show a fraction as it was typed: 1/3, not 0.3333333333 */
+      const typed = expStr.includes('/') && !Number.isInteger(n) ? decimalToFraction(n) : null;
+      const nText = typed && typed.d <= 1000 ? `${typed.n}/${typed.d}` : fmtNumber(n);
+      contextLines.push(`🔹 Expression: <strong>${fmtNumber(a)}</strong> raised to the power <strong>${nText}</strong>.`);
       contextLines.push(`🔹 Result: <strong>${fmtNumber(result)}</strong>.`);
 
       if (n === 0) {
@@ -179,7 +182,7 @@
 
       const html = `
         <div class="result-label">Result</div>
-        <div class="exp-result-value">${fmtNumber(a)} ^ ${fmtNumber(n)} = ${fmtNumber(result)}</div>
+        <div class="exp-result-value">${a < 0 ? `(${fmtNumber(a)})` : fmtNumber(a)} ^ ${nText.includes('/') ? `(${nText})` : nText} = ${fmtNumber(result)}</div>
 
         <div class="exp-summary">
           <div class="exp-summary-unit">
@@ -187,7 +190,7 @@
             <div class="exp-summary-label">Base</div>
           </div>
           <div class="exp-summary-unit">
-            <div class="exp-summary-value">${fmtNumber(n)}</div>
+            <div class="exp-summary-value">${nText}</div>
             <div class="exp-summary-label">Exponent</div>
           </div>
           <div class="exp-summary-unit">
