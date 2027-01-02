@@ -548,3 +548,14 @@ body.tu-page { --tu-page: #eef2f7; background-color: #eef2f7; }
 .paste-q-note { font-weight: 600; color: #166534; }
 .paste-q-note.is-error { color: #b91c1c; }
 @media (max-width: 480px) { .paste-q-row { flex-direction: column; } }
+
+/* Phones and tablets: clear space between the ad and the "Try an example" buttons, so nobody taps the ad by mistake (Jan 2027) */
+@media (max-width: 1199px) {
+  .tu-app:has(> .tu-out > .tu-ad) ~ .tu-examples { margin-top: 6rem; }
+  .tu-app:has(> .tu-out > .tu-ad ins[data-ad-status="unfilled"]) ~ .tu-examples { margin-top: 1rem; }
+}
+/* 1024 to 1199px: the ad goes below both cards, not beside the input fields */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .tu-app:has(> .tu-out > .tu-result:first-child + .tu-ad:last-child) > .tu-out { display: contents; }
+  .tu-out > .tu-result:first-child + .tu-ad:last-child { grid-column: 1 / -1; margin-top: 2rem; }
+}
