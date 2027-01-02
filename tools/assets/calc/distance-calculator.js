@@ -340,5 +340,14 @@
       }, 200);
     });
 
+
+    PasteQuestion.bind((question) => {
+      const res = PasteQuestion.points(question);
+      if (res.error) return res;
+      const p = res.points;
+      if (p.some(pt => (pt.x + pt.y).includes('/'))) return { error: 'Please use decimals here, for example 0.5 in place of 1/2.' };
+      [[x1El, p[0].x], [y1El, p[0].y], [x2El, p[1].x], [y2El, p[1].y]].forEach(([el, v]) => PasteQuestion.fill(el, v));
+      return { message: 'Read as (' + p[0].x + ', ' + p[0].y + ') and (' + p[1].x + ', ' + p[1].y + '). Check that these match your question.' };
+    }, calculate);
   })();
   

@@ -176,9 +176,12 @@
     let mode = 'speed';
 
     /* ============ Unit conversion constants ============ */
-    const DIST_TO_M = { m: 1, km: 1000 };
+    const DIST_TO_M = { m: 1, km: 1000, mi: 1609.344, ft: 0.3048 };
     const TIME_TO_S = { s: 1, min: 60, h: 3600 };
-    const SPEED_TO_MS = { ms: 1, kmh: 1000 / 3600 };
+    const SPEED_TO_MS = { ms: 1, kmh: 1000 / 3600, mph: 0.44704, fts: 0.3048 };
+    const SPEED_LABEL = { ms: 'm/s', kmh: 'km/h', mph: 'mph', fts: 'ft/s' };
+    const OTHER_SPEED = { kmh: 'ms', ms: 'kmh', mph: 'kmh', fts: 'ms' };
+    const OTHER_DIST = { km: 'm', m: 'km', mi: 'km', ft: 'm' };
 
     function toMetres(v, u) { return v * DIST_TO_M[u]; }
     function toSeconds(v, u) { return v * TIME_TO_S[u]; }
@@ -284,8 +287,8 @@
         const dM = toMetres(d, sdDistanceUnit.value);
         const tS = toSeconds(t, sdTimeUnit.value);
         const mps = dM / tS;
-        const shown = fromMps(mps, sdOutUnit.value === 'kmh' ? 'kmh' : 'ms');
-        const unitStr = sdOutUnit.value === 'kmh' ? 'km/h' : 'm/s';
+        const shown = fromMps(mps, sdOutUnit.value);
+        const unitStr = SPEED_LABEL[sdOutUnit.value];
         previewEl.innerHTML = 'Preview: s = <span style="color:#0b1220;">' + esc(fmtNum(round3(shown), 4)) + ' ' + esc(unitStr) + '</span>';
       } else if (mode === 'distance') {
         const sRaw = dsSpeed.value.trim();
@@ -351,10 +354,12 @@
       const tS = toSeconds(t, tUnit);
       const mps = dM / tS;
       const kmh = mps * 3.6;
-      const shownValue = outUnit === 'kmh' ? kmh : mps;
-      const shownUnit = outUnit === 'kmh' ? 'km/h' : 'm/s';
-      const otherValue = outUnit === 'kmh' ? mps : kmh;
-      const otherUnit = outUnit === 'kmh' ? 'm/s' : 'km/h';
+      const shownValue = outUnit === 'kmh' ? kmh : fromMps(mps, outUnit);
+      const shownUnit = SPEED_LABEL[outUnit];
+      const otherValue = OTHER_SPEED[outUnit] === 'kmh' ? kmh : mps;
+      const otherUnit = SPEED_LABEL[OTHER_SPEED[outUnit]];
+      const imperial = outUnit === 'mph' || outUnit === 'fts';
+      const factorText = outUnit === 'mph' ? '2.23694' : '3.28084';
       const scale = speedScale(mps);
 
       const step2Math = tex(
@@ -390,13 +395,14 @@
               '<li>Convert to matching SI units: <span class="step-math">' + step2Math + '</span></li>' +
               '<li>Speed in m/s: <span class="step-math">' + step3Math + '</span></li>' +
               '<li>Convert to km/h: <span class="step-math">' + step4Math + '</span></li>' +
+              (imperial ? '<li>Convert m/s to ' + esc(shownUnit) + ': ' + esc(fmtNum(round3(mps),4)) + ' × ' + factorText + ' = <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + esc(shownUnit) + '</strong></li>' : '') +
               '<li>Result (in your chosen unit): <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + esc(shownUnit) + '</strong>.</li>' +
             '</ol>' +
           '</div>' +
           '<div class="cgpa-context">' +
             '<p>🔹 Speed: <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + esc(shownUnit) + '</strong> (= ' + esc(fmtNum(round3(otherValue),4)) + ' ' + esc(otherUnit) + ').</p>' +
             '<p>🔹 Scale: this is <strong>' + esc(scale) + '</strong>.</p>' +
-            '<p>🔹 Conversion factor used: 1 m/s = 3.6 km/h (equivalently, 1 km/h = 5/18 m/s).</p>' +
+            '<p>🔹 Conversion factor used: 1 m/s = 3.6 km/h (equivalently, 1 km/h = 5/18 m/s).' + (imperial ? ' 1 mph = 1.609344 km/h = 0.44704 m/s.' : '') + '</p>' +
             '<p>🔹 This is an average speed. Real journeys usually involve varying instantaneous speeds.</p>' +
           '</div>' +
         '</div>';
@@ -429,14 +435,15 @@
       const tS = toSeconds(t, tUnit);
       const dM = mps * tS;
       const dKm = dM / 1000;
-      const shownValue = outUnit === 'km' ? dKm : dM;
+      const shownValue = fromMetres(dM, outUnit);
       const shownUnit = outUnit;
-      const otherValue = outUnit === 'km' ? dM : dKm;
-      const otherUnit = outUnit === 'km' ? 'm' : 'km';
+      const otherUnit = OTHER_DIST[outUnit];
+      const otherValue = fromMetres(dM, otherUnit);
+      const imperial = outUnit === 'mi' || outUnit === 'ft';
 
       const step2Math = tex(
-        's = ' + fmtNum(s,4) + '\\text{ ' + (sUnit === 'ms' ? 'm/s' : 'km/h') + '} = ' + fmtNum(round3(mps),4) + '\\text{ m/s}\\quad t = ' + fmtNum(t,4) + '\\text{ ' + tUnit + '} = ' + fmtNum(tS,4) + '\\text{ s}',
-        's = ' + fmtNum(s,4) + ' ' + (sUnit === 'ms' ? 'm/s' : 'km/h') + ' = ' + fmtNum(round3(mps),4) + ' m/s, t = ' + fmtNum(t,4) + ' ' + tUnit + ' = ' + fmtNum(tS,4) + ' s'
+        's = ' + fmtNum(s,4) + '\\text{ ' + (SPEED_LABEL[sUnit]) + '} = ' + fmtNum(round3(mps),4) + '\\text{ m/s}\\quad t = ' + fmtNum(t,4) + '\\text{ ' + tUnit + '} = ' + fmtNum(tS,4) + '\\text{ s}',
+        's = ' + fmtNum(s,4) + ' ' + (SPEED_LABEL[sUnit]) + ' = ' + fmtNum(round3(mps),4) + ' m/s, t = ' + fmtNum(t,4) + ' ' + tUnit + ' = ' + fmtNum(tS,4) + ' s'
       );
       const step3Math = tex(
         fmtNum(round3(mps),4) + ' \\times ' + fmtNum(tS,4) + ' = \\mathbf{' + fmtNum(round3(dM),4) + '}\\text{ m}',
@@ -455,7 +462,7 @@
           '<p style="text-align:center;font-size:0.875rem;color:#64748b;margin-top:0.5rem;font-family:\'JetBrains Mono\',monospace;">Equivalent: ' + esc(fmtNum(round3(otherValue),4)) + ' ' + esc(otherUnit) + '</p>' +
           '<div style="text-align:center;"><span class="status-badge status-ok">✓ Distance computed</span></div>' +
           '<div class="cgpa-summary">' +
-            '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(s,4)) + '</div><div class="cgpa-summary-label">Speed (' + esc(sUnit === 'ms' ? 'm/s' : 'km/h') + ')</div></div>' +
+            '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(s,4)) + '</div><div class="cgpa-summary-label">Speed (' + esc(SPEED_LABEL[sUnit]) + ')</div></div>' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(t,4)) + '</div><div class="cgpa-summary-label">Time (' + esc(tUnit) + ')</div></div>' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(round3(shownValue),4)) + '</div><div class="cgpa-summary-label">Distance (' + esc(shownUnit) + ')</div></div>' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(round3(otherValue),4)) + '</div><div class="cgpa-summary-label">Distance (' + esc(otherUnit) + ')</div></div>' +
@@ -467,13 +474,14 @@
               '<li>Convert to SI: <span class="step-math">' + step2Math + '</span></li>' +
               '<li>Distance in metres: <span class="step-math">' + step3Math + '</span></li>' +
               '<li>Distance in kilometres: <span class="step-math">' + step4Math + '</span></li>' +
+              (imperial ? '<li>Distance in ' + (outUnit === 'mi' ? 'miles' : 'feet') + ': ' + esc(fmtNum(round3(dM),4)) + ' ÷ ' + DIST_TO_M[outUnit] + ' = <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + outUnit + '</strong></li>' : '') +
               '<li>Result (in your chosen unit): <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + esc(shownUnit) + '</strong>.</li>' +
             '</ol>' +
           '</div>' +
           '<div class="cgpa-context">' +
             '<p>🔹 Distance: <strong>' + esc(fmtNum(round3(shownValue),4)) + ' ' + esc(shownUnit) + '</strong> (= ' + esc(fmtNum(round3(otherValue),4)) + ' ' + esc(otherUnit) + ').</p>' +
             '<p>🔹 Assuming constant speed. Real journeys with stops and speed changes cover less than the ideal d = s × t.</p>' +
-            '<p>🔹 Unit note: keeping speed in m/s and time in s gives distance in m directly. km/h × hours gives km directly.</p>' +
+            '<p>🔹 Unit note: keeping speed in m/s and time in s gives distance in m directly. km/h × hours gives km directly, and mph × hours gives miles directly.</p>' +
           '</div>' +
         '</div>';
 
@@ -511,8 +519,8 @@
       const pretty = prettyTimeFromHours(tH);
 
       const step2Math = tex(
-        'd = ' + fmtNum(d,4) + '\\text{ ' + dUnit + '} = ' + fmtNum(dM,4) + '\\text{ m}\\quad s = ' + fmtNum(s,4) + '\\text{ ' + (sUnit === 'ms' ? 'm/s' : 'km/h') + '} = ' + fmtNum(round3(mps),4) + '\\text{ m/s}',
-        'd = ' + fmtNum(d,4) + ' ' + dUnit + ' = ' + fmtNum(dM,4) + ' m, s = ' + fmtNum(s,4) + ' ' + (sUnit === 'ms' ? 'm/s' : 'km/h') + ' = ' + fmtNum(round3(mps),4) + ' m/s'
+        'd = ' + fmtNum(d,4) + '\\text{ ' + dUnit + '} = ' + fmtNum(dM,4) + '\\text{ m}\\quad s = ' + fmtNum(s,4) + '\\text{ ' + (SPEED_LABEL[sUnit]) + '} = ' + fmtNum(round3(mps),4) + '\\text{ m/s}',
+        'd = ' + fmtNum(d,4) + ' ' + dUnit + ' = ' + fmtNum(dM,4) + ' m, s = ' + fmtNum(s,4) + ' ' + (SPEED_LABEL[sUnit]) + ' = ' + fmtNum(round3(mps),4) + ' m/s'
       );
       const step3Math = tex(
         '\\dfrac{' + fmtNum(dM,4) + '}{' + fmtNum(round3(mps),4) + '} = \\mathbf{' + fmtNum(round3(tS),4) + '}\\text{ s}',
@@ -536,7 +544,7 @@
           '<div style="text-align:center;"><span class="status-badge status-ok">✓ Time computed · ' + esc(pretty) + '</span></div>' +
           '<div class="cgpa-summary">' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(d,4)) + '</div><div class="cgpa-summary-label">Distance (' + esc(dUnit) + ')</div></div>' +
-            '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(s,4)) + '</div><div class="cgpa-summary-label">Speed (' + esc(sUnit === 'ms' ? 'm/s' : 'km/h') + ')</div></div>' +
+            '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(s,4)) + '</div><div class="cgpa-summary-label">Speed (' + esc(SPEED_LABEL[sUnit]) + ')</div></div>' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(round3(tH),4)) + '</div><div class="cgpa-summary-label">Hours</div></div>' +
             '<div class="cgpa-summary-unit"><div class="cgpa-summary-value">' + esc(fmtNum(round3(tMin),4)) + '</div><div class="cgpa-summary-label">Minutes</div></div>' +
           '</div>' +

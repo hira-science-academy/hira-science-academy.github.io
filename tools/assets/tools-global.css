@@ -537,3 +537,25 @@ body.tu-page { --tu-page: #eef2f7; background-color: #eef2f7; }
   -webkit-mask-image: radial-gradient(90% 100% at 70% 20%, #000 45%, transparent 90%);
           mask-image: radial-gradient(90% 100% at 70% 20%, #000 45%, transparent 90%);
 }
+
+/* Paste-a-question box (slope, distance, quadratic, decimal) */
+.paste-q { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #dbe5f1; }
+.paste-q-row { display: flex; gap: .6rem; }
+.paste-q-row input { flex: 1 1 auto; min-width: 0; }
+.paste-q-row button { flex: 0 0 auto; min-height: 48px; white-space: nowrap; }
+.paste-q-hint, .paste-q-note { margin: .5rem 0 0; font-size: .875rem; line-height: 1.5; color: #475569; text-align: left; }
+.paste-q-note:empty { display: none; }
+.paste-q-note { font-weight: 600; color: #166534; }
+.paste-q-note.is-error { color: #b91c1c; }
+@media (max-width: 480px) { .paste-q-row { flex-direction: column; } }
+
+/* Phones and tablets: clear space between the ad and the "Try an example" buttons, so nobody taps the ad by mistake (Jan 2027) */
+@media (max-width: 1199px) {
+  .tu-app:has(> .tu-out > .tu-ad) ~ .tu-examples { margin-top: 6rem; }
+  .tu-app:has(> .tu-out > .tu-ad ins[data-ad-status="unfilled"]) ~ .tu-examples { margin-top: 1rem; }
+}
+/* 1024 to 1199px: the ad goes below both cards, not beside the input fields */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .tu-app:has(> .tu-out > .tu-result:first-child + .tu-ad:last-child) > .tu-out { display: contents; }
+  .tu-out > .tu-result:first-child + .tu-ad:last-child { grid-column: 1 / -1; margin-top: 2rem; }
+}

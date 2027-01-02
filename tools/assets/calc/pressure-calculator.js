@@ -37,9 +37,10 @@
     let mode = 'pressure';
 
     /* ============ Unit conversions ============ */
-    const FORCE_TO_N = { N: 1, kN: 1000, kgf: 9.8 };
-    const AREA_TO_M2 = { m2: 1, cm2: 1e-4, mm2: 1e-6 };
-    const PRESS_TO_PA = { Pa: 1, kPa: 1000, atm: 101325 };
+    const FORCE_TO_N = { N: 1, kN: 1000, kgf: 9.8, lbf: 4.4482216152605 };
+    const AREA_TO_M2 = { m2: 1, cm2: 1e-4, mm2: 1e-6, in2: 0.00064516, ft2: 0.09290304 };
+    const PRESS_TO_PA = { Pa: 1, kPa: 1000, atm: 101325, bar: 100000, psi: 4.4482216152605 / 0.00064516 };
+    const AREA_LABEL = { m2: 'm²', cm2: 'cm²', mm2: 'mm²', in2: 'in²', ft2: 'ft²' };
 
     function forceToN(v, u) { return v * FORCE_TO_N[u]; }
     function areaToM2(v, u) { return v * AREA_TO_M2[u]; }
@@ -79,8 +80,8 @@
       if (a < 10) return 'quiet room / whisper';
       if (a < 100) return 'normal conversation sound pressure';
       if (a < 1000) return 'light breeze; a shoebox on the floor';
-      if (a < 10000) return 'typical household water supply; a person on two feet';
-      if (a < 30000) return 'systolic blood pressure range (120 mmHg ≈ 16 kPa)';
+      if (a < 10000) return 'range of a light load spread over a large area';
+      if (a < 30000) return 'range that includes a standing person on two feet and normal blood pressure (120 mmHg ≈ 16 kPa)';
       if (a < 150000) return 'atmospheric pressure range (1 atm = 101.3 kPa)';
       if (a < 500000) return 'car tyre pressure range (200–250 kPa)';
       if (a < 5000000) return 'hydraulic system range (1–5 MPa)';
@@ -135,7 +136,7 @@
         const FN = forceToN(F, pForceUnit.value);
         const AM = areaToM2(A, pAreaUnit.value);
         const pa = FN / AM;
-        const shown = pOutUnit.value === 'Pa' ? pa : pOutUnit.value === 'kPa' ? pa / 1000 : pa / 101325;
+        const shown = pa / PRESS_TO_PA[pOutUnit.value];
         previewEl.innerHTML = `Preview: P = <span style="color:#0b1220;">${smartFmt(shown)} ${pOutUnit.value}</span>`;
       } else if (mode === 'force') {
         const pRaw = fPressure.value.trim(), aRaw = fArea.value.trim();
@@ -147,7 +148,7 @@
         const pa = pressToPa(P, fPressureUnit.value);
         const AM = areaToM2(A, fAreaUnit.value);
         const FN = pa * AM;
-        const shown = fOutUnit.value === 'N' ? FN : fOutUnit.value === 'kN' ? FN / 1000 : FN / 9.8;
+        const shown = FN / FORCE_TO_N[fOutUnit.value];
         previewEl.innerHTML = `Preview: F = <span style="color:#0b1220;">${smartFmt(shown)} ${fOutUnit.value}</span>`;
       } else {
         const fRaw = aForce.value.trim(), pRaw = aPressure.value.trim();
@@ -159,8 +160,8 @@
         const FN = forceToN(F, aForceUnit.value);
         const pa = pressToPa(P, aPressureUnit.value);
         const AM = FN / pa;
-        const shown = aOutUnit.value === 'm2' ? AM : aOutUnit.value === 'cm2' ? AM * 1e4 : AM * 1e6;
-        previewEl.innerHTML = `Preview: A = <span style="color:#0b1220;">${smartFmt(shown)} ${aOutUnit.value}</span>`;
+        const shown = AM / AREA_TO_M2[aOutUnit.value];
+        previewEl.innerHTML = `Preview: A = <span style="color:#0b1220;">${smartFmt(shown)} ${AREA_LABEL[aOutUnit.value]}</span>`;
       }
     }
 
@@ -198,7 +199,8 @@
       const atm = pa / 101325;
 
       const outUnit = pOutUnit.value;
-      const shown = outUnit === 'Pa' ? pa : outUnit === 'kPa' ? kPa : atm;
+      const psi = pa / PRESS_TO_PA.psi, bar = pa / PRESS_TO_PA.bar;
+      const shown = pa / PRESS_TO_PA[outUnit];
 
       const shownF = FN < 1 ? round6(FN) : round3(FN);
       const shownA = AM < 0.01 ? round6(AM) : round3(AM);
@@ -208,7 +210,7 @@
 
       let ctx = [];
       ctx.push(`🔹 Pressure: <strong>${smartFmt(shown)} ${outUnit}</strong>.`);
-      ctx.push(`🔹 Equivalents: <strong>${smartFmt(pa)} Pa · ${smartFmt(kPa)} kPa · ${smartFmt(atm)} atm</strong>.`);
+      ctx.push(`🔹 Equivalents: <strong>${smartFmt(pa)} Pa · ${smartFmt(kPa)} kPa · ${smartFmt(atm)} atm · ${smartFmt(bar)} bar · ${smartFmt(psi)} psi</strong>.`);
       ctx.push(`🔹 Scale: this is in the <strong>${scale}</strong>.`);
       if (comps.length > 0) {
         const c = comps[0];
@@ -232,7 +234,7 @@
           </div>
           <div class="cgpa-summary-unit">
             <div class="cgpa-summary-value">${fmtNum(A, 4)}</div>
-            <div class="cgpa-summary-label">A (${pAreaUnit.value})</div>
+            <div class="cgpa-summary-label">A (${AREA_LABEL[pAreaUnit.value]})</div>
           </div>
           <div class="cgpa-summary-unit">
             <div class="cgpa-summary-value">${smartFmt(shown)}</div>
@@ -248,10 +250,11 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: P = F / A.</li>
-            <li>Convert to SI: F = ${fmtNum(F, 4)} ${pForceUnit.value} = ${smartFmt(FN)} N; A = ${fmtNum(A, 4)} ${pAreaUnit.value} = ${smartFmt(AM)} m².</li>
+            <li>Convert to SI: F = ${fmtNum(F, 4)} ${pForceUnit.value} = ${smartFmt(FN)} N; A = ${fmtNum(A, 4)} ${AREA_LABEL[pAreaUnit.value]} = ${smartFmt(AM)} m².</li>
             <li>Pressure in Pa: ${smartFmt(FN)} / ${smartFmt(AM)} = <strong>${smartFmt(pa)} Pa</strong>.</li>
             <li>In kPa: ${smartFmt(pa)} / 1000 = <strong>${smartFmt(kPa)} kPa</strong>.</li>
             <li>In atm: ${smartFmt(pa)} / 101325 = <strong>${smartFmt(atm)} atm</strong>.</li>
+            <li>In psi: ${smartFmt(pa)} / 6894.757 = <strong>${smartFmt(psi)} psi</strong>.</li>
             <li>Result in your chosen unit: <strong>${smartFmt(shown)} ${outUnit}</strong>.</li>
           </ol>
         </div>
@@ -282,11 +285,12 @@
       const kgf = FN / 9.8;
 
       const outUnit = fOutUnit.value;
-      const shown = outUnit === 'N' ? FN : outUnit === 'kN' ? kN : kgf;
+      const lbf = FN / FORCE_TO_N.lbf;
+      const shown = FN / FORCE_TO_N[outUnit];
 
       let ctx = [];
       ctx.push(`🔹 Force: <strong>${smartFmt(shown)} ${outUnit}</strong>.`);
-      ctx.push(`🔹 Equivalents: <strong>${smartFmt(FN)} N · ${smartFmt(kN)} kN · ${smartFmt(kgf)} kgf</strong>.`);
+      ctx.push(`🔹 Equivalents: <strong>${smartFmt(FN)} N · ${smartFmt(kN)} kN · ${smartFmt(kgf)} kgf · ${smartFmt(lbf)} lbf</strong>.`);
       ctx.push(`🔹 This is the total force acting perpendicular to the given area.`);
       if (FN >= 9.8) {
         ctx.push(`🔹 Equivalent to supporting the weight of roughly <strong>${smartFmt(FN / 9.8)} kg</strong> at Earth's surface.`);
@@ -308,7 +312,7 @@
           </div>
           <div class="cgpa-summary-unit">
             <div class="cgpa-summary-value">${fmtNum(A, 4)}</div>
-            <div class="cgpa-summary-label">A (${fAreaUnit.value})</div>
+            <div class="cgpa-summary-label">A (${AREA_LABEL[fAreaUnit.value]})</div>
           </div>
           <div class="cgpa-summary-unit">
             <div class="cgpa-summary-value">${smartFmt(shown)}</div>
@@ -324,10 +328,11 @@
           <div class="formula-label" style="margin-bottom:0.5rem;">Step-by-step</div>
           <ol>
             <li>Formula: F = P × A.</li>
-            <li>Convert to SI: P = ${fmtNum(P, 4)} ${fPressureUnit.value} = ${smartFmt(pa)} Pa; A = ${fmtNum(A, 4)} ${fAreaUnit.value} = ${smartFmt(AM)} m².</li>
+            <li>Convert to SI: P = ${fmtNum(P, 4)} ${fPressureUnit.value} = ${smartFmt(pa)} Pa; A = ${fmtNum(A, 4)} ${AREA_LABEL[fAreaUnit.value]} = ${smartFmt(AM)} m².</li>
             <li>Force in N: ${smartFmt(pa)} × ${smartFmt(AM)} = <strong>${smartFmt(FN)} N</strong>.</li>
             <li>In kN: ${smartFmt(FN)} / 1000 = <strong>${smartFmt(kN)} kN</strong>.</li>
             <li>In kgf: ${smartFmt(FN)} / 9.8 = <strong>${smartFmt(kgf)} kgf</strong>.</li>
+            <li>In lbf: ${smartFmt(FN)} / 4.44822 = <strong>${smartFmt(lbf)} lbf</strong>.</li>
             <li>Result in your chosen unit: <strong>${smartFmt(shown)} ${outUnit}</strong>.</li>
           </ol>
         </div>
@@ -357,12 +362,13 @@
       const cm2 = AM * 1e4;
       const mm2 = AM * 1e6;
 
-      const outUnit = aOutUnit.value;
-      const shown = outUnit === 'm2' ? AM : outUnit === 'cm2' ? cm2 : mm2;
+      const outUnit = AREA_LABEL[aOutUnit.value];
+      const in2 = AM / AREA_TO_M2.in2;
+      const shown = AM / AREA_TO_M2[aOutUnit.value];
 
       let ctx = [];
       ctx.push(`🔹 Area: <strong>${smartFmt(shown)} ${outUnit}</strong>.`);
-      ctx.push(`🔹 Equivalents: <strong>${smartFmt(AM)} m² · ${smartFmt(cm2)} cm² · ${smartFmt(mm2)} mm²</strong>.`);
+      ctx.push(`🔹 Equivalents: <strong>${smartFmt(AM)} m² · ${smartFmt(cm2)} cm² · ${smartFmt(mm2)} mm² · ${smartFmt(in2)} in²</strong>.`);
       ctx.push(`🔹 This is the minimum area needed for the given force to produce the given pressure.`);
       if (AM > 0.0001 && AM < 10) {
         const sideM = Math.sqrt(AM);
