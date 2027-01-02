@@ -324,4 +324,12 @@
     const btt = (document.getElementById('backToTop') || document.createElement('div'));
     window.addEventListener('scroll', () => { if (window.pageYOffset > 400) btt.classList.add('show'); else btt.classList.remove('show'); });
     btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    PasteQuestion.bind((question) => {
+      const res = PasteQuestion.points(question);
+      if (res.error) return res;
+      const p = res.points;
+      [[x1El, p[0].x], [y1El, p[0].y], [x2El, p[1].x], [y2El, p[1].y]].forEach(([el, v]) => PasteQuestion.fill(el, v));
+      return { message: 'Read as (' + p[0].x + ', ' + p[0].y + ') and (' + p[1].x + ', ' + p[1].y + '). Check that these match your question.' };
+    }, calculate);
   })();

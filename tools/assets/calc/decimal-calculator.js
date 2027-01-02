@@ -129,6 +129,31 @@
       ].join('\n');
     }
 
+    /* ============ Exact arithmetic on the typed digits (no floating-point error) ============ */
+    const PLAIN = /^[+-]?(\d+\.?\d*|\.\d+)$/;
+    function toScaled(str) {
+      const s = str.replace(/^\+/, '');
+      const places = countDecimals(s);
+      const digits = s.replace('.', '').replace('-', '');
+      return { big: BigInt(digits) * (s[0] === '-' ? -1n : 1n), places: places };
+    }
+    function fromScaled(big, places) {
+      const neg = big < 0n;
+      const digits = (neg ? -big : big).toString().padStart(places + 1, '0');
+      const out = places ? digits.slice(0, -places) + '.' + digits.slice(-places) : digits;
+      return trimZeros((neg ? '-' : '') + out);
+    }
+    /* Exact answer for + − × as text, or null when it cannot be done this way (division, 1e5 notation). */
+    function exactText(aStr, bStr, op) {
+      const x = aStr.replace(/,/g, ''), y = bStr.replace(/,/g, '');
+      if (op === '÷' || !PLAIN.test(x) || !PLAIN.test(y)) return null;
+      const a = toScaled(x), b = toScaled(y);
+      if (op === '×') return fromScaled(a.big * b.big, a.places + b.places);
+      const places = Math.max(a.places, b.places);
+      const A = a.big * 10n ** BigInt(places - a.places), B = b.big * 10n ** BigInt(places - b.places);
+      return fromScaled(op === '+' ? A + B : A - B, places);
+    }
+
     /* ============ Input validation ============ */
     function readInputs() {
       clearAllErrors(section);
@@ -183,15 +208,16 @@
       const shift = bDec;
       const aShifted = a * Math.pow(10, shift);
       const bShifted = b * Math.pow(10, shift);
-      const aShiftedInt = Math.round(aShifted);
+      /* Only the divisor has to become a whole number; the first number may keep its decimals. */
+      const aShiftedText = trimZeros(aShifted.toFixed(Math.min(20, Math.max(0, aDec - bDec))));
       const bShiftedInt = Math.round(bShifted);
       const resultStr = trimZeros(roundTo(result, 10));
 
       return `
         <ol>
-          <li>The divisor has ${bDec} decimal digit${bDec === 1 ? '' : 's'}. Shift the decimal point in both numbers <strong>${shift}</strong> place${shift === 1 ? '' : 's'} to the right.</li>
-          <li>New expression: <code>${aShiftedInt}</code> ÷ <code>${bShiftedInt}</code>.</li>
-          <li>Perform the division.</li>
+          <li>${shift === 0 ? 'The divisor is already a whole number, so no decimal point has to move.' : `The divisor has ${bDec} decimal digit${bDec === 1 ? '' : 's'}. Shift the decimal point in both numbers <strong>${shift}</strong> place${shift === 1 ? '' : 's'} to the right.`}</li>
+          <li>${shift === 0 ? 'Expression' : 'New expression'}: <code>${aShiftedText}</code> ÷ <code>${bShiftedInt}</code>.</li>
+          <li>Divide as whole numbers and put the decimal point in the answer directly above its place in the first number.</li>
           <li><strong>Result: ${resultStr}</strong></li>
         </ol>
       `;
@@ -232,8 +258,8 @@
 
       // Rounded display
       const roundedStr = trimZeros(roundTo(exact, prec));
-      // Exact as a string (may include floating-point artifacts like 0.30000000000000004)
-      const exactStr = trimZeros(String(exact));
+      // Exact text for + − ×; a division that never ends is shown to about 16 digits
+      const exactStr = exactText(aStr, bStr, operation) || trimZeros(String(exact));
 
       // Fraction approximation
       const frac = toFraction(exact);
@@ -241,8 +267,13 @@
         ? (frac.d === 1 ? String(frac.n) : fractionHTML(frac.n, frac.d))
         : '—';
 
-      // Terminating-decimal heuristic
-      const terminates = String(exact).length <= 20 && !/(\d)\1{7,}/.test(String(exact).replace('.', ''));
+      // A decimal ends only when its fraction has a bottom number built from 2s and 5s
+      const terminates = operation !== '÷' || (!!frac && (() => {
+        let d = frac.d;
+        while (d % 2 === 0) d /= 2;
+        while (d % 5 === 0) d /= 5;
+        return d === 1;
+      })());
 
       let html = `
         <div class="result-label">Result (rounded to ${prec} decimal place${prec === 1 ? '' : 's'})</div>
@@ -250,7 +281,7 @@
         <div class="dec-summary">
           <div class="dec-summary-unit">
             <div class="dec-summary-value">${exactStr}</div>
-            <div class="dec-summary-label">Exact (JS float)</div>
+            <div class="dec-summary-label">${terminates ? 'Exact answer' : 'Answer (does not end)'}</div>
           </div>
           <div class="dec-summary-unit">
             <div class="dec-summary-value">${roundedStr}</div>
@@ -267,9 +298,9 @@
         </div>
         <div class="dec-context">
           <p>🔹 Operation: <strong>${aStr}</strong> ${operation} <strong>${bStr}</strong>.</p>
-          <p>🔹 Exact decimal value: <strong>${exactStr}</strong>.</p>
+          <p>🔹 ${terminates ? 'Exact decimal value' : 'Decimal value'}: <strong>${exactStr}</strong>.</p>
           <p>🔹 Rounded to <strong>${prec}</strong> decimal place${prec === 1 ? '' : 's'}: <strong>${roundedStr}</strong>.</p>
-          ${terminates ? `<p>🔹 This is a terminating decimal and can be written exactly as a fraction.</p>` : `<p>🔹 The fraction shown is the closest simple rational approximation.</p>`}
+          ${terminates ? `<p>🔹 This is a terminating decimal and can be written exactly as a fraction.</p>` : `<p>🔹 This decimal never ends, so the fraction is the exact way to write it.</p>`}
         </div>
       `;
 
@@ -296,5 +327,13 @@
       trackEvent(CALC_NAME, 'reset');
     });
 
+
+    PasteQuestion.bind((question) => {
+      const res = PasteQuestion.arithmetic(question);
+      if (res.error) return res;
+      PasteQuestion.fill(inputA, res.a); PasteQuestion.fill(inputB, res.b);
+      opButtons.forEach(b => { if (b.dataset.op === res.op) b.click(); });
+      return { message: 'Read as ' + res.a + ' ' + res.op + ' ' + res.b + '.' };
+    }, calculate);
   })();
   
