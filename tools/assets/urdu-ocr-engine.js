@@ -475,6 +475,27 @@ function noiseLevel(g, w, h) {
   return n ? s / n / 4 : 0;
 }
 
+let greyMarks = false;
+/* Reads lines in batches of similar width; very long lines alone. */
+async function readAll(list, done) {
+  list.sort((a, b) => a.w - b.w);
+  for (let i = 0; i < list.length;) {
+    let n = 1; while (i + n < list.length && n < 8 && list[i + n].w < list[i].w * 1.06 + 16) n++;
+    const part = list.slice(i, i + n), res = await readBatch(part);
+    res.forEach((c, k) => { part[k].chars = logical(c); part[k].conf = c.reduce((t, q) => t + q.p, 0) / Math.max(1, c.length); });
+    i += n; done(i / list.length);
+  }
+}
+/* Work sharing goes through the page script, which knows the idle readers. */
+let asked = null;
+const out = new Map();
+const ask = (id) => new Promise((ok) => { asked = ok; self.postMessage({ type: 'ask', id }); });
+function give(id, part, list) {
+  return new Promise((ok) => {
+    out.set(id + ':' + part, ok);
+    self.postMessage({ type: 'give', id, part, lines: list.map((l) => ({ g: l.g, w: l.w })) });
+  }).then((res) => (res ? list.forEach((l, i) => Object.assign(l, res[i])) : readAll(list, () => {})));   // the helper failed: read them here
+}
 async function readPage(msg) {
   const o = msg.options || {};
   let px = msg.pixels, w = msg.width, h = msg.height;
@@ -498,39 +519,54 @@ async function readPage(msg) {
   }
   const noise = noiseLevel(gray, w, h);
   self.postMessage({ type: 'progress', id: msg.id, p: 0.05 });
-  let boxes = await detect(px, w, h, o.side || 1280);
-  if (o.watermark && boxes.tied) {
-    // A grey watermark ties lines together. If the print itself is clearly black, look again on a
-    // copy without any grey. The lines are still read from the untouched picture.
+  // A grey watermark ties lines together. If the print itself is clearly black, the lines are found on
+  // a copy without any grey; they are still read from the untouched picture. Once one page of a file
+  // had such a watermark, the next pages start with that copy, so they are searched only once.
+  const noGrey = () => {
     let dark = 0;
     for (let i = 0; i < px.length; i += 4) if (px[i] < 70 && px[i + 1] < 70 && px[i + 2] < 70) dark++;
-    if (dark > w * h * 0.008) {
-      const find = new Uint8ClampedArray(px);
-      for (let i = 0; i < px.length; i += 4) {
-        const a = px[i], b = px[i + 1], c = px[i + 2];
-        if (a > 105 && Math.abs(a - b) < 14 && Math.abs(b - c) < 14) find[i] = find[i + 1] = find[i + 2] = 255;
-      }
-      const again = await detect(find, w, h, o.side || 1280);
-      if (again.length >= boxes.length * 0.7) boxes = again;
+    if (!o.watermark || dark <= w * h * 0.008) return null;
+    const find = new Uint8ClampedArray(px);
+    for (let i = 0; i < px.length; i += 4) {
+      const a = px[i], b = px[i + 1], c = px[i + 2];
+      if (a > 105 && Math.abs(a - b) < 14 && Math.abs(b - c) < 14) find[i] = find[i + 1] = find[i + 2] = 255;
     }
-  }
+    return find;
+  };
+  const findLines = async (side) => {
+    const first = greyMarks ? noGrey() : null;
+    let b = await detect(first || px, w, h, side);
+    if (!first && b.tied) {
+      const find = noGrey();
+      if (find) {
+        greyMarks = true;
+        const again = await detect(find, w, h, side);
+        if (again.length >= b.length * 0.7) b = again;
+      }
+    }
+    return b;
+  };
+  const side = o.side || 960;
+  let boxes = await findLines(side);
+  // very small print: look again on a larger picture
+  if (boxes.length > 8 && med(boxes.map((b) => b.y1 - b.y0)) * side / Math.max(w, h) < 15 && Math.max(w, h) > side * 1.2) boxes = await findLines(Math.round(side * 1.35));
   boxes = tidyBoxes(boxes);
   self.postMessage({ type: 'progress', id: msg.id, p: 0.3 });
   const pad = (b) => ({ x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 });
   const opts = (b, stretch) => ({ denoise: o.enhance && noise > 9 && (b.y1 - b.y0) > 34, binarize: o.binarize, stretch });
   const lines = boxes.map((b) => Object.assign({ box: b }, lineInput(px, w, h, b, opts(b, 1)))).filter((l) => l.span > 45);
-  // batches of similar width; very long lines alone
-  const readAll = async (list, done) => {
-    list.sort((a, b) => a.w - b.w);
-    for (let i = 0; i < list.length;) {
-      let n = 1; while (i + n < list.length && n < 8 && list[i + n].w < list[i].w * 1.06 + 16) n++;
-      const part = list.slice(i, i + n), res = await readBatch(part);
-      res.forEach((c, k) => { part[k].chars = logical(c); part[k].conf = c.reduce((t, q) => t + q.p, 0) / Math.max(1, c.length); });
-      i += n; done(i / list.length);
-    }
-  };
   const say = (p) => self.postMessage({ type: 'progress', id: msg.id, p });
-  await readAll(lines, (f) => say(0.3 + 0.5 * f));
+  // readers with nothing to do take a share of the lines (one page, or the last pages of a book)
+  const helpers = lines.length > 5 ? await ask(msg.id) : 0;
+  const mine = [], given = [];
+  if (helpers) {
+    const shares = Array.from({ length: helpers + 1 }, () => ({ w: 0, l: [] }));
+    lines.sort((a, b) => b.w - a.w).forEach((l) => { const s = shares.reduce((x, y) => (y.w < x.w ? y : x)); s.l.push(l); s.w += l.w + 60; });
+    mine.push(...shares[0].l);
+    shares.slice(1).forEach((s, part) => given.push(give(msg.id, part, s.l)));
+  } else mine.push(...lines);
+  await readAll(mine, (f) => say(0.3 + 0.5 * f));
+  await Promise.all(given);
   // second look: letters set very close together are clearer when the line is a little wider
   const again = lines.filter((l) => l.conf < 0.9 && l.chars.length > 3);
   const wide = again.map((l) => Object.assign({ first: l }, lineInput(px, w, h, l.box, opts(l.box, 1.12))));
@@ -553,11 +589,19 @@ self.onmessage = async function (e) {
   const m = e.data || {};
   try {
     if (m.type === 'init') { await load(m); self.postMessage({ type: 'ready' }); return; }
+    if (m.type === 'helpers') { if (asked) { asked(m.n); asked = null; } return; }
+    if (m.type === 'got') { const k = m.id + ':' + m.part, ok = out.get(k); out.delete(k); if (ok) ok(m.res); return; }
+    if (m.type === 'lines') {
+      const list = m.lines.map((l, i) => Object.assign(l, { i }));
+      await readAll(list, () => {});
+      self.postMessage({ type: 'lines', id: m.id, ok: true, res: list.sort((a, b) => a.i - b.i).map((l) => ({ chars: l.chars, conf: l.conf })) });
+      return;
+    }
     if (m.type === 'page') {
       const r = await readPage(m);
       self.postMessage(Object.assign({ type: 'page', id: m.id, ok: true }, r));
     }
   } catch (err) {
-    self.postMessage({ type: m.type === 'init' ? 'initerror' : 'page', id: m.id, ok: false, error: String(err && err.message || err) });
+    self.postMessage({ type: m.type === 'init' ? 'initerror' : m.type, id: m.id, ok: false, error: String(err && err.message || err) });
   }
 };

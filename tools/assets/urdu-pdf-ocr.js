@@ -54,7 +54,7 @@
   const ENGINE_URL = 'assets/urdu-ocr-engine.js';
   // Bump the number when a model changes: browsers keep models by name.
   const MODEL = { det: 'hsa-det-v1.onnx', rec: 'hsa-rec-v3.onnx', chars: 'hsa-rec-v1.json', lm: 'hsa-lm-v1.bin' };
-  const ENGINE_VERSION = 'v3.3';                   // saved pages from an older engine are read again
+  const ENGINE_VERSION = 'v3.4';                   // saved pages from an older engine are read again
 
   const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
   const MAX_FILE_MB = IS_PHONE ? 150 : 400;     // the whole PDF must fit in memory once
@@ -235,7 +235,13 @@
     selected: [],              // page numbers chosen for this run
     running: false, paused: false, cancelled: false,
     pauseWaiters: [],
-    workers: [], prep: null, prepSeq: 0, prepWaiters: new Map(),
+    workers: [],
+    warm: null,                // first reader, loaded when a file is chosen
+    starting: [],              // readers still loading
+    idle: new Set(),           // readers with no page left; they help the others
+    queue: [],                 // pages still to read in this run
+    ahead: new Map(),          // pages drawn in advance
+    prep: null, prepSeq: 0, prepWaiters: new Map(),
     dpiFactor: 1,              // lowered after a memory error
     lowMemory: false,
     started: 0, pausedMs: 0, pausedAt: 0, doneThisRun: 0,
@@ -315,7 +321,8 @@
     $('uo-file-meta').textContent = 'Opening…';
     $('uo-file').hidden = false;
     // start downloading the OCR engine in the background while the file opens
-    loadTesseract().catch(() => { /* reported when the job starts */ });
+    if ($('uo-lang').value === 'eng') loadTesseract().catch(() => { /* reported when the job starts */ });
+    else warmUp();
 
     if (pdfs.length) {
       S.kind = 'pdf'; S.file = chosen[0];
@@ -457,9 +464,10 @@
   /* One engine worker (Urdu, Arabic, mixed). read() returns the lines of a page. */
   function engineWorker(slot) {
     const w = new Worker(ENGINE_URL);
-    let seq = 0, wait = null, ready = null;
+    let seq = 0, wait = null, ready = null, lent = [];
     const api = {
       kind: 'engine',
+      slot,
       init: () => new Promise((resolve, reject) => {
         ready = { resolve, reject };
         w.postMessage({ type: 'init', ortBase: CDN.ort, det: abs('assets/ocr/' + MODEL.det), rec: abs('assets/ocr/' + MODEL.rec), lm: abs('assets/ocr/' + MODEL.lm), chars: abs('assets/ocr/' + MODEL.chars) });
@@ -469,33 +477,60 @@
         wait = { id, resolve, reject };
         w.postMessage({ type: 'page', id, pixels: px, width: img.width, height: img.height, options }, [px.buffer]);
       }),
-      terminate: async () => { w.terminate(); if (wait) { wait.reject(new Error('stopped')); wait = null; } }
+      // part of another reader's page: pictures of lines in, letters out
+      help: (lines) => new Promise((resolve, reject) => {
+        const id = ++seq;
+        wait = { id, resolve, reject };
+        w.postMessage({ type: 'lines', id, lines });
+      }),
+      terminate: async () => {
+        w.terminate();
+        const err = new Error('stopped');
+        if (wait) { wait.reject(err); wait = null; } else if (ready) ready.reject(err);
+      }
     };
     w.onmessage = (e) => {
       const d = e.data;
-      if (d.type === 'load') { if (slot === 0 && S.running) setStatus('Downloading the OCR engine… ' + (d.bytes / 1048576).toFixed(1) + ' MB (first time only)'); }
+      if (d.type === 'load') { if (api.slot === 0 && S.running) setStatus('Downloading the OCR engine… ' + (d.bytes / 1048576).toFixed(1) + ' MB (first time only)'); }
       else if (d.type === 'ready') ready.resolve();
       else if (d.type === 'initerror') ready.reject(new Error(d.error));
-      else if (d.type === 'progress') { S.partial.set(slot, d.p); renderProgress(); }
-      else if (d.type === 'page' && wait && wait.id === d.id) { const q = wait; wait = null; if (d.ok) q.resolve(d); else q.reject(new Error(d.error)); }
+      else if (d.type === 'progress') { S.partial.set(api.slot, d.p); renderProgress(); }
+      else if (d.type === 'ask') {                          // how many readers are free to help?
+        lent = Array.from(S.idle).filter((x) => x !== api);
+        w.postMessage({ type: 'helpers', n: lent.length });
+      } else if (d.type === 'give') {
+        const x = lent[d.part];
+        const back = (res) => w.postMessage({ type: 'got', id: d.id, part: d.part, res });
+        if (!x || !S.idle.delete(x)) back(null);
+        else x.help(d.lines).then((q) => { S.idle.add(x); back(q.res); }, () => back(null));
+      } else if ((d.type === 'page' || d.type === 'lines') && wait && wait.id === d.id) { const q = wait; wait = null; if (d.ok) q.resolve(d); else q.reject(new Error(d.error)); }
     };
     w.onerror = (e) => { const err = new Error('memory: ' + (e.message || 'worker stopped')); if (wait) { wait.reject(err); wait = null; } else if (ready) ready.reject(err); };
     return api;
   }
+  /* The first reader. It is loaded as soon as a file is chosen, so Start can begin at once. */
+  async function warmEngine() {
+    if (!S.warm) {
+      const w = engineWorker(0);
+      S.warm = { w, ready: w.init() };
+      S.warm.ready.catch(() => { /* reported when the job starts */ });
+    }
+    const q = S.warm;
+    try { await q.ready; } catch (err) { q.w.terminate(); if (S.warm === q) S.warm = null; throw err; }
+    return q.w;
+  }
+  function warmUp() {
+    const net = navigator.connection;
+    if (S.running || $('uo-lang').value === 'eng' || (net && net.saveData)) return;
+    warmEngine().catch(() => {});
+    loadLexicon().catch(() => {});
+  }
   async function startWorkers(opts, count) {
     if (opts.lang !== 'eng') {
       setStatus('Loading the Urdu and Arabic OCR engine… (first time only, about 18 MB)');
-      const made = [];
-      for (let i = 0; i < count; i++) {
-        const w = engineWorker(i);
-        try { await w.init(); } catch (err) {
-          w.terminate();
-          if (!i) throw err;
-          break;                                            // no memory for a second worker: go on with one
-        }
-        made.push(w);
-      }
-      S.workers = made;
+      const w = await warmEngine();
+      S.warm = null;
+      S.workers = [w];
       return;
     }
     const Tess = await loadTesseract();
@@ -522,7 +557,7 @@
     S.workers = made;
   }
   async function stopWorkers() {
-    const ws = S.workers; S.workers = [];
+    const ws = S.workers.concat(S.starting); S.workers = []; S.starting = []; S.idle.clear();
     await Promise.all(ws.map((w) => w.terminate().catch(() => {})));
   }
 
@@ -572,30 +607,49 @@
 
     try {
       if (S.opts.lang !== 'eng') await loadLexicon();
+      S.queue = todo.slice();
+      drawAhead();
       if (todo.length) await startWorkers(S.opts, Math.min(workerCount(), todo.length));
     } catch (_) {
       showError('engine'); finishJob(); return;
     }
-    const queue = todo.slice();
     renderProgress();
-    // one loop per worker; each takes the next page from the shared queue
-    await Promise.all(S.workers.map((w, slot) => (async () => {
-      while (queue.length && !S.cancelled) {
+    // one loop per worker; each takes the next page from the shared queue, then helps the others
+    const run = async (w, slot) => {
+      while (S.queue.length && !S.cancelled) {
         await waitIfPaused();
         if (S.cancelled) break;
-        if (slot >= S.workers.length || S.workers[slot] !== w) break; // worker removed after a memory error
-        const n = queue.shift();
+        if (S.workers.indexOf(w) === -1) return;            // worker removed after a memory error
+        const n = S.queue.shift();
         if (n == null) break;
         const ok = await processPage(n, w, slot);
-        if (ok === 'retry') queue.unshift(n);
+        if (ok === 'retry') S.queue.unshift(n);
       }
-    })()));
+      if (w.kind === 'engine') S.idle.add(w);
+    };
+    const loops = S.workers.map(run);
+    if (todo.length && S.opts.lang !== 'eng') {
+      // the other readers join when they are ready; no page waits for them
+      for (let i = 1; i < workerCount(); i++) {
+        const w = engineWorker(i);
+        S.starting.push(w);
+        w.init().then(() => {
+          const k = S.starting.indexOf(w);
+          if (k === -1) return;
+          S.starting.splice(k, 1);
+          if (S.lowMemory) { w.terminate(); return; }
+          S.workers.push(w); loops.push(run(w, i));
+        }, () => { const k = S.starting.indexOf(w); if (k !== -1) S.starting.splice(k, 1); w.terminate(); });   // no memory for one more: go on without it
+      }
+    }
+    for (let i = 0; i < loops.length; i++) await loops[i];
     finishJob();
   }
 
   async function finishJob() {
     const wasCancelled = S.cancelled;
     S.running = false; S.paused = false;
+    dropAhead();
     await stopWorkers();
     if (S.prep) { S.prep.terminate(); S.prep = null; S.prepWaiters.clear(); }
     keepAwake(false);
@@ -612,6 +666,55 @@
     if (!wasCancelled) track('ocr_done');
   }
 
+  /* --- a page before OCR: its real text, or its picture --- */
+  async function preparePage(n) {
+    const o = S.opts;
+    let canvas = null, page = null, rec = null, renderScale = 1;
+    if (S.kind === 'pdf') {
+      page = await S.pdf.getPage(n);
+      // 1) a real text layer? use it and skip OCR
+      if (o.textLayer) {
+        const found = await textLayerOf(page);
+        if (found) {
+          const joined = o.joinLines ? joinWrapped(found.text) : found.text;
+          const r = found.kind === 'eng' ? { text: T.tidySpaces(T.clean(joined)), looks: 'eng' } : T.resolveText(joined, o.lang === 'eng' ? 'urd+ara' : o.lang, false);
+          rec = { source: 'text', raw: r.text, conf: 100, looks: r.looks, ur: r.ur, ar: r.ar };
+        }
+      }
+      if (!rec) {
+        // 2) draw the page at the chosen DPI (lowered if the canvas would be too big)
+        const base = page.getViewport({ scale: 1 });
+        renderScale = (o.dpi * S.dpiFactor) / 72;
+        const area = base.width * base.height * renderScale * renderScale;
+        if (area > MAX_CANVAS_AREA) renderScale *= Math.sqrt(MAX_CANVAS_AREA / area);
+        const vp = page.getViewport({ scale: renderScale });
+        canvas = makeCanvas(Math.floor(vp.width), Math.floor(vp.height));
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) throw new Error('memory: canvas');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      }
+    } else {
+      canvas = await drawImageFile(S.images[n - 1]);
+    }
+    return { rec, canvas, page, renderScale };
+  }
+  /* Draws the next page while the readers are busy, so that they never wait for a picture. */
+  function drawAhead() {
+    if (IS_PHONE || S.lowMemory || S.cancelled) return;
+    const most = S.workers.length > 2 ? 2 : 1;
+    for (const n of S.queue) {
+      if (S.ahead.size >= most) break;
+      if (S.ahead.has(n)) continue;
+      const q = preparePage(n);
+      q.catch(() => { /* handled when the page is processed */ });
+      S.ahead.set(n, q);
+    }
+  }
+  function dropAhead() {
+    S.ahead.forEach((q) => q.then((g) => { if (g.canvas) g.canvas.width = g.canvas.height = 0; }, () => {}));
+    S.ahead.clear();
+  }
   /* --- one page: text layer, or draw + clean + OCR --- */
   async function processPage(n, worker, slot) {
     const o = S.opts;
@@ -619,42 +722,19 @@
     const t0 = Date.now();
     let canvas = null, page = null;
     try {
-      let rec = null;
-      let renderScale = 1;
-      if (S.kind === 'pdf') {
-        page = await S.pdf.getPage(n);
-        // 1) a real text layer? use it and skip OCR
-        if (o.textLayer) {
-          const found = await textLayerOf(page);
-          if (found) {
-            const joined = o.joinLines ? joinWrapped(found.text) : found.text;
-            const r = found.kind === 'eng' ? { text: T.tidySpaces(T.clean(joined)), looks: 'eng' } : T.resolveText(joined, o.lang === 'eng' ? 'urd+ara' : o.lang, false);
-            rec = { source: 'text', raw: r.text, conf: 100, looks: r.looks, ur: r.ur, ar: r.ar };
-          }
-        }
-        if (!rec) {
-          // 2) draw the page at the chosen DPI (lowered if the canvas would be too big)
-          const base = page.getViewport({ scale: 1 });
-          renderScale = (o.dpi * S.dpiFactor) / 72;
-          const area = base.width * base.height * renderScale * renderScale;
-          if (area > MAX_CANVAS_AREA) renderScale *= Math.sqrt(MAX_CANVAS_AREA / area);
-          const vp = page.getViewport({ scale: renderScale });
-          canvas = makeCanvas(Math.floor(vp.width), Math.floor(vp.height));
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          if (!ctx) throw new Error('memory: canvas');
-          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-          await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        }
-      } else {
-        canvas = await drawImageFile(S.images[n - 1]);
-      }
-
+      const pre = S.ahead.get(n); S.ahead.delete(n);
+      const got = await (pre || preparePage(n));
+      let rec = got.rec;
+      const renderScale = got.renderScale;
+      canvas = got.canvas; page = got.page;
       if (!rec && o.lang !== 'eng') {
         // 3) the engine worker straightens the page, finds the lines and reads them
         const img = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, canvas.width, canvas.height);
         S.partial.set(slot, 0);
         const cw = canvas.width, ch = canvas.height;
-        const res = await worker.read(img, { deskew: o.deskew, watermark: o.watermark, enhance: o.enhance, binarize: o.binarize === 'adaptive', cropTop: o.cropTop, cropBottom: o.cropBottom, side: o.dpi >= 300 ? 1760 : 1280 });
+        const reading = worker.read(img, { deskew: o.deskew, watermark: o.watermark, enhance: o.enhance, binarize: o.binarize === 'adaptive', cropTop: o.cropTop, cropBottom: o.cropBottom, side: o.dpi >= 300 ? 1280 : 960 });
+        drawAhead();
+        const res = await reading;
         if (res.blank) rec = { source: 'blank', raw: '', conf: null };
         else {
           const built = T.buildPage(res, { lang: o.lang, skipNoise: o.skipNoise, markMath: o.markMath, joinLines: o.joinLines, spell: o.spell, words: true });
@@ -728,10 +808,12 @@
       if (page) { try { page.cleanup(); } catch (_) { /* ignore */ } }
       if (S.cancelled) { S.pages.delete(n); setPageState(n, 'queued'); return false; } // stopped by the user, not an error
       const msg = String(err && err.message || err);
+      if (msg === 'stopped' && S.workers.indexOf(worker) === -1) { setPageState(n, 'queued'); return 'retry'; }   // its reader was closed to save memory
       // memory trouble: lower the quality, keep one worker, try the page again once
       if (/memory|allocation|RangeError|canvas/i.test(msg) && !S.lowMemory) {
         S.lowMemory = true;
         S.dpiFactor = 0.7;
+        dropAhead();
         showError('memory');
         while (S.workers.length > 1) { const w = S.workers.pop(); w.terminate().catch(() => {}); }
         setPageState(n, 'queued');

@@ -35,6 +35,7 @@
   const SKEL_MAP = { 'ب': 'ٮ', 'پ': 'ٮ', 'ت': 'ٮ', 'ٹ': 'ٮ', 'ث': 'ٮ', 'ن': 'ٮ', 'ی': 'ٮ', 'ئ': 'ٮ', 'ۓ': 'ے', 'ج': 'ح', 'چ': 'ح', 'خ': 'ح', 'ڈ': 'د', 'ذ': 'د', 'ڑ': 'ر', 'ز': 'ر', 'ژ': 'ر', 'ش': 'س', 'ض': 'ص', 'ظ': 'ط', 'غ': 'ع', 'ف': 'ڡ', 'ق': 'ڡ', 'گ': 'ک', 'ھ': 'ہ', 'ۃ': 'ہ', 'ۂ': 'ہ', 'آ': 'ا', 'أ': 'ا', 'إ': 'ا' };
   const RE_DIAC = /[\u064B-\u065F\u0670\u0610-\u061A]/g;
   function skel(w) { let o = ''; for (const c of w.replace(RE_DIAC, '')) o += SKEL_MAP[c] || c; return o; }
+  const MISSED = 'منیحخ';                            // small letters that are easy to miss in a stacked word
   let LEX = null;
   let SURE = new Set();                              // words of this page whose every letter was read clearly
   function buildLexicon(wordsTxt, pairsTxt) {
@@ -59,10 +60,28 @@
       const c = Number(p[2]);
       if (c) pairs.set(p[0] + ' ' + p[1], c);
     });
-    return { words, sk, pairs, tot };
+    // words with one small letter left out -> the commonest such word, for the missed-letter rule below
+    const miss = new Map();
+    words.forEach((f, w) => {
+      if (f <= 40 || w.length < 5) return;
+      for (let i = 0; i < w.length; i++) {
+        if (MISSED.indexOf(w[i]) === -1) continue;
+        const k = w.slice(0, i) + w.slice(i + 1), old = miss.get(k);
+        if (!old || f > words.get(old)) miss.set(k, w);
+      }
+    });
+    return { words, sk, pairs, tot, miss, memo: new Map() };
   }
   function candidates(s) {
-    const out = [], bare = s.replace(RE_DIAC, ''), sure = SURE.has(s);
+    const sure = SURE.has(s), key = sure ? '!' + s : s, old = LEX.memo.get(key);
+    if (old) return old;
+    const out = findCandidates(s, sure);
+    if (LEX.memo.size > 60000) LEX.memo.clear();
+    LEX.memo.set(key, out);
+    return out;
+  }
+  function findCandidates(s, sure) {
+    const out = [], bare = s.replace(RE_DIAC, '');
     if (LEX.words.has(s)) out.push([0, s]);
     else if (bare !== s && LEX.words.has(bare)) out.push([0, bare, '', s]);   // known word, written with its marks
     const list = LEX.sk.get(skel(s));
@@ -79,9 +98,10 @@
     if (bare.length >= 4 && !LEX.words.has(bare)) {
       let best = null, bf = 40;
       const test = (w) => { const f = LEX.words.get(w); if (f > bf) { bf = f; best = w; } };
-      for (let i = 0; i <= bare.length; i++) for (const c of 'منیحخ') test(bare.slice(0, i) + c + bare.slice(i));
+      const m = LEX.miss.get(bare);
+      if (m) test(m);
       if (bare.length >= 5 && !sure) for (let i = 1; i < bare.length; i++) {
-        const a = skel(bare[i - 1]), b = skel(bare[i]);
+        const a = SKEL_MAP[bare[i - 1]] || bare[i - 1], b = SKEL_MAP[bare[i]] || bare[i];
         if (a === b || a + b === 'سٮ' || a + b === 'ٮس') test(bare.slice(0, a === 'ٮ' && b === 'س' ? i - 1 : i) + bare.slice(a === 'ٮ' && b === 'س' ? i : i + 1));
       }
       if (best) out.push([SPELL.P_INS, best]);
