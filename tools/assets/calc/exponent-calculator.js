@@ -66,6 +66,15 @@
       return s;
     }
 
+    /* Real power. JavaScript gives NaN for (-8)^(1/3), so an odd root of a negative base is taken from its size. */
+    function realPower(a, n) {
+      if (a < 0 && !Number.isInteger(n)) {
+        const f = decimalToFraction(n);
+        if (f && f.d % 2 === 1) return (f.n % 2 === 0 ? 1 : -1) * Math.pow(-a, n);
+      }
+      return Math.pow(a, n);
+    }
+
     /* ---------- Main ---------- */
     function calculate() {
       clearAllErrors(section);
@@ -84,16 +93,16 @@
         return;
       }
 
-      const a = parseNum(baseStr);
-      const n = parseNum(expStr);
+      const a = FractionInput.parse(baseStr);
+      const n = FractionInput.parse(expStr);
 
       if (!Number.isFinite(a)) {
-        showError(baseEl, 'Enter a valid number.');
+        showError(baseEl, 'Enter a number or a fraction such as 1/2.');
         trackEvent(CALC_NAME, 'invalid_input');
         return;
       }
       if (!Number.isFinite(n)) {
-        showError(exponentEl, 'Enter a valid number.');
+        showError(exponentEl, 'Enter a number or a fraction such as 2/3.');
         trackEvent(CALC_NAME, 'invalid_input');
         return;
       }
@@ -126,7 +135,12 @@
       }
 
       // Compute the result
-      const result = Math.pow(a, n);
+      let result = realPower(a, n);
+      if (!Number.isInteger(n)) {
+        /* 8^(2/3) is 4, not 3.9999999999999996 */
+        const near = Math.round(result);
+        if (near !== 0 && Math.abs(result - near) < 1e-12 * Math.abs(near) * 100) result = near;
+      }
 
       if (!Number.isFinite(result)) {
         showError(exponentEl, 'The result is too large to represent (overflow). Try a smaller exponent.');
@@ -150,9 +164,9 @@
       } else if (n < 0) {
         contextLines.push(`🔹 A negative exponent means the reciprocal of the positive power: a^(−n) = 1 / a^n.`);
       } else if (!Number.isInteger(n) && frac && frac.d === 2) {
-        contextLines.push(`🔹 The exponent ${fmtNumber(n)} is close to 1/2, meaning a square root.`);
+        contextLines.push(`🔹 The exponent is ${frac.n}/2: the bottom number 2 means a square root.`);
       } else if (!Number.isInteger(n) && frac && frac.d === 3) {
-        contextLines.push(`🔹 The exponent ${fmtNumber(n)} is close to 1/3, meaning a cube root.`);
+        contextLines.push(`🔹 The exponent is ${frac.n}/3: the bottom number 3 means a cube root.`);
       }
 
       if (a < 0) {
@@ -257,18 +271,18 @@
           const rootStr = dd === 2 ? 'square root' : dd === 3 ? 'cube root' : `${dd}-th root`;
           return `
             <ol>
-              <li>The exponent ${fmtNumber(n)} is close to 1/${dd}.</li>
-              <li>a^(1/${dd}) means the ${rootStr} of a.</li>
-              <li>Find the number whose ${dd}-th power is ${fmtNumber(a)}.</li>
+              <li>The exponent is ${mn}/${dd}.</li>
+              <li>a^(1/${dd}) means the ${rootStr} of a.${mn < 0 ? ' The minus sign means 1 divided by that root.' : ''}</li>
+              <li>The ${rootStr} of ${fmtNumber(a)} is ${fmtNumber(realPower(a, 1 / dd))}.</li>
               <li>Result: <strong>${fmtNumber(result)}</strong>.</li>
             </ol>
           `;
         }
         return `
           <ol>
-            <li>The exponent ${fmtNumber(n)} is close to ${mn}/${dd}.</li>
+            <li>The exponent is ${mn}/${dd}.</li>
             <li>Split: \\( a^{\\left(\\dfrac{${mn}}{${dd}}\\right)} = \\left(a^{\\left(\\dfrac{1}{${dd}}\\right)}\\right)^{${mn}} \\).</li>
-            <li>First compute the ${dd}-th root of ${fmtNumber(a)}: ${fmtNumber(Math.pow(a, 1 / dd))}.</li>
+            <li>First compute the ${dd}-th root of ${fmtNumber(a)}: ${fmtNumber(realPower(a, 1 / dd))}.</li>
             <li>Then raise to the power ${mn}: <strong>${fmtNumber(result)}</strong>.</li>
           </ol>
         `;

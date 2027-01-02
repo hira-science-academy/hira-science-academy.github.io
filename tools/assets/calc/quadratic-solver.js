@@ -626,4 +626,11 @@
     });
 
     window.QuadraticSolver = { buildNumeric, buildExact, parseRational, stableRoots };
+
+    PasteQuestion.bind((question) => {
+      const res = PasteQuestion.quadratic(question);
+      if (res.error) return res;
+      PasteQuestion.fill(aEl, res.a); PasteQuestion.fill(bEl, res.b); PasteQuestion.fill(cEl, res.c);
+      return { message: 'Read as a = ' + res.a + ', b = ' + res.b + ', c = ' + res.c + '. Check that this matches your question.' };
+    }, calculate);
   })();
